@@ -3,233 +3,96 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Static Testing Jig — Aahil Ansari</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<title>Static Testing Jig · Aahil Ansari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../shared.css" />
-<style>
-  .wrapper {
-    position: relative; z-index: 2;
-    max-width: 720px; margin: 0 auto; padding: 0 28px;
-    padding-top: 96px; padding-bottom: 80px;
-  }
-  .back-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    color: var(--text-dim); text-decoration: none; font-size: 12px;
-    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 32px;
-    transition: color .2s;
-  }
-  .back-link:hover { color: var(--accent); }
-  .project-title {
-    font-family: var(--display); font-size: clamp(32px, 6vw, 52px);
-    font-weight: 800; color: #fff; line-height: 1.1;
-    letter-spacing: -.02em; margin-bottom: 16px;
-    opacity: 0; transform: translateY(12px);
-    animation: fadeUp .6s .2s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .project-meta {
-    font-size: 12px; color: var(--text-dim); letter-spacing: .06em; margin-bottom: 36px;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .5s .4s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .project-section { margin-bottom: 40px; }
-  .section-content {
-    list-style: none; display: flex; flex-direction: column; gap: 6px;
-  }
-  .section-content li {
-    font-size: 14px; color: var(--text); line-height: 1.75;
-    padding-left: 16px; position: relative;
-  }
-  .section-content li::before {
-    content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
-  }
-  .project-intro { font-size: 14px; color: var(--text); line-height: 1.75; max-width: 560px; margin-bottom: 36px; }
-
-  .gallery-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
-  }
-  .gallery-grid img {
-    width: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 6px;
-    cursor: pointer; display: block;
-    transition: opacity .2s, transform .2s cubic-bezier(.25,.46,.45,.94);
-  }
-  .gallery-grid img:hover { opacity: 0.85; transform: scale(0.99); }
-  .gallery-item { margin: 0; }
-  .gallery-caption {
-    font-family: var(--mono); font-size: 11px; color: var(--text-dim);
-    letter-spacing: .04em; margin-top: 6px; line-height: 1.4;
-  }
-
-  #lightbox {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
-  }
-  #lightbox.open { display: flex; }
-  #lightbox-img { max-height: 90vh; max-width: 90vw; object-fit: contain; border-radius: 3px; display: block; }
-  .lb-btn {
-    position: absolute; top: 50%; transform: translateY(-50%);
-    background: none; border: none; cursor: pointer;
-    color: var(--accent); font-size: 48px; line-height: 1;
-    padding: 16px 20px; opacity: 0.7; transition: opacity .2s;
-    font-family: var(--mono); font-weight: 300; user-select: none;
-  }
-  .lb-btn:hover { opacity: 1; }
-  #lb-prev { left: 12px; }
-  #lb-next { right: 12px; }
-  #lb-close {
-    position: absolute; top: 16px; right: 20px;
-    background: none; border: none; cursor: pointer;
-    color: var(--text-dim); font-size: 28px; line-height: 1;
-    padding: 8px; opacity: 0.6; transition: opacity .2s, color .2s; font-family: var(--mono);
-  }
-  #lb-close:hover { opacity: 1; color: var(--accent); }
-
-  @media (max-width: 480px) {
-    nav { gap: 4px; } nav a { font-size: 11px; padding: 5px 9px; }
-    .wrapper { padding-left: 18px; padding-right: 18px; }
-  }
-</style>
 </head>
-<body>
+<body data-note="aero-static-testing-jig">
 
-<div class="glow" id="glow"></div>
+<main class="note">
+<h1>Static Testing Jig</h1>
+<p class="meta">Aerospace Research</p>
 
-<nav>
-  <a href="../index.html">Home</a>
-  <a href="../work.html">Work</a>
-  <a href="../photography.html">Photography</a>
-  <a href="../about.html">About</a>
-</nav>
+<p class="intro">Static thrust test stand with INA226 current sensing and a voltage divider for live power measurement during motor tests.</p>
 
-<div class="wrapper">
-
-  <a href="aerospace-research.html" class="back-link">&#8592; Aerospace Research</a>
-
-  <h1 class="project-title">Static Testing Jig</h1>
-  <p class="project-meta">Aerospace Research &nbsp;·&nbsp; Mechanical &nbsp;·&nbsp; Electrical</p>
-
-  <div class="divider"></div>
-
-  <p class="project-intro">Static thrust test stand with INA226 current sensing and a voltage divider for live power measurement during motor tests.</p>
-
-  <div class="project-section reveal">
-    <div class="section-label">Gallery</div>
-    <div class="gallery-grid" id="gallery">
-      <figure class="gallery-item">
-        <img src="../Aerospace/Static/freezer_ina226.png" alt="INA226 current sensing setup" loading="lazy" />
-        <figcaption class="gallery-caption">INA226 current sensing setup</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="../Aerospace/Static/static_testing_Cad.png" alt="Static testing jig CAD" loading="lazy" />
-        <figcaption class="gallery-caption">Static testing jig CAD</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="../Aerospace/Static/thrust_testing.png" alt="Static thrust testing" loading="lazy" />
-        <figcaption class="gallery-caption">Static thrust testing</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <video src="../Aerospace/Static/freezer_vdiv.mp4" controls muted playsinline style="width:100%;border-radius:6px;cursor:pointer;display:block;"></video>
-        <figcaption class="gallery-caption">Voltage divider test (video)</figcaption>
-      </figure>
-    </div>
+<section>
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <figure>
+      <img src="../Aerospace/Static/freezer_ina226.webp" alt="INA226 current sensing setup" loading="lazy" />
+      <figcaption>INA226 current sensing setup</figcaption>
+    </figure>
+    <figure>
+      <img src="../Aerospace/Static/static_testing_Cad.png" alt="Static testing jig CAD" loading="lazy" />
+      <figcaption>Static testing jig CAD</figcaption>
+    </figure>
+    <figure>
+      <img src="../Aerospace/Static/thrust_testing.png" alt="Static thrust testing" loading="lazy" />
+      <figcaption>Static thrust testing</figcaption>
+    </figure>
+    <figure>
+      <video src="../Aerospace/Static/freezer_vdiv.mp4" controls muted playsinline></video>
+      <figcaption>Voltage divider test (video)</figcaption>
+    </figure>
   </div>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Problem</div>
-    <ul class="section-content">
-      <li>No way to test or log a motor while it stayed stationary, so no visibility into current draw, voltage sag, or motor/battery endurance</li>
-      <li>All of this is critical for a fixed-wing/VTOL drone, where the power system has to be trusted before flight</li>
-      <li>No way to know how much current the motor pulled at a given throttle</li>
-      <li>This gap already caused a real failure: we pulled too much current during flight and burned through a wire with no warning</li>
-      <li>No data on how the battery behaves in the cold, which matters for real operating conditions</li>
-    </ul>
-  </div>
+<section>
+  <h2>Problem</h2>
+  <ul>
+    <li>No way to test or log a motor while it stayed stationary, so no visibility into current draw, voltage sag, or motor/battery endurance</li>
+    <li>All of this is critical for a fixed-wing/VTOL drone, where the power system has to be trusted before flight</li>
+    <li>No way to know how much current the motor pulled at a given throttle</li>
+    <li>This gap already caused a real failure: we pulled too much current during flight and burned through a wire with no warning</li>
+    <li>No data on how the battery behaves in the cold, which matters for real operating conditions</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Proposed Solution</div>
-    <ul class="section-content">
-      <li>Build a static testing rig that holds the motor fixed so it can be run safely on the ground while logging live electrical data</li>
-      <li>Use that data to derive the relationship between throttle and current, so wiring could be sized correctly and no more wire would burn</li>
-      <li>Extend the setup to test battery endurance in cold conditions and evaluate insulation options</li>
-    </ul>
-  </div>
+<section>
+  <h2>Proposed Solution</h2>
+  <ul>
+    <li>Build a static testing rig that holds the motor fixed so it can be run safely on the ground while logging live electrical data</li>
+    <li>Use that data to derive the relationship between throttle and current, so wiring could be sized correctly and no more wire would burn</li>
+    <li>Extend the setup to test battery endurance in cold conditions and evaluate insulation options</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Design Process</div>
-    <ul class="section-content">
-      <li>Rig had to survive real operating loads: motor spins up to 28,800 rpm, produces around 10N of thrust, and the sudden starting torque on spin-up is especially violent</li>
-      <li>Needed to be clampable anywhere so it could be reused across setups</li>
-      <li>Designed the jig with relief cuts and gyroid infill for strength, and changed the print orientation to fix a recurring failure where starting torque snapped the print</li>
-      <li>Soldered and constructed the entire wiring and testing setup from scratch, including the sensing and logging electronics</li>
-      <li>Derived the current-vs-throttle relationship from first principles using a bench power supply</li>
-      <li>Ran into issues hitting the power supply's 10A over-current protection; added a 1000uF capacitor and switched to a gradual throttle ramp-up instead, which worked</li>
-      <li>Landed on the relationship I = A(PWM − B)², which matched the data with an R² of 0.9994 (shown in the static thrust testing image)</li>
-      <li>Arduino couldn't log voltages above 5V, so added a voltage divider, plus a 47uF capacitor for smooth logging at 5Hz</li>
-      <li>Ran battery endurance tests in a freezer to simulate cold operating conditions</li>
-      <li>All static-test logging streamed to Excel using Excel Data Streamer</li>
-    </ul>
-  </div>
+<section>
+  <h2>Design Process</h2>
+  <ul>
+    <li>Rig had to survive real operating loads: motor spins up to 28,800 rpm, produces around 10N of thrust, and the sudden starting torque on spin-up is especially violent</li>
+    <li>Needed to be clampable anywhere so it could be reused across setups</li>
+    <li>Designed the jig with relief cuts and gyroid infill for strength, and changed the print orientation to fix a recurring failure where starting torque snapped the print</li>
+    <li>Soldered and constructed the entire wiring and testing setup from scratch, including the sensing and logging electronics</li>
+    <li>Derived the current-vs-throttle relationship from first principles using a bench power supply</li>
+    <li>Ran into issues hitting the power supply's 10A over-current protection; added a 1000uF capacitor and switched to a gradual throttle ramp-up instead, which worked</li>
+    <li>Landed on the relationship I = A(PWM − B)², which matched the data with an R² of 0.9994 (shown in the static thrust testing image)</li>
+    <li>Arduino couldn't log voltages above 5V, so added a voltage divider, plus a 47uF capacitor for smooth logging at 5Hz</li>
+    <li>Ran battery endurance tests in a freezer to simulate cold operating conditions</li>
+    <li>All static-test logging streamed to Excel using Excel Data Streamer</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Final Product</div>
-    <ul class="section-content">
-      <li>Working static rig that safely runs the motor on the ground and logs current, voltage, and endurance data</li>
-      <li>Verified current-vs-throttle relationship (R² = 0.9994) that lets wiring be sized correctly, directly addressing the burned-wire failure</li>
-      <li>Found a key result: battery endurance drops off significantly in the cold, especially with LiHV cells, which has direct implications for cold-weather flight</li>
-    </ul>
-  </div>
+<section>
+  <h2>Final Product</h2>
+  <ul>
+    <li>Working static rig that safely runs the motor on the ground and logs current, voltage, and endurance data</li>
+    <li>Verified current-vs-throttle relationship (R² = 0.9994) that lets wiring be sized correctly, directly addressing the burned-wire failure</li>
+    <li>Found a key result: battery endurance drops off significantly in the cold, especially with LiHV cells, which has direct implications for cold-weather flight</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Next Steps</div>
-    <ul class="section-content">
-      <li>Get the INA226 working and solder on a 0.002 ohm shunt resistor to log higher currents accurately</li>
-      <li>Continue testing insulation options to mitigate cold-weather endurance loss</li>
-    </ul>
-  </div>
+<section>
+  <h2>Next Steps</h2>
+  <ul>
+    <li>Get the INA226 working and solder on a 0.002 ohm shunt resistor to log higher currents accurately</li>
+    <li>Continue testing insulation options to mitigate cold-weather endurance loss</li>
+  </ul>
+</section>
+</main>
 
-</div><!-- /wrapper -->
-
-<div id="lightbox">
-  <button id="lb-close" aria-label="Close">&#215;</button>
-  <button class="lb-btn" id="lb-prev" aria-label="Previous">&#8249;</button>
-  <img id="lightbox-img" alt="" />
-  <button class="lb-btn" id="lb-next" aria-label="Next">&#8250;</button>
-</div>
-
+<script src="../vault.js"></script>
 <script src="../shared.js"></script>
-<script>
-(function(){
-  var lightbox = document.getElementById('lightbox');
-  var lbImg    = document.getElementById('lightbox-img');
-  var lbPrev   = document.getElementById('lb-prev');
-  var lbNext   = document.getElementById('lb-next');
-  var lbClose  = document.getElementById('lb-close');
-  var imgs = [], current = 0;
-
-  function open(index){
-    imgs = Array.from(document.querySelectorAll('#gallery img'));
-    current = ((index % imgs.length) + imgs.length) % imgs.length;
-    show(); lightbox.classList.add('open'); document.body.style.overflow = 'hidden';
-  }
-  function close(){ lightbox.classList.remove('open'); document.body.style.overflow = ''; }
-  function show(){ lbImg.src = imgs[current].src; lbImg.alt = imgs[current].alt || ''; }
-  function prev(){ current = (current - 1 + imgs.length) % imgs.length; show(); }
-  function next(){ current = (current + 1) % imgs.length; show(); }
-
-  document.getElementById('gallery').addEventListener('click', function(e){
-    var img = e.target.closest('img'); if(!img) return;
-    open(Array.from(document.querySelectorAll('#gallery img')).indexOf(img));
-  });
-  lbPrev.addEventListener('click', function(e){ e.stopPropagation(); prev(); });
-  lbNext.addEventListener('click', function(e){ e.stopPropagation(); next(); });
-  lbClose.addEventListener('click', close);
-  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) close(); });
-  document.addEventListener('keydown', function(e){
-    if(!lightbox.classList.contains('open')) return;
-    if(e.key === 'ArrowLeft')  prev();
-    if(e.key === 'ArrowRight') next();
-    if(e.key === 'Escape')     close();
-  });
-})();
-</script>
 </body>
 </html>

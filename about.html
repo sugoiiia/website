@@ -3,541 +3,136 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>About — Aahil Ansari</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<title>About · Aahil Ansari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="shared.css" />
-<style>
-  .wrapper {
-    position: relative; z-index: 2;
-    max-width: 720px; margin: 0 auto; padding: 0 28px;
-    padding-top: 96px; padding-bottom: 80px;
-  }
-
-  /* ──────────────── HERO ──────────────── */
-  .hero {
-    display: flex; flex-direction: column; align-items: center;
-    text-align: center; padding-bottom: 0;
-  }
-  .hero-media {
-    width: 120px; height: 120px; border-radius: 50%;
-    overflow: hidden; margin-bottom: 16px;
-    border: 1px solid rgba(255,255,255,.12);
-    box-shadow: 0 0 0 5px rgba(200,184,122,.08), 0 14px 32px rgba(0,0,0,.45);
-    opacity: 0; transform: translateY(10px);
-    animation: fadeUp .6s .3s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .hero-media img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    filter: contrast(1.02) saturate(0.95);
-  }
-  .hero-name {
-    font-family: var(--display); font-size: clamp(28px, 5vw, 38px);
-    font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -.02em;
-    margin-bottom: 10px;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .6s .5s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .hero .role {
-    font-size: 13px; color: var(--accent); letter-spacing: .2em; text-transform: uppercase;
-    font-weight: 300; margin-bottom: 4px;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .6s .7s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .hero .location {
-    font-size: 12px; color: var(--text-dim); letter-spacing: .14em; text-transform: uppercase;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .6s .85s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .hero .bio {
-    margin-top: 20px; font-size: 15px; color: var(--text); line-height: 1.9;
-    max-width: 520px;
-    opacity: 0; transform: translateY(14px);
-    animation: fadeUp .7s 1s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-
-  /* ─── SOCIALS ─── */
-  .socials {
-    display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;
-    justify-content: center; margin-top: 20px;
-  }
-  .socials a {
-    display: inline-flex; align-items: center; gap: 6px;
-    color: var(--text-dim); text-decoration: none; font-size: 12px;
-    padding: 7px 13px; border: 1px solid rgba(255,255,255,.06); border-radius: 6px;
-    background: rgba(255,255,255,.02); position: relative; overflow: hidden;
-    transition: color .3s, border-color .3s;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .5s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .socials a:nth-child(1) { animation-delay: 1.15s; }
-  .socials a:nth-child(2) { animation-delay: 1.27s; }
-  .socials a:nth-child(3) { animation-delay: 1.39s; }
-  .socials a:nth-child(4) { animation-delay: 1.51s; }
-  .socials a::before {
-    content: ''; position: absolute; inset: 0; background: var(--accent-dim);
-    transform: translateX(-100%); transition: transform .4s cubic-bezier(.25,.46,.45,.94);
-  }
-  .socials a:hover::before { transform: translateX(0); }
-  .socials a:hover { color: var(--accent); border-color: rgba(200,184,122,.3); }
-  .socials a span, .socials a svg { position: relative; z-index: 1; }
-  .socials svg { width: 13px; height: 13px; }
-
-  /* ─── SECTION TITLE SIZE (about uses smaller) ─── */
-  .section-title {
-    font-size: clamp(26px, 5vw, 38px); margin-bottom: 28px;
-  }
-
-  /* ──────────────── EDUCATION ──────────────── */
-  .edu-card {
-    background: var(--surface); border: 1px solid rgba(255,255,255,.06);
-    border-radius: var(--radius); padding: 24px 26px; position: relative; overflow: hidden;
-  }
-  .edu-card::before {
-    content:''; position:absolute; top:0; left:0; width:3px; height:100%;
-    background: var(--accent);
-  }
-  .edu-card .edu-top { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; }
-  .edu-card .edu-uni { font-size:16px; color:#fff; font-weight:500; }
-  .edu-card .edu-years { font-size:12px; color:var(--text-dim); }
-  .edu-card .edu-degree { font-size:13px; color:var(--text); margin-top:5px; }
-  .edu-card .edu-gpa { margin-top:10px; }
-  .edu-card .edu-gpa span {
-    display:inline-block; background:var(--accent-dim); color:var(--accent);
-    font-size:12px; padding:3px 10px; border-radius:20px; letter-spacing:.05em;
-  }
-
-  /* ──────────────── SKILLS ──────────────── */
-  .skills-grid { display:flex; flex-direction:column; gap:18px; }
-  .skill-group .skill-group-title {
-    font-size:11px; letter-spacing:.16em; text-transform:uppercase;
-    color:var(--accent); margin-bottom:10px; font-weight:500;
-  }
-  .skill-tags { display:flex; flex-wrap:wrap; gap:7px; }
-  .skill-tag {
-    font-size:12px; padding:5px 11px; border-radius:5px;
-    background:var(--surface); border:1px solid rgba(255,255,255,.07);
-    color:var(--text-dim); transition: all .3s;
-  }
-  .skill-tag:hover { color:var(--accent); border-color:var(--accent-dim); background:var(--accent-dim); }
-
-  /* ──────────────── AWARDS TIMELINE ──────────────── */
-  .timeline { position:relative; padding-left:24px; }
-  .timeline::before {
-    content:''; position:absolute; left:7px; top:6px; bottom:6px;
-    width:1px; background: linear-gradient(180deg, var(--accent), transparent); opacity:.3;
-  }
-  .timeline-item { position:relative; margin-bottom:22px; }
-  .timeline-item:last-child { margin-bottom:0; }
-  .timeline-dot {
-    position:absolute; left:-24px; top:5px; width:15px; height:15px;
-    border-radius:50%; border:2px solid var(--accent); background:var(--bg);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .timeline-dot::after { content:''; width:5px; height:5px; border-radius:50%; background:var(--accent); }
-  .timeline-item .t-top { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px; }
-  .timeline-item .t-name { font-size:14px; color:#fff; font-weight:500; }
-  .timeline-item .t-date { font-size:11px; color:var(--text-dim); }
-  .timeline-item .t-awards { margin-top:4px; display:flex; flex-wrap:wrap; gap:5px; }
-
-  /* ──────────────── CARDS (Research) ──────────────── */
-  .card {
-    background:var(--surface); border:1px solid rgba(255,255,255,.06);
-    border-radius:var(--radius); overflow:hidden; margin-bottom:12px; transition: border-color .3s;
-  }
-  .card:hover { border-color: rgba(200,184,122,.2); }
-  .card-header {
-    padding:18px 22px; cursor:pointer; display:flex; justify-content:space-between;
-    align-items:center; user-select:none; -webkit-user-select:none;
-  }
-  .card-header-left { flex:1; min-width:0; }
-  .card-title { font-size:15px; color:#fff; font-weight:500; }
-  .card-meta { font-size:11px; color:var(--text-dim); margin-top:3px; }
-  .card-toggle {
-    width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.08);
-    background:var(--surface2); display:flex; align-items:center; justify-content:center;
-    flex-shrink:0; margin-left:12px;
-    transition: transform .35s cubic-bezier(.25,.46,.45,.94), background .3s, border-color .3s;
-  }
-  .card:hover .card-toggle { border-color: rgba(200,184,122,.25); }
-  .card.open .card-toggle { transform:rotate(180deg); background:var(--accent-dim); border-color:var(--accent-dim); }
-  .card-toggle svg { width:12px; height:12px; stroke:var(--text-dim); transition:stroke .3s; }
-  .card.open .card-toggle svg { stroke:var(--accent); }
-  .card-body { max-height:0; overflow:hidden; transition: max-height .5s cubic-bezier(.25,.46,.45,.94); padding: 0 22px; }
-  .card.open .card-body { max-height:600px; }
-  .card-body-inner { padding-bottom:20px; }
-  .card-body ul { list-style:none; }
-  .card-body ul li { font-size:13px; color:var(--text-dim); padding:5px 0; padding-left:16px; position:relative; line-height:1.6; }
-  .card-body ul li::before { content:'›'; position:absolute; left:0; color:var(--accent); font-weight:700; }
-
-  /* ──────────────── POSTERS ──────────────── */
-  .poster-list { display:flex; flex-direction:column; gap:12px; }
-  .poster-item {
-    background:var(--surface); border:1px solid rgba(255,255,255,.06);
-    border-radius:var(--radius); overflow:hidden; transition: border-color .3s;
-    display: flex; gap: 0;
-  }
-  .poster-item:hover { border-color:rgba(200,184,122,.2); }
-  .p-thumb {
-    width: 90px; flex-shrink: 0; background: var(--surface2);
-    display: flex; align-items: stretch;
-    border-right: 1px solid rgba(255,255,255,.06);
-    overflow: hidden; position: relative;
-  }
-  .p-thumb embed, .p-thumb object {
-    width: 100%; height: 100%; min-height: 100px;
-    border: none; pointer-events: none;
-  }
-  .p-thumb-placeholder {
-    width: 100%; display: flex; align-items: center; justify-content: center;
-    min-height: 100px;
-  }
-  .p-thumb-placeholder svg { width: 22px; height: 22px; stroke: var(--text-dim); opacity: .4; }
-  .p-info { padding: 16px 18px; flex: 1; min-width: 0; }
-  .poster-item .p-title { font-size:13px; color:#fff; font-weight:500; line-height:1.5; }
-  .poster-item .p-title a { color: inherit; text-decoration:none; border-bottom:1px solid transparent; transition: color .3s, border-color .3s; }
-  .poster-item .p-title a:hover { color:var(--accent); border-bottom-color:var(--accent); }
-  .poster-item .p-venue { font-size:11px; color:var(--text-dim); margin-top:5px; }
-  .poster-item .p-awards { margin-top:6px; display:flex; flex-wrap:wrap; gap:5px; }
-
-  /* ──────────────── PAPERS ──────────────── */
-  .paper-item {
-    background:var(--surface); border:1px solid rgba(255,255,255,.06);
-    border-radius:var(--radius); padding:18px 20px; transition: border-color .3s;
-  }
-  .paper-item:hover { border-color:rgba(200,184,122,.2); }
-  .paper-item .p-num { font-size:11px; color:var(--accent); margin-bottom:6px; font-weight:500; }
-  .paper-item .p-title { font-size:13px; color:#fff; line-height:1.55; font-weight:500; }
-  .paper-item .p-status { font-size:11px; color:var(--text-dim); margin-top:6px; display:flex; align-items:center; gap:6px; }
-  .paper-item .p-status .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
-
-  @media (max-width: 480px) {
-    nav { gap: 4px; }
-    nav a { font-size: 11px; padding: 5px 9px; }
-    .wrapper { padding-left: 18px; padding-right: 18px; }
-    .edu-card, .card, .poster-item, .paper-item { padding: 16px 18px; }
-  }
-</style>
 </head>
-<body>
+<body data-note="about">
 
-<div class="glow" id="glow"></div>
+<main class="note">
+<h1>About</h1>
+<p class="meta">Edmonton · AB · Canada</p>
 
-<!-- ─── NAV ─── -->
-<nav>
-  <a href="index.html">Home</a>
-  <a href="work.html">Work</a>
-  <a href="photography.html">Photography</a>
-  <a href="about.html">About</a>
-</nav>
+<p>I'm a second-year Mechanical Engineering student at the University of Alberta. I've spent the last two years doing research in tissue engineering and surgical robotics, and I'm still figuring out where exactly I fit in that space. I've played <a href="piano.html">piano</a> for thirteen years, which has nothing to do with engineering and everything to do with how I think.</p>
 
-<div class="wrapper">
+<p>Projects live in <a href="work.html">Work</a>. Papers live in <a href="publications.html">Publications</a>. Photos live in <a href="photography.html">Photography</a>. What I'm up to right now lives in <a href="now.html">Now</a>.</p>
 
-  <!-- ──────────────── HERO ──────────────── -->
-  <section class="hero">
-    <div class="hero-media">
-      <img src="headshot/IMG_7820_edited_1.JPG" alt="Headshot of Aahil Ansari" />
-    </div>
-    <h1 class="hero-name">Aahil Ansari</h1>
-    <p class="role">Mechanical Engineer &middot; University of Alberta</p>
-    <p class="location">Edmonton &nbsp;&middot;&nbsp; AB &nbsp;&middot;&nbsp; Canada</p>
-    <p class="bio">I'm a second-year Mechanical Engineering student at the University of Alberta. I've spent the last two years doing research in tissue engineering and surgical robotics, and I'm still figuring out where exactly I fit in that space. I've played piano for thirteen years, which has nothing to do with engineering and everything to do with how I think.</p>
-    <div class="socials">
-      <a href="mailto:aahil2@ualberta.ca">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <span>Email</span>
-      </a>
-      <a href="https://github.com/sugoiiia">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-        <span>GitHub</span>
-      </a>
-      <a href="https://www.linkedin.com/in/aahil-ansari-477451265/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        <span>LinkedIn</span>
-      </a>
-      <a href="7802438807">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-        <span>Tel</span>
-      </a>
-    </div>
-  </section>
+<h2>Education</h2>
+<p><strong>University of Alberta</strong> <span class="meta">· 2024 – 2029</span><br />
+Bachelor of Mechanical Engineering · Biomedical Co-op<br />
+<span class="meta">GPA 3.96 / 4.00</span></p>
 
-  <!-- ──────────────── EDUCATION ──────────────── -->
-  <div class="divider"></div>
-  <section id="education">
-    <div class="reveal">
-      <div class="section-label">Education</div>
-      <h2 class="section-title">Where it all started</h2>
-    </div>
-    <div class="edu-card reveal reveal-delay-1">
-      <div class="edu-top">
-        <span class="edu-uni">University of Alberta</span>
-        <span class="edu-years">2024 – 2029</span>
-      </div>
-      <p class="edu-degree">Bachelor of Mechanical Engineering &middot; Biomedical Co-op</p>
-      <div class="edu-gpa"><span>GPA &nbsp; 3.96 / 4.00</span></div>
-    </div>
-  </section>
+<h2>Skills</h2>
+<h3>Systems &amp; Mechanical Design</h3>
+<div class="chips">
+  <span>SolidWorks</span><span>Fusion 360</span><span>Altium</span><span>GD&amp;T</span><span>DFM</span>
+  <span>Rapid Prototyping</span><span>HIL Testing</span><span>DAQ Systems</span>
+  <span>Digital Signal Processing</span><span>Butterworth / High-Pass</span>
+</div>
+<h3>Robotics &amp; Intelligence</h3>
+<div class="chips">
+  <span>Unity (ML-Agents)</span><span>Reinforcement Learning (SAC)</span><span>Sim-to-Real Pipelines</span>
+  <span>Python</span><span>NumPy</span><span>SciPy</span>
+</div>
+<h3>Technical Stack</h3>
+<div class="chips">
+  <span>C#</span><span>HTML / CSS</span><span>LabStreamingLayer</span><span>Linux (Debian / Ubuntu)</span>
+  <span>MATLAB</span><span>MS Excel</span>
+</div>
 
-  <!-- ──────────────── SKILLS ──────────────── -->
-  <div class="divider"></div>
-  <section id="skills">
-    <div class="reveal">
-      <div class="section-label">Skills</div>
-      <h2 class="section-title">What I work with</h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-group reveal reveal-delay-1">
-        <div class="skill-group-title">Systems &amp; Mechanical Design</div>
-        <div class="skill-tags">
-          <span class="skill-tag">SolidWorks</span>
-          <span class="skill-tag">Fusion 360</span>
-          <span class="skill-tag">Altium</span>
-          <span class="skill-tag">GD&amp;T</span>
-          <span class="skill-tag">DFM</span>
-          <span class="skill-tag">Rapid Prototyping</span>
-          <span class="skill-tag">HIL Testing</span>
-          <span class="skill-tag">DAQ Systems</span>
-          <span class="skill-tag">Digital Signal Processing</span>
-          <span class="skill-tag">Butterworth / High-Pass</span>
-        </div>
-      </div>
-      <div class="skill-group reveal reveal-delay-2">
-        <div class="skill-group-title">Robotics &amp; Intelligence</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Unity (ML-Agents)</span>
-          <span class="skill-tag">Reinforcement Learning (SAC)</span>
-          <span class="skill-tag">Sim-to-Real Pipelines</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">NumPy</span>
-          <span class="skill-tag">SciPy</span>
-        </div>
-      </div>
-      <div class="skill-group reveal reveal-delay-3">
-        <div class="skill-group-title">Technical Stack</div>
-        <div class="skill-tags">
-          <span class="skill-tag">C#</span>
-          <span class="skill-tag">HTML / CSS</span>
-          <span class="skill-tag">LabStreamingLayer</span>
-          <span class="skill-tag">Linux (Debian / Ubuntu)</span>
-          <span class="skill-tag">MATLAB</span>
-          <span class="skill-tag">MS Excel</span>
-        </div>
-      </div>
-    </div>
-  </section>
+<h2>Research</h2>
+<h3><a href="projects/rl-research.html">Reinforcement Learning Research Assistant</a></h3>
+<p class="meta">Telerobotic &amp; Biorobotic Systems Group, U of A · Sep 2025 – Present</p>
+<ul>
+  <li>Contributing to a Sim-to-Real pipeline for autonomous ultrasound scanning using CRESSim-MPM physics engines and Deep RL (SAC).</li>
+  <li>Diagnosed force sensor artifacts by identifying excessive tissue stiffness parameters and large probe step sizes in Unity.</li>
+  <li>Proposed and implemented domain randomization of tissue properties, improving trained agent robustness across varied imaging conditions.</li>
+  <li>Developed mathematical frameworks for tumor boundary gradient definitions to enable realistic tissue heterogeneity modeling.</li>
+</ul>
 
-  <!-- ──────────────── AWARDS ──────────────── -->
-  <div class="divider"></div>
-  <section id="awards">
-    <div class="reveal">
-      <div class="section-label">Awards</div>
-      <h2 class="section-title">Recognition</h2>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="t-top">
-          <span class="t-name">International HeartHackathon</span>
-          <span class="t-date">June 2025</span>
-        </div>
-        <div class="t-awards"><span class="t-badge">Finalist</span></div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="t-top">
-          <span class="t-name">Canadian Wide Science Fair</span>
-          <span class="t-date">May 2024</span>
-        </div>
-        <div class="t-awards">
-          <span class="t-badge">Bronze Medal</span>
-          <span class="t-badge">$10,000 in Scholarships</span>
-        </div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="t-top">
-          <span class="t-name">Edmonton Regional Science Fair</span>
-          <span class="t-date">February 2024</span>
-        </div>
-        <div class="t-awards">
-          <span class="t-badge">Gold Medal</span>
-          <span class="t-badge">Senior Biology Award</span>
-          <span class="t-badge">Ranked 1st in Edmonton</span>
-        </div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="t-top">
-          <span class="t-name">Canadian History Bowl</span>
-          <span class="t-date">May 2023</span>
-        </div>
-        <div class="t-awards"><span class="t-badge">Ranked 3rd in Canada</span></div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="t-top">
-          <span class="t-name">Cyber Titans National Qualifier (Linux)</span>
-          <span class="t-date">Jan 2023</span>
-        </div>
-        <div class="t-awards"><span class="t-badge">Ranked 7th in Canada</span></div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="t-top">
-          <span class="t-name">Cyber Titans National Qualifier (Linux)</span>
-          <span class="t-date">Jan 2022</span>
-        </div>
-        <div class="t-awards"><span class="t-badge">Ranked 8th in Canada</span></div>
-      </div>
-    </div>
-  </section>
+<h3><a href="projects/tissue-engineering-research.html">Tissue Engineering Research Assistant</a></h3>
+<p class="meta">Adesida Laboratory, U of A · Nov 2023 – Aug 2025</p>
+<ul>
+  <li>Automated quantification of 100+ images with Python using vectorized operations, cutting manual analysis time by 50%.</li>
+  <li>Calibrated the Lumen X Gen 3 Bioprinter through 15+ iterations, achieving actual prints for PEGDA-based bioinks with custom 3D-printed chamber components.</li>
+  <li>Engineered 3 constructs from mesenchymal stem cells and auricular cartilage donors over 4 months.</li>
+  <li>Developed and characterized a marine collagen-derived cartilage scaffold for nasal reconstruction, optimizing for biocompatibility.</li>
+  <li>Validated a simulated microgravity rotating-wall vessel bioreactor across 12 samples, successfully inducing osteoarthritic phenotypes.</li>
+  <li>Diagnosed hysteresis behavior during microsquisher testing and eliminated artifacts by adjusting pellet loading parameters.</li>
+  <li>Addressed reviewer comments during the peer review process.</li>
+</ul>
 
-  <!-- ──────────────── RESEARCH ──────────────── -->
-  <div class="divider"></div>
-  <section id="research">
-    <div class="reveal">
-      <div class="section-label">Research</div>
-      <h2 class="section-title">Deeper work</h2>
-    </div>
+<h2>Publications</h2>
+<h3>Posters</h3>
+<a class="report-link" href="Research/Posters/A Sex-Specific Analysis of Osteoarthritic Progression Using In Vitro Simulated Microgravity Exposure - ERSF '24, Gold Medal.pdf" target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+  <div class="report-link-text">
+    <div class="report-link-label">Edmonton Regional Science Fair · Feb 2024 · Gold Medal, Senior Biology Prize</div>
+    <div class="report-link-name">A Sex-Specific Analysis of Osteoarthritic Progression Using In Vitro Simulated Microgravity Exposure</div>
+  </div>
+  <div class="report-link-arrow">&#8599;</div>
+</a>
+<a class="report-link" href="Research/Posters/CD36, Sex Differences, Microgravity, and Osteoarthritis - CWSF '24 Bronze Medal.pdf" target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+  <div class="report-link-text">
+    <div class="report-link-label">Canadian Wide Science Fair · May 2024 · Bronze Medal</div>
+    <div class="report-link-name">CD36, Sex Differences, Microgravity, and Osteoarthritis</div>
+  </div>
+  <div class="report-link-arrow">&#8599;</div>
+</a>
+<div class="report-link">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+  <div class="report-link-text">
+    <div class="report-link-label">Adesida Laboratory Lab Meeting · Jul 2025</div>
+    <div class="report-link-name">Exploring Decellularized Sturgeon Cartilage as a Scaffold for Human Nasal Chondrocytes</div>
+  </div>
+</div>
+<a class="report-link" href="Research/Posters/SIMULATED MICROGRAVITY MODELS SEX DIFFERENCES IN KNEE OSTEOARTHRITIS THROUGH A CD36 REGULATED MECHANOMETABOLIC CIRCUIT - NSERC Summer 2025.pdf" target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+  <div class="report-link-text">
+    <div class="report-link-label">Student Summer Research Day · Aug 2025</div>
+    <div class="report-link-name">Simulated Microgravity Models Sex Differences in Knee Osteoarthritis Through a CD36 Regulated Mechanometabolic Circuit</div>
+  </div>
+  <div class="report-link-arrow">&#8599;</div>
+</a>
+<a class="report-link" href="Research/Posters/Simulating Robotic Ultrasound via Contact Aware RL.pdf" target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+  <div class="report-link-text">
+    <div class="report-link-label">Dean's Research Award Presentation · Dec 2025</div>
+    <div class="report-link-name">Simulating Robotic Ultrasound via Contact-Aware RL</div>
+  </div>
+  <div class="report-link-arrow">&#8599;</div>
+</a>
 
-    <div class="card reveal" data-card>
-      <div class="card-header" onclick="toggleCard(this)">
-        <div class="card-header-left">
-          <div class="card-title">Reinforcement Learning Research Assistant</div>
-          <div class="card-meta">Telerobotic &amp; Biorobotic Systems Group, U of A &nbsp;·&nbsp; Sep 2025 – Present</div>
-        </div>
-        <div class="card-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner"><ul>
-          <li>Contributing to a Sim-to-Real pipeline for autonomous ultrasound scanning using CRESSim-MPM physics engines and Deep RL (SAC).</li>
-          <li>Diagnosed force sensor artifacts by identifying excessive tissue stiffness parameters and large probe step sizes in Unity.</li>
-          <li>Proposed and implemented domain randomization of tissue properties, improving trained agent robustness across varied imaging conditions.</li>
-          <li>Developed mathematical frameworks for tumor boundary gradient definitions to enable realistic tissue heterogeneity modeling.</li>
-        </ul></div>
-      </div>
-    </div>
+<h3>Papers</h3>
+<ul>
+  <li><a href="papers/mask-reliability.html">Reference-Free Per-Mask Reliability Assessment for Whole-Body Anatomical Segmentation Across CT and MRI</a> <span class="meta">· GenAI for Health @ NeurIPS 2026 · first author</span></li>
+  <li><a href="papers/ocr-phases.html">Oxygen Consumption Rate-Defined Phases Couple Metabolism to Matrix Dynamics in Chondrocyte–Mesenchymal Stromal Cell Co-Culture</a> <span class="meta">· The FASEB Journal, 2026</span></li>
+  <li><a href="papers/cd36-microgravity.html">Simulated Microgravity Models Sex Differences in Knee Osteoarthritis through a CD36-Regulated Mechano-metabolic Circuit</a> <span class="meta">· Cell Communication and Signaling, 2026</span></li>
+</ul>
+<p>Summaries and interactive versions of each are in <a href="publications.html">Publications</a>.</p>
 
-    <div class="card reveal" data-card>
-      <div class="card-header" onclick="toggleCard(this)">
-        <div class="card-header-left">
-          <div class="card-title">Tissue Engineering Research Assistant</div>
-          <div class="card-meta">Adesida Laboratory, U of A &nbsp;·&nbsp; Nov 2023 – Aug 2025</div>
-        </div>
-        <div class="card-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner"><ul>
-          <li>Automated quantification of 100+ images with Python using vectorized operations — 50% reduction in manual analysis time.</li>
-          <li>Calibrated the Lumen X Gen 3 Bioprinter through 15+ iterations, achieving actual prints for PEGDA-based bioinks with custom 3D-printed chamber components.</li>
-          <li>Engineered 3 constructs from mesenchymal stem cells and auricular cartilage donors over 4 months.</li>
-          <li>Developed and characterized a marine collagen-derived cartilage scaffold for nasal reconstruction, optimizing for biocompatibility.</li>
-          <li>Validated a simulated microgravity rotating-wall vessel bioreactor across 12 samples, successfully inducing osteoarthritic phenotypes.</li>
-          <li>Diagnosed hysteresis behavior during microsquisher testing and eliminated artifacts by adjusting pellet loading parameters.</li>
-          <li>Addressed reviewer comments during the peer review process.</li>
-        </ul></div>
-      </div>
-    </div>
-  </section>
+<h2>Awards</h2>
+<ul class="plain">
+  <li><strong>International HeartHackathon</strong> <span class="meta">· Jun 2025</span><br />Finalist</li>
+  <li><strong>Canadian Wide Science Fair</strong> <span class="meta">· May 2024</span><br />Bronze Medal · $10,000 in scholarships</li>
+  <li><strong>Edmonton Regional Science Fair</strong> <span class="meta">· Feb 2024</span><br />Gold Medal · Senior Biology Award · Ranked 1st in Edmonton</li>
+  <li><strong>Canadian History Bowl</strong> <span class="meta">· May 2023</span><br />Ranked 3rd in Canada</li>
+  <li><strong>Cyber Titans National Qualifier (Linux)</strong> <span class="meta">· Jan 2023</span><br />Ranked 7th in Canada</li>
+  <li><strong>Cyber Titans National Qualifier (Linux)</strong> <span class="meta">· Jan 2022</span><br />Ranked 8th in Canada</li>
+</ul>
 
-  <!-- ──────────────── PUBLICATIONS ──────────────── -->
-  <div class="divider"></div>
-  <section id="publications">
-    <div class="reveal">
-      <div class="section-label">Publications</div>
-      <h2 class="section-title">Posters &amp; Papers</h2>
-    </div>
+<h2>Contact</h2>
+<ul>
+  <li>Email: <a href="mailto:aahil2@ualberta.ca">aahil2@ualberta.ca</a></li>
+  <li>GitHub: <a href="https://github.com/sugoiiia" target="_blank" rel="noopener noreferrer">sugoiiia</a></li>
+  <li>LinkedIn: <a href="https://www.linkedin.com/in/aahil-ansari-477451265/" target="_blank" rel="noopener noreferrer">aahil-ansari</a></li>
+  <li>Phone: <a href="tel:+17802438807">780-243-8807</a></li>
+</ul>
+</main>
 
-    <div class="reveal">
-      <div class="section-label" style="margin-top:8px">Posters</div>
-    </div>
-    <div class="poster-list">
-
-      <div class="poster-item reveal">
-        <a href="Research/Posters/A Sex-Specific Analysis of Osteoarthritic Progression Using In Vitro Simulated Microgravity Exposure - ERSF '24, Gold Medal.pdf" target="_blank" rel="noopener noreferrer" class="p-thumb">
-          <embed src="Research/Posters/A Sex-Specific Analysis of Osteoarthritic Progression Using In Vitro Simulated Microgravity Exposure - ERSF '24, Gold Medal.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" type="application/pdf" />
-        </a>
-        <div class="p-info">
-          <div class="p-title"><a href="Research/Posters/A Sex-Specific Analysis of Osteoarthritic Progression Using In Vitro Simulated Microgravity Exposure - ERSF '24, Gold Medal.pdf" target="_blank" rel="noopener noreferrer">A Sex-Specific Analysis of Osteoarthritic Progression Using In Vitro Simulated Microgravity Exposure</a></div>
-          <div class="p-venue">Edmonton Regional Science Fair &middot; February 2024</div>
-          <div class="p-awards"><span class="t-badge">Gold Medal</span><span class="t-badge">Senior Biology Prize</span></div>
-        </div>
-      </div>
-
-      <div class="poster-item reveal">
-        <a href="Research/Posters/CD36, Sex Differences, Microgravity, and Osteoarthritis - CWSF '24 Bronze Medal.pdf" target="_blank" rel="noopener noreferrer" class="p-thumb">
-          <embed src="Research/Posters/CD36, Sex Differences, Microgravity, and Osteoarthritis - CWSF '24 Bronze Medal.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" type="application/pdf" />
-        </a>
-        <div class="p-info">
-          <div class="p-title"><a href="Research/Posters/CD36, Sex Differences, Microgravity, and Osteoarthritis - CWSF '24 Bronze Medal.pdf" target="_blank" rel="noopener noreferrer">CD36, Sex Differences, Microgravity, and Osteoarthritis</a></div>
-          <div class="p-venue">Canadian Wide Science Fair &middot; May 2024</div>
-          <div class="p-awards"><span class="t-badge">Bronze Medal</span></div>
-        </div>
-      </div>
-
-      <div class="poster-item reveal">
-        <div class="p-thumb">
-          <div class="p-thumb-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </div>
-        </div>
-        <div class="p-info">
-          <div class="p-title">Exploring Decellularized Sturgeon Cartilage as a Scaffold for Human Nasal Chondrocytes</div>
-          <div class="p-venue">Adesida Laboratory Lab Meeting &middot; July 2025</div>
-        </div>
-      </div>
-
-      <div class="poster-item reveal">
-        <a href="Research/Posters/SIMULATED MICROGRAVITY MODELS SEX DIFFERENCES IN KNEE OSTEOARTHRITIS THROUGH A CD36 REGULATED MECHANOMETABOLIC CIRCUIT - NSERC Summer 2025.pdf" target="_blank" rel="noopener noreferrer" class="p-thumb">
-          <embed src="Research/Posters/SIMULATED MICROGRAVITY MODELS SEX DIFFERENCES IN KNEE OSTEOARTHRITIS THROUGH A CD36 REGULATED MECHANOMETABOLIC CIRCUIT - NSERC Summer 2025.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" type="application/pdf" />
-        </a>
-        <div class="p-info">
-          <div class="p-title"><a href="Research/Posters/SIMULATED MICROGRAVITY MODELS SEX DIFFERENCES IN KNEE OSTEOARTHRITIS THROUGH A CD36 REGULATED MECHANOMETABOLIC CIRCUIT - NSERC Summer 2025.pdf" target="_blank" rel="noopener noreferrer">Simulated Microgravity Models Sex Differences in Knee Osteoarthritis Through a CD36 Regulated Mechanometabolic Circuit</a></div>
-          <div class="p-venue">Student Summer Research Day &middot; August 2025</div>
-        </div>
-      </div>
-
-      <div class="poster-item reveal">
-        <a href="Research/Posters/Simulating Robotic Ultrasound via Contact Aware RL.pdf" target="_blank" rel="noopener noreferrer" class="p-thumb">
-          <embed src="Research/Posters/Simulating Robotic Ultrasound via Contact Aware RL.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" type="application/pdf" />
-        </a>
-        <div class="p-info">
-          <div class="p-title"><a href="Research/Posters/Simulating Robotic Ultrasound via Contact Aware RL.pdf" target="_blank" rel="noopener noreferrer">Simulating Robotic Ultrasound via Contact-Aware RL</a></div>
-          <div class="p-venue">Dean's Research Award Presentation &middot; December 2025</div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="reveal" style="margin-top:32px">
-      <div class="section-label">Papers in Progress</div>
-    </div>
-    <div style="display:flex; flex-direction:column; gap:12px">
-      <div class="paper-item reveal">
-        <div class="p-num">01</div>
-        <div class="p-title">Simulated Microgravity Models Sex Differences in Knee Osteoarthritis through a CD36-Regulated Mechano-metabolic Circuit</div>
-        <div class="p-status"><span class="dot"></span> Under peer review</div>
-      </div>
-      <div class="paper-item reveal">
-        <div class="p-num">02</div>
-        <div class="p-title">Oxygen Consumption Rate-Defined Phases Couple Metabolism to Matrix Dynamics in Chondrocyte–Mesenchymal Stem Cell Co-Culture</div>
-        <div class="p-status"><span class="dot"></span> Under peer review</div>
-      </div>
-    </div>
-  </section>
-
-</div><!-- /wrapper -->
-
+<script src="vault.js"></script>
 <script src="shared.js"></script>
-<script>
-// ─── EXPANDABLE CARDS ───
-function toggleCard(header){
-  var card = header.closest('.card');
-  var wasOpen = card.classList.contains('open');
-  document.querySelectorAll('.card.open').forEach(function(c){ c.classList.remove('open'); });
-  if(!wasOpen) card.classList.add('open');
-}
-</script>
 </body>
 </html>

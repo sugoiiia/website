@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oxygen Use Tracks Cartilage Formation · Aahil Ansari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../shared.css" />
+</head>
+<body data-note="paper-ocr">
+
+<main class="note">
+<h1>Oxygen Use Tracks Cartilage Formation</h1>
+<p class="meta">The FASEB Journal · September 2026</p>
+<p class="cite"><i>Oxygen Consumption Rate-Defined Phases Couple Metabolism to Matrix Dynamics in Chondrocyte–Mesenchymal Stromal Cell Co-Culture</i><br />Ma Z, McEachern L, Lan X, Li DX, <b>Ansari AA</b>, Au I, Barker M, Kunze M, Mulet-Sierra A, Adesida AB</p>
+<div class="paper-links">
+  <a href="https://pubmed.ncbi.nlm.nih.gov/42750492/" target="_blank" rel="noopener noreferrer">PubMed ↗</a>
+  <a href="https://doi.org/10.1096/fj.202601365R" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13583537/" target="_blank" rel="noopener noreferrer">Free full text ↗</a>
+</div>
+
+<p class="intro">Normally, the only way to check how well lab-grown cartilage is forming is to destroy a sample and test it. This paper shows that the cells' oxygen use, which can be measured continuously without touching the tissue, tracks each stage of cartilage formation.</p>
+
+<h2>In short</h2>
+<ul>
+  <li>We grew small cartilage pellets from nasal chondrocytes (NC, cartilage cells), mesenchymal stromal cells (MSC, cells that can become cartilage), and mixes of the two at 3:1, 2:1, 1:1, 1:2 and 1:3.</li>
+  <li>Oxygen consumption rate (OCR) was recorded continuously for 27 days and compared with gene expression, histology, matrix content (GAG/DNA) and compression stiffness.</li>
+  <li>Every group's oxygen use followed the same three phases, but the details depended strongly on the NC:MSC ratio.</li>
+</ul>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">27 <small>days</small></div><div class="stat-text">of continuous, non-destructive oxygen readings</div></div>
+  <div class="stat"><div class="stat-num">3 <small>phases</small></div><div class="stat-text">showed up reproducibly in every oxygen trace</div></div>
+  <div class="stat"><div class="stat-num">3:1</div><div class="stat-text">NC:MSC gave the most matrix (GAG)</div></div>
+  <div class="stat"><div class="stat-num">1:3</div><div class="stat-text">NC:MSC gave the stiffest pellets</div></div>
+</div>
+
+<h2>Explore it</h2>
+<div class="viz" id="ocr-viz">
+  <div class="viz-label">Drag through the 27 days, then pick a cell mix</div>
+  <svg viewBox="0 0 600 70" role="img" aria-label="Timeline of the three culture phases">
+    <rect x="0"   y="18" width="200" height="26" rx="3" fill="rgba(201,168,76,.22)"/>
+    <rect x="200" y="18" width="333" height="26" rx="0" fill="rgba(201,168,76,.42)"/>
+    <rect x="467" y="18" width="66"  height="26" fill="url(#ocr-hatch)"/>
+    <rect x="533" y="18" width="67"  height="26" rx="3" fill="rgba(201,168,76,.7)"/>
+    <defs><pattern id="ocr-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="rgba(14,14,14,.45)"/></pattern></defs>
+    <text x="100" y="35" text-anchor="middle" font-size="12" fill="#efeadd" font-family="Inter">I</text>
+    <text x="366" y="35" text-anchor="middle" font-size="12" fill="#efeadd" font-family="Inter">II</text>
+    <text x="566" y="35" text-anchor="middle" font-size="12" fill="#0e0e0e" font-family="Inter">III</text>
+    <g font-family="JetBrains Mono" font-size="10" fill="#7a7568">
+      <text x="0" y="62">day 0</text><text x="200" y="62" text-anchor="middle">9</text>
+      <text x="467" y="62" text-anchor="middle">21</text><text x="533" y="62" text-anchor="middle">24</text>
+      <text x="600" y="62" text-anchor="end">27</text>
+    </g>
+    <line id="ocr-marker" x1="0" x2="0" y1="10" y2="52" stroke="#e6c66a" stroke-width="2"/>
+  </svg>
+  <input type="range" id="ocr-day" min="0" max="27" step="1" value="5" aria-label="Day of culture" />
+  <div class="viz-row"><span>day <span id="ocr-day-num">5</span></span><span>OCR phase</span></div>
+  <p class="viz-out" id="ocr-phase"></p>
+
+  <div class="filter-bar" id="ocr-ratio" style="margin-top:18px">
+    <button data-r="3">3:1</button><button data-r="2">2:1</button><button data-r="1">1:1</button>
+    <button data-r="0.5">1:2</button><button data-r="0.333" class="active">1:3</button>
+  </div>
+  <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <svg id="ocr-pellet" viewBox="0 0 120 120" style="width:110px;flex:none" role="img" aria-label="Pellet cell mix"></svg>
+    <p class="viz-out" id="ocr-mix" style="margin:0;flex:1;min-width:220px"></p>
+  </div>
+  <p class="viz-note">Gold dots are nasal chondrocytes and pale dots are MSCs. Everything here comes from the paper's abstract.</p>
+</div>
+
+<h2>Why it matters</h2>
+<p>Oxygen use can work as a live progress bar for engineered cartilage. It also gives a simple recipe: use NC-rich mixes when you want hyaline-like matrix, and MSC-rich mixes when you want stiffness, while watching for hypertrophy.</p>
+
+<h2>My part</h2>
+<p class="muted">[what you did on this paper]</p>
+</main>
+
+<script src="../vault.js"></script>
+<script src="../shared.js"></script>
+<script>
+(function () {
+  var day = document.getElementById('ocr-day'), num = document.getElementById('ocr-day-num');
+  var marker = document.getElementById('ocr-marker'), phase = document.getElementById('ocr-phase');
+  function showDay() {
+    var d = +day.value, x = d / 27 * 600;
+    num.textContent = d;
+    marker.setAttribute('x1', x); marker.setAttribute('x2', x);
+    phase.innerHTML =
+      d < 9   ? '<strong>Phase I: condensation and priming.</strong> Cells pack together into a pellet and get ready to differentiate.' :
+      d < 21  ? '<strong>Phase II: differentiation and matrix synthesis.</strong> Cells turn into cartilage cells and build matrix.' :
+      d < 24  ? '<strong>Phase II → III.</strong> Depending on the mix, matrix building winds down somewhere between Day 21 and Day 24.' :
+                '<strong>Phase III: maturation and remodeling.</strong> Oxygen use drops near Day 24 as metabolism settles in most groups. The 1:3 mix is the exception and keeps respiring.';
+  }
+  day.addEventListener('input', showDay); showDay();
+
+  var MIX = {
+    '3':     '<strong>NC-rich.</strong> Low oxygen sets in early (with a brief HIF-1α spike), and the cartilage genes SOX9, then ACAN and COL2A1, switch on sooner. This mix makes the most matrix (GAG) of any group.',
+    '2':     '<strong>NC-rich.</strong> The same early low-oxygen phase and faster cartilage-gene switch-on seen in the NC-rich group.',
+    '1':     '<strong>Even split</strong>, sitting between the NC-rich and MSC-rich groups.',
+    '0.5':   '<strong>MSC-rich.</strong> Oxygen use stays high late in culture (higher PGC-1α), along with more remodeling and hypertrophy markers (COL10A1, MMP13).',
+    '0.333': '<strong>MSC-rich.</strong> The stiffest pellets of all, despite less matrix per cell. Its respiration held steady or rose after Day 24 instead of settling.'
+  };
+  var pellet = document.getElementById('ocr-pellet'), mix = document.getElementById('ocr-mix');
+  // fixed dot layout (sunflower spiral) so switching ratios only recolours dots
+  var dots = '', N = 48;
+  for (var i = 0; i < N; i++) {
+    var r = 50 * Math.sqrt((i + 0.5) / N), a = i * 2.39996;
+    dots += '<circle cx="' + (60 + r * Math.cos(a)).toFixed(1) + '" cy="' + (60 + r * Math.sin(a)).toFixed(1) + '" r="4.2"/>';
+  }
+  pellet.innerHTML = '<circle cx="60" cy="60" r="57" fill="none" stroke="#262320"/>' + dots;
+  var circles = pellet.querySelectorAll('circle[r="4.2"]');
+  function showMix(btn) {
+    var ratio = +btn.dataset.r, nc = Math.round(N * ratio / (ratio + 1));
+    // spread the NC dots evenly through the pellet
+    circles.forEach(function (c, i) { c.setAttribute('fill', Math.floor((i + 1) * nc / N) > Math.floor(i * nc / N) ? '#c9a84c' : '#5a5548'); });
+    mix.innerHTML = MIX[btn.dataset.r];
+    document.querySelectorAll('#ocr-ratio button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+  }
+  document.getElementById('ocr-ratio').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showMix(b); });
+  showMix(document.querySelector('#ocr-ratio button[data-r="3"]'));
+})();
+</script>
+</body>
+</html>

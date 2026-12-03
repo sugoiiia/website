@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD36, Microgravity &amp; Knee OA · Aahil Ansari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../shared.css" />
+<style>
+  .chain { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border);
+          font-size: 14px; color: var(--faint); transition: color .25s, border-color .25s, background .25s; }
+  .step .n { font-family: var(--mono); font-size: 11px; width: 16px; flex: none; }
+  .step.on { color: var(--text-hi); border-color: rgba(201,168,76,.55); background: var(--gold-soft); }
+  .step.cut { color: var(--muted); border-style: dashed; text-decoration: line-through; text-decoration-color: var(--gold); }
+  .arrow { height: 14px; margin-left: 19px; border-left: 1px solid var(--border); }
+  .arrow.on { border-left-color: var(--gold); }
+  @media (prefers-reduced-motion: reduce) { .step { transition: none; } }
+</style>
+</head>
+<body data-note="paper-cd36">
+
+<main class="note">
+<h1>CD36, Microgravity &amp; Knee OA</h1>
+<p class="meta">Cell Communication and Signaling · March 2026</p>
+<p class="cite"><i>Simulated microgravity models sex differences in knee osteoarthritis through a CD36-regulated mechano-metabolic circuit</i><br />Ma Z, Lin H, Young D, <b>Ansari A</b>, Kunze M, Mulet-Sierra A, Febbraio M, Graf D, Dufour A, Adesida AB</p>
+<div class="paper-links">
+  <a href="https://pubmed.ncbi.nlm.nih.gov/41832555/" target="_blank" rel="noopener noreferrer">PubMed ↗</a>
+  <a href="https://doi.org/10.1186/s12964-026-02800-8" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13101126/" target="_blank" rel="noopener noreferrer">Free full text ↗</a>
+</div>
+
+<p class="intro">Knee osteoarthritis affects women and men differently, but nobody knows exactly why. We used simulated microgravity, which removes the mechanical loading a joint normally feels, to recreate OA-like damage in the meniscus. We found that a fat-handling receptor called CD36 drives that damage in females.</p>
+
+<h2>In short</h2>
+<ul>
+  <li><strong>Human tissue:</strong> menisci from female knee-replacement patients had lost almost all their glycosaminoglycan, had disorganized collagen, and showed more hypertrophy markers.</li>
+  <li><strong>Mice:</strong> at 12 weeks, female mice without CD36 (Cd36−/−) had about 15% less spontaneous mineralization than normal mice.</li>
+  <li><strong>In culture:</strong> mouse menisci were grown for 3 weeks under static conditions or simulated microgravity (SMG), then tracked with micro-CT, histology, RNA-seq and proteomics.</li>
+  <li><strong>The split:</strong> under SMG, females switched on matrix and mechanosignaling pathways, while males showed immune and osteoclast signatures instead.</li>
+</ul>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">~30%</div><div class="stat-text">more mineralization in normal female menisci under SMG by day 21</div></div>
+  <div class="stat"><div class="stat-num">~20–30%</div><div class="stat-text">less SMG-induced mineralization when CD36 is knocked out (females)</div></div>
+  <div class="stat"><div class="stat-num">~15%</div><div class="stat-text">less mineralization in Cd36−/− female mice at 12 weeks</div></div>
+</div>
+
+<h2>Explore it</h2>
+<div class="viz">
+  <div class="viz-label">The proposed circuit: pick a sex, then switch CD36 on or off</div>
+  <div class="filter-bar" id="cd-sex">
+    <button data-v="f" class="active">female</button><button data-v="m">male</button>
+    <span style="width:14px"></span>
+    <button data-g="wt" class="active">CD36 present</button><button data-g="ko">CD36 knocked out</button>
+  </div>
+  <div class="chain" id="cd-chain">
+    <div class="step"><span class="n">1</span>Mechanical unloading (simulated microgravity)</div><div class="arrow"></div>
+    <div class="step"><span class="n">2</span>Extracellular matrix integrity disrupted</div><div class="arrow"></div>
+    <div class="step"><span class="n">3</span>CD36 lipid handling switches on</div><div class="arrow"></div>
+    <div class="step"><span class="n">4</span>Ca / PI3K / AMPK signalling</div><div class="arrow"></div>
+    <div class="step"><span class="n">5</span>More mitochondrial respiration and oxidative stress</div><div class="arrow"></div>
+    <div class="step"><span class="n">6</span>Matrix breakdown and mineralization</div>
+  </div>
+  <p class="viz-out" id="cd-out"></p>
+  <p class="viz-note">The circuit is the paper's proposed model for females. The numbers come from the abstract.</p>
+</div>
+
+<h2>Why it matters</h2>
+<p>Simulated microgravity gives a controllable way to model sex-dependent knee OA in the lab. It also points to CD36 as a possible drug target for knee OA, specifically in women.</p>
+
+<h2>My part</h2>
+<p class="muted">[what you did on this paper]</p>
+</main>
+
+<script src="../vault.js"></script>
+<script src="../shared.js"></script>
+<script>
+(function () {
+  var sex = 'f', geno = 'wt';
+  var steps = document.querySelectorAll('#cd-chain .step'), arrows = document.querySelectorAll('#cd-chain .arrow');
+  var out = document.getElementById('cd-out');
+  function render() {
+    // how far along the chain lights up, and which step (if any) is cut
+    var lit = sex === 'm' ? 1 : geno === 'ko' ? 2 : 6, cut = sex === 'f' && geno === 'ko' ? 3 : 0;
+    steps.forEach(function (s, i) { s.classList.toggle('on', i < lit); s.classList.toggle('cut', i + 1 === cut); });
+    arrows.forEach(function (a, i) { a.classList.toggle('on', i + 1 < lit); });
+    out.innerHTML =
+      sex === 'f' && geno === 'wt' ? '<strong>Normal female menisci:</strong> SMG raised mineralization by about 25% at day 7 and 30% at day 21 compared with static culture. Cartilage proteins (Col2a1, Col11a1, Acan) dropped while oxidative-phosphorylation proteins rose.' :
+      sex === 'f'                  ? '<strong>Females without CD36:</strong> SMG-induced mineralization was about 20–30% lower than in normal females, and the cartilage matrix (Safranin-O, type II collagen) stayed intact. Mitochondrial respiratory proteins were lower too.' :
+      geno === 'wt'                ? '<strong>Males:</strong> SMG had minimal effect on mineralization. Their gene expression shifted toward immune and osteoclast signatures rather than the female matrix-signaling pattern.' :
+                                     '<strong>Males:</strong> SMG had little effect on male menisci to begin with. The CD36 effect described here is female-specific.';
+  }
+  document.getElementById('cd-sex').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.v) sex = b.dataset.v; else geno = b.dataset.g;
+    this.querySelectorAll('button').forEach(function (x) {
+      x.classList.toggle('active', x.dataset.v ? x.dataset.v === sex : x.dataset.g === geno);
+    });
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
