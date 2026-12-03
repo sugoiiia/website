@@ -3,217 +3,80 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ARVP: Front Panel — Aahil Ansari</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<title>ARVP: Front Panel · Aahil Ansari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../shared.css" />
-<style>
-  .wrapper {
-    position: relative; z-index: 2;
-    max-width: 720px; margin: 0 auto; padding: 0 28px;
-    padding-top: 96px; padding-bottom: 80px;
-  }
-  .back-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    color: var(--text-dim); text-decoration: none; font-size: 12px;
-    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 32px;
-    transition: color .2s;
-  }
-  .back-link:hover { color: var(--accent); }
-  .project-title {
-    font-family: var(--display); font-size: clamp(32px, 6vw, 52px);
-    font-weight: 800; color: #fff; line-height: 1.1;
-    letter-spacing: -.02em; margin-bottom: 16px;
-    opacity: 0; transform: translateY(12px);
-    animation: fadeUp .6s .2s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .project-meta {
-    font-size: 12px; color: var(--text-dim); letter-spacing: .06em; margin-bottom: 36px;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .5s .4s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .project-section { margin-bottom: 40px; }
-  .section-content {
-    list-style: none; display: flex; flex-direction: column; gap: 6px;
-  }
-  .section-content li {
-    font-size: 14px; color: var(--text); line-height: 1.75;
-    padding-left: 16px; position: relative;
-  }
-  .section-content li::before {
-    content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
-  }
-  .project-intro { font-size: 14px; color: var(--text); line-height: 1.75; max-width: 560px; margin-bottom: 36px; }
-
-  .gallery-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
-  }
-  .gallery-grid img {
-    width: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 6px;
-    cursor: pointer; display: block;
-    transition: opacity .2s, transform .2s cubic-bezier(.25,.46,.45,.94);
-  }
-  .gallery-grid img:hover { opacity: 0.85; transform: scale(0.99); }
-  .gallery-item { margin: 0; }
-  .gallery-caption {
-    font-family: var(--mono); font-size: 11px; color: var(--text-dim);
-    letter-spacing: .04em; margin-top: 6px; line-height: 1.4;
-  }
-
-  #lightbox {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
-  }
-  #lightbox.open { display: flex; }
-  #lightbox-img { max-height: 90vh; max-width: 90vw; object-fit: contain; border-radius: 3px; display: block; }
-  .lb-btn {
-    position: absolute; top: 50%; transform: translateY(-50%);
-    background: none; border: none; cursor: pointer;
-    color: var(--accent); font-size: 48px; line-height: 1;
-    padding: 16px 20px; opacity: 0.7; transition: opacity .2s;
-    font-family: var(--mono); font-weight: 300; user-select: none;
-  }
-  .lb-btn:hover { opacity: 1; }
-  #lb-prev { left: 12px; }
-  #lb-next { right: 12px; }
-  #lb-close {
-    position: absolute; top: 16px; right: 20px;
-    background: none; border: none; cursor: pointer;
-    color: var(--text-dim); font-size: 28px; line-height: 1;
-    padding: 8px; opacity: 0.6; transition: opacity .2s, color .2s; font-family: var(--mono);
-  }
-  #lb-close:hover { opacity: 1; color: var(--accent); }
-
-  @media (max-width: 480px) {
-    nav { gap: 4px; } nav a { font-size: 11px; padding: 5px 9px; }
-    .wrapper { padding-left: 18px; padding-right: 18px; }
-  }
-</style>
 </head>
-<body>
+<body data-note="arvp-front-panel">
 
-<div class="glow" id="glow"></div>
+<main class="note">
+<h1>ARVP: Front Panel</h1>
+<p class="meta">ARVP</p>
 
-<nav>
-  <a href="../index.html">Home</a>
-  <a href="../work.html">Work</a>
-  <a href="../photography.html">Photography</a>
-  <a href="../about.html">About</a>
-</nav>
+<p class="intro">Structural front panel that rigidly ties both frame halves together while consolidating two cameras and a self-waterproofed OLED display.</p>
 
-<div class="wrapper">
-
-  <a href="arvp.html" class="back-link">&#8592; ARVP</a>
-
-  <h1 class="project-title">ARVP: Front Panel</h1>
-  <p class="project-meta">ARVP &nbsp;·&nbsp; Mechanical</p>
-
-  <div class="divider"></div>
-
-  <p class="project-intro">Structural front panel that rigidly ties both frame halves together while consolidating two cameras and a self-waterproofed OLED display.</p>
-
-  <div class="project-section reveal">
-    <div class="section-label">Gallery</div>
-    <div class="gallery-grid" id="gallery">
-      <figure class="gallery-item">
-        <img src="../ARVP/Front Panel/panel_irl.png" alt="Front panel IRL" loading="lazy" />
-        <figcaption class="gallery-caption">Front panel IRL</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="../ARVP/Front Panel/enclosure.png" alt="Front panel enclosure" loading="lazy" />
-        <figcaption class="gallery-caption">Front panel enclosure</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="../ARVP/Front Panel/enclosure_gasket_sealant.png" alt="Enclosure gasket sealant" loading="lazy" />
-        <figcaption class="gallery-caption">Enclosure gasket sealant</figcaption>
-      </figure>
-    </div>
+<section>
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <figure>
+      <img src="../ARVP/Front Panel/panel_irl.webp" alt="Front panel IRL" loading="lazy" />
+      <figcaption>Front panel IRL</figcaption>
+    </figure>
+    <figure>
+      <img src="../ARVP/Front Panel/enclosure.webp" alt="Front panel enclosure" loading="lazy" />
+      <figcaption>Front panel enclosure</figcaption>
+    </figure>
+    <figure>
+      <img src="../ARVP/Front Panel/enclosure_gasket_sealant.webp" alt="Enclosure gasket sealant" loading="lazy" />
+      <figcaption>Enclosure gasket sealant</figcaption>
+    </figure>
   </div>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Problem</div>
-    <ul class="section-content">
-      <li>The frame was in two separate halves, each carrying its own camera, with nothing rigidly connecting them at the front</li>
-      <li>During jerky rolls the two halves could shift relative to each other, which knocked the thrusters out of alignment, so the bot no longer thrust where it was calibrated to</li>
-      <li>The front also needed an OLED display, and everything up front had to survive underwater</li>
-    </ul>
-  </div>
+<section>
+  <h2>Problem</h2>
+  <ul>
+    <li>The frame was in two separate halves, each carrying its own camera, with nothing rigidly connecting them at the front</li>
+    <li>During jerky rolls the two halves could shift relative to each other, which knocked the thrusters out of alignment, so the bot no longer thrust where it was calibrated to</li>
+    <li>The front also needed an OLED display, and everything up front had to survive underwater</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Proposed Solution</div>
-    <ul class="section-content">
-      <li>Design one front panel that ties both frame halves together into a single rigid front face, so the frame moves as one body and the thrusters stay aligned through hard maneuvers</li>
-      <li>Use that same panel to consolidate both cameras and a waterproofed OLED, since the structural piece was already there</li>
-    </ul>
-  </div>
+<section>
+  <h2>Proposed Solution</h2>
+  <ul>
+    <li>Design one front panel that ties both frame halves together into a single rigid front face, so the frame moves as one body and the thrusters stay aligned through hard maneuvers</li>
+    <li>Use that same panel to consolidate both cameras and a waterproofed OLED, since the structural piece was already there</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Design Process</div>
-    <ul class="section-content">
-      <li>Designed the panel as a structural member that bridges and closes the previously open front of the frame, locking the two halves together so they can't shift relative to each other during rolls</li>
-      <li>Waterproofed the OLED myself using a combination of epoxy, 3D printing, ethernet cables, and gasket sealant to keep water out of the display</li>
-      <li>Consolidated the two cameras and the sealed OLED into that same panel, so one part serves as the front face, the display housing, and a structural tie</li>
-    </ul>
-  </div>
+<section>
+  <h2>Design Process</h2>
+  <ul>
+    <li>Designed the panel as a structural member that bridges and closes the previously open front of the frame, locking the two halves together so they can't shift relative to each other during rolls</li>
+    <li>Waterproofed the OLED myself using a combination of epoxy, 3D printing, ethernet cables, and gasket sealant to keep water out of the display</li>
+    <li>Consolidated the two cameras and the sealed OLED into that same panel, so one part serves as the front face, the display housing, and a structural tie</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Final Product</div>
-    <ul class="section-content">
-      <li>A single front panel that rigidly joins both frame halves, keeping the thrusters aligned through the jerky motion that used to offset them</li>
-      <li>Same panel carries two cameras and a self-waterproofed OLED, doing structural, sensing, and display duty in one part</li>
-    </ul>
-  </div>
+<section>
+  <h2>Final Product</h2>
+  <ul>
+    <li>A single front panel that rigidly joins both frame halves, keeping the thrusters aligned through the jerky motion that used to offset them</li>
+    <li>Same panel carries two cameras and a self-waterproofed OLED, doing structural, sensing, and display duty in one part</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Next Steps</div>
-    <ul class="section-content">
-      <li>[description coming soon]</li>
-    </ul>
-  </div>
+<section>
+  <h2>Next Steps</h2>
+  <ul>
+    <li>[description coming soon]</li>
+  </ul>
+</section>
+</main>
 
-</div><!-- /wrapper -->
-
-<div id="lightbox">
-  <button id="lb-close" aria-label="Close">&#215;</button>
-  <button class="lb-btn" id="lb-prev" aria-label="Previous">&#8249;</button>
-  <img id="lightbox-img" alt="" />
-  <button class="lb-btn" id="lb-next" aria-label="Next">&#8250;</button>
-</div>
-
+<script src="../vault.js"></script>
 <script src="../shared.js"></script>
-<script>
-(function(){
-  var lightbox = document.getElementById('lightbox');
-  var lbImg    = document.getElementById('lightbox-img');
-  var lbPrev   = document.getElementById('lb-prev');
-  var lbNext   = document.getElementById('lb-next');
-  var lbClose  = document.getElementById('lb-close');
-  var imgs = [], current = 0;
-
-  function open(index){
-    imgs = Array.from(document.querySelectorAll('#gallery img'));
-    current = ((index % imgs.length) + imgs.length) % imgs.length;
-    show(); lightbox.classList.add('open'); document.body.style.overflow = 'hidden';
-  }
-  function close(){ lightbox.classList.remove('open'); document.body.style.overflow = ''; }
-  function show(){ lbImg.src = imgs[current].src; lbImg.alt = imgs[current].alt || ''; }
-  function prev(){ current = (current - 1 + imgs.length) % imgs.length; show(); }
-  function next(){ current = (current + 1) % imgs.length; show(); }
-
-  document.getElementById('gallery').addEventListener('click', function(e){
-    var img = e.target.closest('img'); if(!img) return;
-    open(Array.from(document.querySelectorAll('#gallery img')).indexOf(img));
-  });
-  lbPrev.addEventListener('click', function(e){ e.stopPropagation(); prev(); });
-  lbNext.addEventListener('click', function(e){ e.stopPropagation(); next(); });
-  lbClose.addEventListener('click', close);
-  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) close(); });
-  document.addEventListener('keydown', function(e){
-    if(!lightbox.classList.contains('open')) return;
-    if(e.key === 'ArrowLeft')  prev();
-    if(e.key === 'ArrowRight') next();
-    if(e.key === 'Escape')     close();
-  });
-})();
-</script>
 </body>
 </html>

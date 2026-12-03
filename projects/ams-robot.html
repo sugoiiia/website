@@ -3,240 +3,85 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AMS 2026 Robot — Aahil Ansari</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<title>AMS 2026 Robot · Aahil Ansari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../shared.css" />
-<style>
-  .wrapper {
-    position: relative; z-index: 2;
-    max-width: 720px; margin: 0 auto; padding: 0 28px;
-    padding-top: 96px; padding-bottom: 80px;
-  }
-  .back-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    color: var(--text-dim); text-decoration: none; font-size: 12px;
-    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 32px;
-    transition: color .2s;
-  }
-  .back-link:hover { color: var(--accent); }
-  .project-title {
-    font-family: var(--display); font-size: clamp(32px, 6vw, 52px);
-    font-weight: 800; color: #fff; line-height: 1.1;
-    letter-spacing: -.02em; margin-bottom: 16px;
-    opacity: 0; transform: translateY(12px);
-    animation: fadeUp .6s .2s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .project-meta {
-    font-size: 12px; color: var(--text-dim); letter-spacing: .06em; margin-bottom: 36px;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .5s .4s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .project-section { margin-bottom: 40px; }
-  .section-content {
-    list-style: none; display: flex; flex-direction: column; gap: 6px;
-  }
-  .section-content li {
-    font-size: 14px; color: var(--text); line-height: 1.75;
-    padding-left: 16px; position: relative;
-  }
-  .section-content li::before {
-    content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
-  }
-
-  .gallery-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
-  }
-  .gallery-grid img {
-    width: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 6px;
-    cursor: pointer; display: block;
-    transition: opacity .2s, transform .2s cubic-bezier(.25,.46,.45,.94);
-  }
-  .gallery-grid img:hover { opacity: 0.85; transform: scale(0.99); }
-
-  .repo-link {
-    display: flex; align-items: center; gap: 14px;
-    background: var(--surface); border: 1px solid rgba(200,184,122,.3);
-    border-radius: var(--radius); padding: 18px 22px; margin-bottom: 36px;
-    text-decoration: none; color: inherit;
-    transition: border-color .25s, background .25s;
-    opacity: 0; transform: translateY(10px);
-    animation: fadeUp .6s .55s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .repo-link:hover { border-color: var(--accent); background: var(--accent-dim); }
-  .repo-link svg { width: 22px; height: 22px; flex-shrink: 0; stroke: var(--accent); }
-  .repo-link-text { flex: 1; min-width: 0; }
-  .repo-link-label {
-    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 3px;
-  }
-  .repo-link-name {
-    font-size: 14px; color: #fff; font-weight: 500;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .repo-link-arrow {
-    font-size: 20px; color: var(--accent); flex-shrink: 0; line-height: 1;
-  }
-
-  #lightbox {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
-  }
-  #lightbox.open { display: flex; }
-  #lightbox-img { max-height: 90vh; max-width: 90vw; object-fit: contain; border-radius: 3px; display: block; }
-  .lb-btn {
-    position: absolute; top: 50%; transform: translateY(-50%);
-    background: none; border: none; cursor: pointer;
-    color: var(--accent); font-size: 48px; line-height: 1;
-    padding: 16px 20px; opacity: 0.7; transition: opacity .2s;
-    font-family: var(--mono); font-weight: 300; user-select: none;
-  }
-  .lb-btn:hover { opacity: 1; }
-  #lb-prev { left: 12px; }
-  #lb-next { right: 12px; }
-  #lb-close {
-    position: absolute; top: 16px; right: 20px;
-    background: none; border: none; cursor: pointer;
-    color: var(--text-dim); font-size: 28px; line-height: 1;
-    padding: 8px; opacity: 0.6; transition: opacity .2s, color .2s; font-family: var(--mono);
-  }
-  #lb-close:hover { opacity: 1; color: var(--accent); }
-
-  @media (max-width: 480px) {
-    nav { gap: 4px; } nav a { font-size: 11px; padding: 5px 9px; }
-    .wrapper { padding-left: 18px; padding-right: 18px; }
-  }
-</style>
 </head>
-<body>
+<body data-note="ams-robot">
 
-<div class="glow" id="glow"></div>
+<main class="note">
+<h1>AMS 2026 Robot</h1>
+<p class="meta">AMS Robotics · 2025 – 2026</p>
 
-<nav>
-  <a href="../index.html">Home</a>
-  <a href="../work.html">Work</a>
-  <a href="../photography.html">Photography</a>
-  <a href="../about.html">About</a>
-</nav>
-
-<div class="wrapper">
-
-  <a href="hackathons.html" class="back-link">&#8592; Hackathons</a>
-
-  <h1 class="project-title">AMS 2026 Robot</h1>
-  <p class="project-meta">AMS Robotics &nbsp;·&nbsp; 2025 – 2026 &nbsp;·&nbsp; Mechanical &nbsp;·&nbsp; Software</p>
-
-  <div class="divider"></div>
-
-  <a href="https://github.com/sugoiiia/AMS2026/tree/main/AMS2026/src/maze-autonomous" target="_blank" rel="noopener noreferrer" class="repo-link">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-    <div class="repo-link-text">
-      <div class="repo-link-label">Source Code</div>
-      <div class="repo-link-name">sugoiiia / AMS2026 — maze-autonomous</div>
-    </div>
-    <div class="repo-link-arrow">&#8599;</div>
-  </a>
-
-  <div class="project-section reveal">
-    <div class="section-label">Gallery</div>
-    <div class="gallery-grid" id="gallery">
-      <img src="../AMS 2026 Robot/Robotic_Iso_IRL.jpg" alt="AMS 2026 robot isometric view" loading="lazy" />
-      <img src="../AMS 2026 Robot/Robot_Aahil_Working_IRL.jpg" alt="AMS 2026 robot in use" loading="lazy" />
-    </div>
+<a href="https://github.com/sugoiiia/AMS2026/tree/main/AMS2026/src/maze-autonomous" target="_blank" rel="noopener noreferrer" class="report-link">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+  <div class="report-link-text">
+    <div class="report-link-label">Source Code</div>
+    <div class="report-link-name">sugoiiia / AMS2026 — maze-autonomous</div>
   </div>
+  <div class="report-link-arrow">&#8599;</div>
+</a>
 
-  <div class="project-section reveal">
-    <div class="section-label">Problem</div>
-    <ul class="section-content">
-      <li>Had to build a robot that could navigate an unknown maze autonomously within 6 minutes, on carpet</li>
-      <li>Limited to a standardized hardware kit with no camera, encoder, or navigation library</li>
-      <li>The kit's labeled "IR obstacle sensor" turned out to be a PIR thermal sensor, which detects body heat rather than reflected light and cannot detect wooden walls. Catching this before wiring saved significant debugging time.</li>
-    </ul>
+<section>
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="../AMS 2026 Robot/Robotic_Iso_IRL.webp" alt="AMS 2026 robot isometric view" loading="lazy" />
+    <img src="../AMS 2026 Robot/Robot_Aahil_Working_IRL.webp" alt="AMS 2026 robot in use" loading="lazy" />
   </div>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Proposed Solution</div>
-    <ul class="section-content">
-      <li>Left-hand wall following: maintain a target distance from the left wall at all times. This approach is mathematically guaranteed to solve any simply-connected maze, which the AMS layout qualified as</li>
-      <li>HC-SR04 ultrasonic sensor on the left side for continuous distance measurement, with a secondary digital IR sensor for close-range binary confirmation</li>
-      <li>Gyroscope-based turning using the MPU6050 IMU: instead of turning for a fixed time, the robot integrates its yaw angle in real time and stops exactly when 88 degrees of rotation is measured. Accurate regardless of battery charge or carpet friction</li>
-      <li>Brief reverse before each turn to clear the robot's own turning radius, preventing the rear wheels from clipping the wall mid-pivot</li>
-    </ul>
-  </div>
+<section>
+  <h2>Problem</h2>
+  <ul>
+    <li>Had to build a robot that could navigate an unknown maze autonomously within 6 minutes, on carpet</li>
+    <li>Limited to a standardized hardware kit with no camera, encoder, or navigation library</li>
+    <li>The kit's labeled "IR obstacle sensor" turned out to be a PIR thermal sensor, which detects body heat rather than reflected light and cannot detect wooden walls. Catching this before wiring saved significant debugging time.</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Design Process</div>
-    <ul class="section-content">
-      <li>Evaluated three navigation strategies: random turning, flood-fill mapping, and left-hand wall following. Selected wall following as provably complete for this maze topology while only requiring a single distance sensor</li>
-      <li>Prototyped time-based turning first. Rejected it after testing showed turn angle varied with battery charge and carpet friction. Replaced with IMU yaw integration which measures actual rotation instead of estimating from time</li>
-      <li>Discovered a PWM deadband of 72 on carpet: below this value the motors buzz without producing movement. Applied as a hard floor in the motor control function so every non-zero command actually results in motion</li>
-      <li>Set the ultrasonic timeout return value to 999 instead of 0, so the decision logic could cleanly distinguish "no wall in range" from a potential near-zero sensor reading</li>
-      <li>Tuned the steering differential to 255:170 (fast side to slow side), aggressive enough to correct wall drift but shallow enough not to overshoot the corridor</li>
-    </ul>
-  </div>
+<section>
+  <h2>Proposed Solution</h2>
+  <ul>
+    <li>Left-hand wall following: maintain a target distance from the left wall at all times. This approach is mathematically guaranteed to solve any simply-connected maze, which the AMS layout qualified as</li>
+    <li>HC-SR04 ultrasonic sensor on the left side for continuous distance measurement, with a secondary digital IR sensor for close-range binary confirmation</li>
+    <li>Gyroscope-based turning using the MPU6050 IMU: instead of turning for a fixed time, the robot integrates its yaw angle in real time and stops exactly when 88 degrees of rotation is measured. Accurate regardless of battery charge or carpet friction</li>
+    <li>Brief reverse before each turn to clear the robot's own turning radius, preventing the rear wheels from clipping the wall mid-pivot</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Final Product</div>
-    <ul class="section-content">
-      <li>4WD differential drive robot on an Arduino Mega 2560, with two L298N motor drivers, an HC-SR04 ultrasonic sensor, two digital IR sensors, and a GY-521 MPU6050 IMU</li>
-      <li>Main control loop runs a four-priority decision tree at roughly 200Hz: front wall detected, left wall too close, left wall in range, left wall lost</li>
-      <li>Turn accuracy within roughly 3 degrees of true 90 on competition carpet at full speed</li>
-      <li>Placed 4th out of 16 teams at the Albertaloop Mechatronics Showdown 2026 at the University of Alberta</li>
-    </ul>
-  </div>
+<section>
+  <h2>Design Process</h2>
+  <ul>
+    <li>Evaluated three navigation strategies: random turning, flood-fill mapping, and left-hand wall following. Selected wall following as provably complete for this maze topology while only requiring a single distance sensor</li>
+    <li>Prototyped time-based turning first. Rejected it after testing showed turn angle varied with battery charge and carpet friction. Replaced with IMU yaw integration which measures actual rotation instead of estimating from time</li>
+    <li>Discovered a PWM deadband of 72 on carpet: below this value the motors buzz without producing movement. Applied as a hard floor in the motor control function so every non-zero command actually results in motion</li>
+    <li>Set the ultrasonic timeout return value to 999 instead of 0, so the decision logic could cleanly distinguish "no wall in range" from a potential near-zero sensor reading</li>
+    <li>Tuned the steering differential to 255:170 (fast side to slow side), aggressive enough to correct wall drift but shallow enough not to overshoot the corridor</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Next Steps</div>
-    <ul class="section-content">
-      <li>Add a second distance sensor on the right side to enable corridor centering rather than single-wall tracking, which would improve stability in wider sections</li>
-      <li>Incorporate wheel encoders alongside the IMU to compensate for wheel slip on carpet, which is the main remaining source of turn error</li>
-      <li>Replace the binary steer/straight/steer logic with a proportional controller that smoothly adjusts heading based on distance error, enabling higher cruise speeds without losing the wall</li>
-    </ul>
-  </div>
+<section>
+  <h2>Final Product</h2>
+  <ul>
+    <li>4WD differential drive robot on an Arduino Mega 2560, with two L298N motor drivers, an HC-SR04 ultrasonic sensor, two digital IR sensors, and a GY-521 MPU6050 IMU</li>
+    <li>Main control loop runs a four-priority decision tree at roughly 200Hz: front wall detected, left wall too close, left wall in range, left wall lost</li>
+    <li>Turn accuracy within roughly 3 degrees of true 90 on competition carpet at full speed</li>
+    <li>Placed 4th out of 16 teams at the Albertaloop Mechatronics Showdown 2026 at the University of Alberta</li>
+  </ul>
+</section>
 
-</div><!-- /wrapper -->
+<section>
+  <h2>Next Steps</h2>
+  <ul>
+    <li>Add a second distance sensor on the right side to enable corridor centering rather than single-wall tracking, which would improve stability in wider sections</li>
+    <li>Incorporate wheel encoders alongside the IMU to compensate for wheel slip on carpet, which is the main remaining source of turn error</li>
+    <li>Replace the binary steer/straight/steer logic with a proportional controller that smoothly adjusts heading based on distance error, enabling higher cruise speeds without losing the wall</li>
+  </ul>
+</section>
+</main>
 
-<div id="lightbox">
-  <button id="lb-close" aria-label="Close">&#215;</button>
-  <button class="lb-btn" id="lb-prev" aria-label="Previous">&#8249;</button>
-  <img id="lightbox-img" alt="" />
-  <button class="lb-btn" id="lb-next" aria-label="Next">&#8250;</button>
-</div>
-
+<script src="../vault.js"></script>
 <script src="../shared.js"></script>
-<script>
-(function(){
-  var lightbox = document.getElementById('lightbox');
-  var lbImg    = document.getElementById('lightbox-img');
-  var lbPrev   = document.getElementById('lb-prev');
-  var lbNext   = document.getElementById('lb-next');
-  var lbClose  = document.getElementById('lb-close');
-  var imgs = [], current = 0;
-
-  function open(index){
-    imgs = Array.from(document.querySelectorAll('#gallery img'));
-    current = ((index % imgs.length) + imgs.length) % imgs.length;
-    show(); lightbox.classList.add('open'); document.body.style.overflow = 'hidden';
-  }
-  function close(){ lightbox.classList.remove('open'); document.body.style.overflow = ''; }
-  function show(){ lbImg.src = imgs[current].src; lbImg.alt = imgs[current].alt || ''; }
-  function prev(){ current = (current - 1 + imgs.length) % imgs.length; show(); }
-  function next(){ current = (current + 1) % imgs.length; show(); }
-
-  document.getElementById('gallery').addEventListener('click', function(e){
-    var img = e.target.closest('img'); if(!img) return;
-    open(Array.from(document.querySelectorAll('#gallery img')).indexOf(img));
-  });
-  lbPrev.addEventListener('click', function(e){ e.stopPropagation(); prev(); });
-  lbNext.addEventListener('click', function(e){ e.stopPropagation(); next(); });
-  lbClose.addEventListener('click', close);
-  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) close(); });
-  document.addEventListener('keydown', function(e){
-    if(!lightbox.classList.contains('open')) return;
-    if(e.key === 'ArrowLeft')  prev();
-    if(e.key === 'ArrowRight') next();
-    if(e.key === 'Escape')     close();
-  });
-})();
-</script>
 </body>
 </html>

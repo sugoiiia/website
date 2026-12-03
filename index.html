@@ -4,170 +4,38 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Aahil Ansari</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<meta name="description" content="Aahil Ansari, mechanical engineering student at the University of Alberta. Projects, research, and photos." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="shared.css" />
-<style>
-  /* index.html is a full-viewport lock — no scroll */
-  html, body { height: 100%; overflow: hidden; }
-
-  /* ─── HERO ─── */
-  .hero {
-    position: relative; z-index: 2;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    height: 100vh; text-align: center; padding: 80px 28px 0;
-  }
-
-  .hero-media {
-    width: 160px; height: 160px; border-radius: 50%;
-    overflow: hidden; margin-bottom: 18px;
-    border: 1px solid rgba(255,255,255,.12);
-    box-shadow: 0 0 0 6px rgba(200,184,122,.08), 0 18px 40px rgba(0,0,0,.45);
-    opacity: 0; transform: translateY(10px);
-    animation: fadeUp .6s .3s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .hero-media img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    filter: contrast(1.02) saturate(0.95);
-  }
-
-  /* ─── NAME ROTATOR ─── */
-  .name-rotator {
-    position: relative; height: 80px; width: 100%; margin-bottom: 14px;
-    opacity: 0; transform: translateY(10px);
-    animation: fadeUp .6s .6s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .name-slot {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0; transition: opacity 0.2s ease;
-  }
-  .name-slot.active { opacity: 1; }
-  .slot-latin {
-    font-family: var(--display); font-size: clamp(42px, 9vw, 68px);
-    font-weight: 800; color: #fff; line-height: 1.05; letter-spacing: -.03em;
-  }
-  .slot-urdu {
-    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
-    font-size: clamp(36px, 7vw, 58px); color: #fff; line-height: 1.05; direction: rtl;
-  }
-  .slot-mono {
-    font-family: var(--mono); font-size: clamp(28px, 5vw, 44px);
-    color: var(--accent); font-weight: 300;
-  }
-
-  .hero .role {
-    font-size: 13px; color: var(--accent); letter-spacing: .2em; text-transform: uppercase;
-    font-weight: 300; margin-bottom: 4px;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .6s .9s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .hero .location {
-    font-size: 12px; color: var(--text-dim); letter-spacing: .14em; text-transform: uppercase;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .6s 1.1s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .hero .bio {
-    margin-top: 24px; font-size: 15px; color: var(--text); line-height: 1.9;
-    opacity: 0; transform: translateY(14px);
-    animation: fadeUp .7s 1.3s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-
-  /* ─── SOCIALS ─── */
-  .socials {
-    display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;
-    justify-content: center; margin-top: 24px;
-  }
-  .socials a {
-    display: inline-flex; align-items: center; gap: 6px;
-    color: var(--text-dim); text-decoration: none; font-size: 12px;
-    padding: 7px 13px; border: 1px solid rgba(255,255,255,.06); border-radius: 6px;
-    background: rgba(255,255,255,.02); position: relative; overflow: hidden;
-    transition: color .3s, border-color .3s;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .5s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .socials a:nth-child(1) { animation-delay: 1.5s; }
-  .socials a:nth-child(2) { animation-delay: 1.62s; }
-  .socials a:nth-child(3) { animation-delay: 1.74s; }
-  .socials a:nth-child(4) { animation-delay: 1.86s; }
-  .socials a::before {
-    content: ''; position: absolute; inset: 0; background: var(--accent-dim);
-    transform: translateX(-100%); transition: transform .4s cubic-bezier(.25,.46,.45,.94);
-  }
-  .socials a:hover::before { transform: translateX(0); }
-  .socials a:hover { color: var(--accent); border-color: rgba(200,184,122,.3); }
-  .socials a span, .socials a svg { position: relative; z-index: 1; }
-  .socials svg { width: 13px; height: 13px; }
-
-  @media (max-width: 480px) {
-    nav { gap: 4px; }
-    nav a { font-size: 11px; padding: 5px 9px; }
-    .hero-media { width: 128px; height: 128px; }
-    .name-rotator { height: 65px; }
-  }
-</style>
 </head>
-<body>
+<body class="graph-page">
 
-<canvas id="bg-canvas"></canvas>
-<div class="glow" id="glow"></div>
+<main class="graph-wrap">
+  <canvas id="graph" aria-label="Graph of every page on this site. Click a node to open it."></canvas>
 
-<!-- ─── NAV ─── -->
-<nav>
-  <a href="index.html">Home</a>
-  <a href="work.html">Work</a>
-  <a href="photography.html">Photography</a>
-  <a href="about.html">About</a>
-</nav>
-
-<!-- ─── HERO ─── -->
-<section class="hero">
-  <div class="hero-media">
-    <img src="headshot/IMG_7820_edited_1.JPG" alt="Headshot of Aahil Ansari" />
+  <div class="graph-controls">
+    <label><input type="checkbox" id="show-tags" checked /> tags</label>
+    <button class="icon-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+    <button class="icon-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+    <button class="icon-btn" id="fit-graph" aria-label="Fit graph to screen" title="Fit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
   </div>
 
-  <div class="name-rotator" id="name-rotator">
-    <div class="name-slot slot-latin active"><span>Aahil Ansari</span></div>
-    <div class="name-slot slot-urdu"><span>عاہل انصاری</span></div>
-    <div class="name-slot slot-mono"><span>engineer</span></div>
-  </div>
+  <section class="graph-intro">
+    <h1>Aahil Ansari</h1>
+    <p class="meta">Mechanical Engineering · University of Alberta</p>
+    <p>I build cool things, and occasionally take photos.</p>
+    <blockquote class="quote">
+      <p>"It's not possible."<br />"No. It's necessary."</p>
+      <cite>Interstellar</cite>
+    </blockquote>
+    <p class="hint">click a node to open it · drag to move · scroll to zoom</p>
+  </section>
+</main>
 
-  <p class="role">Mechanical Engineer &middot; University of Alberta</p>
-  <p class="location">Edmonton &nbsp;&middot;&nbsp; AB &nbsp;&middot;&nbsp; Canada</p>
-  <p class="bio">I build cool things, and occasionally take photos.</p>
-
-  <div class="socials">
-    <a href="mailto:aahil2@ualberta.ca">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      <span>Email</span>
-    </a>
-    <a href="https://github.com/sugoiiia">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-      <span>GitHub</span>
-    </a>
-    <a href="https://www.linkedin.com/in/aahil-ansari-477451265/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-      <span>LinkedIn</span>
-    </a>
-    <a href="7802438807">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-      <span>Tel</span>
-    </a>
-  </div>
-</section>
-
+<script src="vault.js"></script>
 <script src="shared.js"></script>
-<script>
-// ─── NAME ROTATOR ───
-(function(){
-  var slots = document.querySelectorAll('.name-slot');
-  var current = 0;
-  setInterval(function(){
-    slots[current].classList.remove('active');
-    current = (current + 1) % slots.length;
-    slots[current].classList.add('active');
-  }, 2500);
-})();
-</script>
 </body>
 </html>

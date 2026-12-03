@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Per-Mask Reliability · Aahil Ansari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../shared.css" />
+</head>
+<body data-note="paper-segmentation">
+
+<main class="note">
+<h1>Per-Mask Reliability</h1>
+<p class="meta">GenAI for Health Workshop @ NeurIPS 2026 · Sydney</p>
+<p class="cite"><i>Reference-Free Per-Mask Reliability Assessment for Whole-Body Anatomical Segmentation Across CT and MRI</i><br /><b>Aahil Ansari</b>, Soham Ravindra Lokhande, Ryan Bui, Kevin Zhu</p>
+<div class="paper-links">
+  <a href="https://github.com/buiswrld/TotalSegmentator" target="_blank" rel="noopener noreferrer">Code ↗</a>
+</div>
+
+<p class="intro">Tools like TotalSegmentator outline more than 100 structures on a CT or MRI scan automatically, but they never tell you when one of those outlines is wrong. We built a lightweight checker that scores every mask using only the mask and the scan, with no ground truth needed.</p>
+
+<h2>In short</h2>
+<ul>
+  <li>Each mask gets 19 simple descriptors covering its size, position, extent, fragmentation, edge contact and intensity. A small tabular model, such as a random forest, uses them to predict how good the mask is.</li>
+  <li>Reference outlines are only needed to train the checker, never to use it.</li>
+  <li>CT was tested on 57 subjects the segmenter never saw (4,017 masks). The MRI results are exploratory.</li>
+  <li>Fragmentation (connectivity) mattered most on CT. On MRI, size mattered most.</li>
+  <li>The checker held up on anatomy it had never trained on: it beat chance on 12 of 13 held-out anatomical families.</li>
+</ul>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">25.5%</div><div class="stat-text">of CT masks fall below IoU 0.90, which an aggregate accuracy score hides</div></div>
+  <div class="stat"><div class="stat-num">0.871 <small>vs 0.761</small></div><div class="stat-text">AUC for spotting good masks, vs. a baseline that only knows the organ</div></div>
+  <div class="stat"><div class="stat-num">73.3% <small>vs 57.3%</small></div><div class="stat-text">of bad masks caught by reviewing just the lowest-scored 30%</div></div>
+</div>
+
+<h2>Explore it: one cutoff, very different standards</h2>
+<div class="viz">
+  <div class="viz-label">Move the IoU cutoff and see how much error each organ is allowed</div>
+  <input type="range" id="iou" min="0.70" max="0.95" step="0.01" value="0.90" aria-label="IoU cutoff" />
+  <div class="viz-row"><span>looser · 0.70</span><span>IoU ≥ <span id="iou-val">0.90</span></span><span>0.95 · stricter</span></div>
+  <svg id="iou-svg" viewBox="0 0 600 150" role="img" aria-label="Tolerated boundary error for liver and adrenal gland, compared with CT voxel size" style="margin-top:14px"></svg>
+  <p class="viz-out" id="iou-out"></p>
+  <p class="viz-note">Uses the paper's equal-volume sphere approximation: IoU ≈ 1 − 3δ/r, with median organ volumes from the CT data and 1.5 mm CT voxels. Because the volumes here are rounded, the last digit can differ slightly from the paper's.</p>
+</div>
+
+<p>That's why the paper also predicts IoU directly instead of committing to one pass/fail cutoff: you can pick the cutoff after the model is fit.</p>
+
+<h2>Limits</h2>
+<p>CT results come from cross-validation on a held-out validation set, not an external dataset. The MRI subjects were part of the segmenter's own training data. The checker ranks masks for review. It doesn't fix them, and it doesn't prove a clinical benefit.</p>
+
+<h2>My part</h2>
+<p>Pretty much everything after the initial concept. I designed, ran and analyzed the experiments, and wrote the whole paper. The one thing I didn't do much of was running inference.</p>
+</main>
+
+<script src="../vault.js"></script>
+<script src="../shared.js"></script>
+<script>
+(function () {
+  var VOX = 1.5, MAXMM = 7.5, X0 = 110, X1 = 590;               // bar area in svg units
+  var organs = [
+    { name: 'Liver',   ml: 1390 },
+    { name: 'Adrenal', ml: 4.6 }
+  ];
+  organs.forEach(function (o) { o.r = Math.cbrt(3 * o.ml * 1000 / (4 * Math.PI)); });   // equal-volume sphere radius, mm
+  var svg = document.getElementById('iou-svg'), out = document.getElementById('iou-out');
+  var slider = document.getElementById('iou'), val = document.getElementById('iou-val');
+  function px(mm) { return X0 + Math.min(mm, MAXMM) / MAXMM * (X1 - X0); }
+  function render() {
+    var t = +slider.value, h = '';
+    val.textContent = t.toFixed(2);
+    // voxel grid: one column per 1.5 mm CT voxel
+    for (var v = 0; v * VOX <= MAXMM + 0.01; v++) {
+      h += '<line x1="' + px(v * VOX) + '" x2="' + px(v * VOX) + '" y1="10" y2="112" stroke="#262320"/>';
+      h += '<text x="' + px(v * VOX) + '" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#4a463e">' + (v * VOX).toFixed(1) + '</text>';
+    }
+    h += '<text x="' + X1 + '" y="145" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#4a463e">mm · each column = one 1.5 mm CT voxel</text>';
+    organs.forEach(function (o, i) {
+      var d = o.r * (1 - t) / 3, y = 22 + i * 50;
+      o.d = d;
+      h += '<text x="0" y="' + (y + 15) + '" font-family="Inter" font-size="13" fill="#efeadd">' + o.name + '</text>';
+      h += '<text x="0" y="' + (y + 30) + '" font-family="JetBrains Mono" font-size="10" fill="#7a7568">' + o.ml.toLocaleString() + ' mL</text>';
+      h += '<rect x="' + X0 + '" y="' + y + '" width="' + Math.max(1.5, px(d) - X0) + '" height="22" rx="2" fill="' + (i ? '#e6c66a' : '#c9a84c') + '"/>';
+      h += '<text x="' + (px(d) + 6) + '" y="' + (y + 15) + '" font-family="JetBrains Mono" font-size="11" fill="#d8d4c8">' + d.toFixed(2) + ' mm' + (d > MAXMM ? ' →' : '') + '</text>';
+    });
+    svg.innerHTML = h;
+    var L = organs[0], A = organs[1];
+    out.innerHTML = 'At IoU ≥ ' + t.toFixed(2) + ', a liver mask can be off by <strong>' + L.d.toFixed(1) + ' mm</strong> (' + (L.d / VOX).toFixed(1) +
+      ' voxels) all the way around and still pass. An adrenal gland only gets <strong>' + A.d.toFixed(2) + ' mm</strong>, which is ' + (A.d / VOX).toFixed(2) +
+      ' of a voxel. That\'s ' + Math.round(L.d / A.d) + '× stricter for the same cutoff.';
+  }
+  slider.addEventListener('input', render); render();
+})();
+</script>
+</body>
+</html>

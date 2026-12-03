@@ -3,229 +3,91 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LabVIEW Motor Control — Aahil Ansari</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<title>LabVIEW Motor Control · Aahil Ansari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../shared.css" />
-<style>
-  .wrapper {
-    position: relative; z-index: 2;
-    max-width: 720px; margin: 0 auto; padding: 0 28px;
-    padding-top: 96px; padding-bottom: 80px;
-  }
-  .back-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    color: var(--text-dim); text-decoration: none; font-size: 12px;
-    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 32px;
-    transition: color .2s;
-  }
-  .back-link:hover { color: var(--accent); }
-  .project-title {
-    font-family: var(--display); font-size: clamp(32px, 6vw, 52px);
-    font-weight: 800; color: #fff; line-height: 1.1;
-    letter-spacing: -.02em; margin-bottom: 16px;
-    opacity: 0; transform: translateY(12px);
-    animation: fadeUp .6s .2s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .project-meta {
-    font-size: 12px; color: var(--text-dim); letter-spacing: .06em; margin-bottom: 36px;
-    opacity: 0; transform: translateY(8px);
-    animation: fadeUp .5s .4s cubic-bezier(.25,.46,.45,.94) forwards;
-  }
-  .project-section { margin-bottom: 40px; }
-  .section-content {
-    list-style: none; display: flex; flex-direction: column; gap: 6px;
-  }
-  .section-content li {
-    font-size: 14px; color: var(--text); line-height: 1.75;
-    padding-left: 16px; position: relative;
-  }
-  .section-content li::before {
-    content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
-  }
-  .project-intro { font-size: 14px; color: var(--text); line-height: 1.75; max-width: 560px; margin-bottom: 36px; }
-
-  .gallery-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
-  }
-  .gallery-grid img {
-    width: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 6px;
-    cursor: pointer; display: block;
-    transition: opacity .2s, transform .2s cubic-bezier(.25,.46,.45,.94);
-  }
-  .gallery-grid img:hover { opacity: 0.85; transform: scale(0.99); }
-  .gallery-item { margin: 0; }
-  .gallery-caption {
-    font-family: var(--mono); font-size: 11px; color: var(--text-dim);
-    letter-spacing: .04em; margin-top: 6px; line-height: 1.4;
-  }
-
-  #lightbox {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
-  }
-  #lightbox.open { display: flex; }
-  #lightbox-img { max-height: 90vh; max-width: 90vw; object-fit: contain; border-radius: 3px; display: block; }
-  .lb-btn {
-    position: absolute; top: 50%; transform: translateY(-50%);
-    background: none; border: none; cursor: pointer;
-    color: var(--accent); font-size: 48px; line-height: 1;
-    padding: 16px 20px; opacity: 0.7; transition: opacity .2s;
-    font-family: var(--mono); font-weight: 300; user-select: none;
-  }
-  .lb-btn:hover { opacity: 1; }
-  #lb-prev { left: 12px; }
-  #lb-next { right: 12px; }
-  #lb-close {
-    position: absolute; top: 16px; right: 20px;
-    background: none; border: none; cursor: pointer;
-    color: var(--text-dim); font-size: 28px; line-height: 1;
-    padding: 8px; opacity: 0.6; transition: opacity .2s, color .2s; font-family: var(--mono);
-  }
-  #lb-close:hover { opacity: 1; color: var(--accent); }
-
-  @media (max-width: 480px) {
-    nav { gap: 4px; } nav a { font-size: 11px; padding: 5px 9px; }
-    .wrapper { padding-left: 18px; padding-right: 18px; }
-  }
-</style>
 </head>
-<body>
+<body data-note="aero-labview-motor-control">
 
-<div class="glow" id="glow"></div>
+<main class="note">
+<h1>LabVIEW Motor Control</h1>
+<p class="meta">Aerospace Research</p>
 
-<nav>
-  <a href="../index.html">Home</a>
-  <a href="../work.html">Work</a>
-  <a href="../photography.html">Photography</a>
-  <a href="../about.html">About</a>
-</nav>
+<p class="intro">Extended an inherited LabVIEW/DAQ system to control 12 propeller motors and two canard surfaces, with a high-rate raw logging pipeline for RPM measurement alongside it.</p>
 
-<div class="wrapper">
-
-  <a href="aerospace-research.html" class="back-link">&#8592; Aerospace Research</a>
-
-  <h1 class="project-title">LabVIEW Motor Control</h1>
-  <p class="project-meta">Aerospace Research &nbsp;·&nbsp; Software &nbsp;·&nbsp; Electrical</p>
-
-  <div class="divider"></div>
-
-  <p class="project-intro">Extended an inherited LabVIEW/DAQ system to control 12 propeller motors and two canard surfaces, with a high-rate raw logging pipeline for RPM measurement alongside it.</p>
-
-  <div class="project-section reveal">
-    <div class="section-label">Gallery</div>
-    <div class="gallery-grid" id="gallery">
-      <figure class="gallery-item">
-        <img src="../Aerospace/LabView/wiring.png" alt="Motor control wiring" loading="lazy" />
-        <figcaption class="gallery-caption">Motor control wiring</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="../Aerospace/LabView/front_panel.png" alt="LabVIEW front panel" loading="lazy" />
-        <figcaption class="gallery-caption">LabVIEW front panel</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="../Aerospace/LabView/front_panel_upclose.png" alt="LabVIEW front panel close-up" loading="lazy" />
-        <figcaption class="gallery-caption">LabVIEW front panel close-up</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="../Aerospace/LabView/labview_back_panel.png" alt="LabVIEW back panel" loading="lazy" />
-        <figcaption class="gallery-caption">LabVIEW back panel</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="../Aerospace/LabView/debugging_setup.png" alt="LabVIEW debugging setup" loading="lazy" />
-        <figcaption class="gallery-caption">LabVIEW debugging setup</figcaption>
-      </figure>
-    </div>
+<section>
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <figure>
+      <img src="../Aerospace/LabView/wiring.webp" alt="Motor control wiring" loading="lazy" />
+      <figcaption>Motor control wiring</figcaption>
+    </figure>
+    <figure>
+      <img src="../Aerospace/LabView/front_panel.webp" alt="LabVIEW front panel" loading="lazy" />
+      <figcaption>LabVIEW front panel</figcaption>
+    </figure>
+    <figure>
+      <img src="../Aerospace/LabView/front_panel_upclose.webp" alt="LabVIEW front panel close-up" loading="lazy" />
+      <figcaption>LabVIEW front panel close-up</figcaption>
+    </figure>
+    <figure>
+      <img src="../Aerospace/LabView/labview_back_panel.png" alt="LabVIEW back panel" loading="lazy" />
+      <figcaption>LabVIEW back panel</figcaption>
+    </figure>
+    <figure>
+      <img src="../Aerospace/LabView/debugging_setup.webp" alt="LabVIEW debugging setup" loading="lazy" />
+      <figcaption>LabVIEW debugging setup</figcaption>
+    </figure>
   </div>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Problem</div>
-    <ul class="section-content">
-      <li>The wind tunnel test bench could control and log 8 propeller motors, but the project needed more: additional motors, brand-new control for two canard surfaces, RPM logging far faster than the existing method allowed, and firmware operators could reconfigure without reflashing</li>
-      <li>The catch: the LabVIEW code was inherited, undocumented, and never written to be extended, and I was modifying it while learning LabVIEW from zero</li>
-      <li>Everything had to stay usable by non-programmer operators during live tests, running on NI DAQ hardware and a Teensy</li>
-    </ul>
-  </div>
+<section>
+  <h2>Problem</h2>
+  <ul>
+    <li>The wind tunnel test bench could control and log 8 propeller motors, but the project needed more: additional motors, brand-new control for two canard surfaces, RPM logging far faster than the existing method allowed, and firmware operators could reconfigure without reflashing</li>
+    <li>The catch: the LabVIEW code was inherited, undocumented, and never written to be extended, and I was modifying it while learning LabVIEW from zero</li>
+    <li>Everything had to stay usable by non-programmer operators during live tests, running on NI DAQ hardware and a Teensy</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Proposed Solution</div>
-    <ul class="section-content">
-      <li>Extend the existing system rather than rewrite it, keeping each new piece self-contained so working parts didn't break</li>
-      <li>Add a simple no-PID loop for the canards (a servo self-corrects mechanically, so LabVIEW just commands a position and reads the actual angle back)</li>
-      <li>Leave the existing slow-but-wanted FFT RPM measurement alone and add a separate high-rate raw logger beside it, with analysis done offline in MATLAB</li>
-      <li>Turn the Teensy into a "dumb" pass-through so all scaling and tuning logic lives in LabVIEW where operators can change it live</li>
-    </ul>
-  </div>
+<section>
+  <h2>Proposed Solution</h2>
+  <ul>
+    <li>Extend the existing system rather than rewrite it, keeping each new piece self-contained so working parts didn't break</li>
+    <li>Add a simple no-PID loop for the canards (a servo self-corrects mechanically, so LabVIEW just commands a position and reads the actual angle back)</li>
+    <li>Leave the existing slow-but-wanted FFT RPM measurement alone and add a separate high-rate raw logger beside it, with analysis done offline in MATLAB</li>
+    <li>Turn the Teensy into a "dumb" pass-through so all scaling and tuning logic lives in LabVIEW where operators can change it live</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Design Process</div>
-    <ul class="section-content">
-      <li>Learned the codebase using LabVIEW's live debugging tools (context help to see what each wire carries, probes to watch values mid-run, execution highlighting to literally watch data flow) since I couldn't change it safely without understanding how data actually moved</li>
-      <li>Extended propeller control from 8 to 12 motors, which was harder than a number change because the original wasn't array-based: each motor was a hand-placed copy of the PID block. Traced the "motors 9-12 show up empty" bug through several hidden layers, the key one being that a LabVIEW for-loop silently runs only as many times as its shortest input array, so a filter sub-VI that still had only 8 nodes inside was quietly capping the whole thing at 8</li>
-      <li>Fixed a second silent bug where the motor data left the case structure through two separate wire tunnels (one for 1-8, a disconnected one for 9-12), so the new motors' data never reached the shared array. Merged them into one continuous chain</li>
-      <li>Built the canard subsystem: read two precision potentiometers as voltage dividers on the DAQ's spare analog inputs, added as a separate small task so the working current/load-cell tasks stayed untouched, with a linear voltage-to-degrees conversion and a one-time calibration at the physical limits</li>
-      <li>Made the canard command path operator-friendly per the leads' request: a degrees input on the front panel converts to microseconds in LabVIEW, with all scaling constants (including a calibratable zero offset) adjustable live during a test, so operators re-tune without touching code</li>
-      <li>Reverse-engineered the existing RPM math and understood why the FFT approach fundamentally can't log fast: an FFT trades time resolution against frequency resolution, so a clean RPM number needs a long window. Since the leads wanted the FFT kept, the answer wasn't to replace it</li>
-      <li>Solved the "fast data without breaking the slow measurement" problem by leaving the 2Hz FFT untouched and adding a separate raw capture that dumps the DAQ waveform at its full 20kHz to a binary file. Chose binary over CSV deliberately: reasoned out that writing spreadsheet rows inside the acquisition loop blocks the DAQ and drops the overwhelming majority of samples, while a binary file is a raw memory dump that keeps up</li>
-      <li>Wrote the MATLAB post-processor to read the binary back and recover RPM from the raw pulse edges (find rising edges, average the period, convert). Caught a false-40kHz sample rate that was actually an interleaving artifact of two channels sharing one task, and validated the whole pipeline end to end against the live readout</li>
-      <li>Restructured the Teensy firmware as a pass-through with an emergency stop, and fixed a servo-not-outputting bug traced to the Servo library's hidden 12-servo default limit (12 motors + 2 canards = 14 exceeded it, so the last two silently failed to attach)</li>
-    </ul>
-  </div>
+<section>
+  <h2>Design Process</h2>
+  <ul>
+    <li>Learned the codebase using LabVIEW's live debugging tools (context help to see what each wire carries, probes to watch values mid-run, execution highlighting to literally watch data flow) since I couldn't change it safely without understanding how data actually moved</li>
+    <li>Extended propeller control from 8 to 12 motors, which was harder than a number change because the original wasn't array-based: each motor was a hand-placed copy of the PID block. Traced the "motors 9-12 show up empty" bug through several hidden layers, the key one being that a LabVIEW for-loop silently runs only as many times as its shortest input array, so a filter sub-VI that still had only 8 nodes inside was quietly capping the whole thing at 8</li>
+    <li>Fixed a second silent bug where the motor data left the case structure through two separate wire tunnels (one for 1-8, a disconnected one for 9-12), so the new motors' data never reached the shared array. Merged them into one continuous chain</li>
+    <li>Built the canard subsystem: read two precision potentiometers as voltage dividers on the DAQ's spare analog inputs, added as a separate small task so the working current/load-cell tasks stayed untouched, with a linear voltage-to-degrees conversion and a one-time calibration at the physical limits</li>
+    <li>Made the canard command path operator-friendly per the leads' request: a degrees input on the front panel converts to microseconds in LabVIEW, with all scaling constants (including a calibratable zero offset) adjustable live during a test, so operators re-tune without touching code</li>
+    <li>Reverse-engineered the existing RPM math and understood why the FFT approach fundamentally can't log fast: an FFT trades time resolution against frequency resolution, so a clean RPM number needs a long window. Since the leads wanted the FFT kept, the answer wasn't to replace it</li>
+    <li>Solved the "fast data without breaking the slow measurement" problem by leaving the 2Hz FFT untouched and adding a separate raw capture that dumps the DAQ waveform at its full 20kHz to a binary file. Chose binary over CSV deliberately: reasoned out that writing spreadsheet rows inside the acquisition loop blocks the DAQ and drops the overwhelming majority of samples, while a binary file is a raw memory dump that keeps up</li>
+    <li>Wrote the MATLAB post-processor to read the binary back and recover RPM from the raw pulse edges (find rising edges, average the period, convert). Caught a false-40kHz sample rate that was actually an interleaving artifact of two channels sharing one task, and validated the whole pipeline end to end against the live readout</li>
+    <li>Restructured the Teensy firmware as a pass-through with an emergency stop, and fixed a servo-not-outputting bug traced to the Servo library's hidden 12-servo default limit (12 motors + 2 canards = 14 exceeded it, so the last two silently failed to attach)</li>
+  </ul>
+</section>
 
-  <div class="project-section reveal">
-    <div class="section-label">Final Product</div>
-    <ul class="section-content">
-      <li>Propeller PID control extended from 8 to 12 motors, wired all the way through the control chain, global data arrays, config, front panel, and serial transmit string, and currently deployed in the large wind tunnel</li>
-      <li>A canard subsystem commanding both surfaces in degrees, converting live in LabVIEW, reading actual angle back from potentiometers, and logging commanded vs measured, with every scaling constant operator-adjustable and no reflashing needed</li>
-      <li>High-rate 20kHz raw binary logging running alongside the untouched FFT measurement, plus a MATLAB pipeline that recovers RPM from raw pulse edges offline, used to complete all the propeller frequency sweeps for the small wind tunnel</li>
-      <li>Pass-through firmware on two Teensy boards with an emergency stop, servo-limit and pin issues understood and handled</li>
-    </ul>
-  </div>
+<section>
+  <h2>Final Product</h2>
+  <ul>
+    <li>Propeller PID control extended from 8 to 12 motors, wired all the way through the control chain, global data arrays, config, front panel, and serial transmit string, and currently deployed in the large wind tunnel</li>
+    <li>A canard subsystem commanding both surfaces in degrees, converting live in LabVIEW, reading actual angle back from potentiometers, and logging commanded vs measured, with every scaling constant operator-adjustable and no reflashing needed</li>
+    <li>High-rate 20kHz raw binary logging running alongside the untouched FFT measurement, plus a MATLAB pipeline that recovers RPM from raw pulse edges offline, used to complete all the propeller frequency sweeps for the small wind tunnel</li>
+    <li>Pass-through firmware on two Teensy boards with an emergency stop, servo-limit and pin issues understood and handled</li>
+  </ul>
+</section>
+</main>
 
-
-</div><!-- /wrapper -->
-
-<div id="lightbox">
-  <button id="lb-close" aria-label="Close">&#215;</button>
-  <button class="lb-btn" id="lb-prev" aria-label="Previous">&#8249;</button>
-  <img id="lightbox-img" alt="" />
-  <button class="lb-btn" id="lb-next" aria-label="Next">&#8250;</button>
-</div>
-
+<script src="../vault.js"></script>
 <script src="../shared.js"></script>
-<script>
-(function(){
-  var lightbox = document.getElementById('lightbox');
-  var lbImg    = document.getElementById('lightbox-img');
-  var lbPrev   = document.getElementById('lb-prev');
-  var lbNext   = document.getElementById('lb-next');
-  var lbClose  = document.getElementById('lb-close');
-  var imgs = [], current = 0;
-
-  function open(index){
-    imgs = Array.from(document.querySelectorAll('#gallery img'));
-    current = ((index % imgs.length) + imgs.length) % imgs.length;
-    show(); lightbox.classList.add('open'); document.body.style.overflow = 'hidden';
-  }
-  function close(){ lightbox.classList.remove('open'); document.body.style.overflow = ''; }
-  function show(){ lbImg.src = imgs[current].src; lbImg.alt = imgs[current].alt || ''; }
-  function prev(){ current = (current - 1 + imgs.length) % imgs.length; show(); }
-  function next(){ current = (current + 1) % imgs.length; show(); }
-
-  document.getElementById('gallery').addEventListener('click', function(e){
-    var img = e.target.closest('img'); if(!img) return;
-    open(Array.from(document.querySelectorAll('#gallery img')).indexOf(img));
-  });
-  lbPrev.addEventListener('click', function(e){ e.stopPropagation(); prev(); });
-  lbNext.addEventListener('click', function(e){ e.stopPropagation(); next(); });
-  lbClose.addEventListener('click', close);
-  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) close(); });
-  document.addEventListener('keydown', function(e){
-    if(!lightbox.classList.contains('open')) return;
-    if(e.key === 'ArrowLeft')  prev();
-    if(e.key === 'ArrowRight') next();
-    if(e.key === 'Escape')     close();
-  });
-})();
-</script>
 </body>
 </html>
