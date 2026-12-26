@@ -12,7 +12,16 @@
 
 <main class="note">
 <h1>Aerospace Research</h1>
-<p class="meta">4 projects</p>
+<p class="meta">Research Assistant &middot; Laboratory for Turbulent Flows, U of A &middot; May to Aug 2026</p>
+
+<p class="intro">A summer in Dr. Sina Ghaemi's lab on the DND-funded ARES programme, helping develop a fixed-wing VTOL drone. Most of my work was test rigs, motor control software and electrical fixes.</p>
+<ul class="summary">
+  <li>Increased the number of motors one control signal line could drive at full throttle from 1 to 4, by tracking down signal noise on a benchtop test setup.</li>
+  <li>Built a throttle-to-current model (R&sup2; = 0.9994) that was used to size the drone's wiring after a wire burned through mid-flight.</li>
+  <li>Extended the wind tunnel's motor control software from 8 to 12 motors and added 20 kHz data logging for propeller frequency sweeps.</li>
+  <li>Worked alongside 6 other co-op students and presented findings every week.</li>
+</ul>
+
 
 <img class="hero-image" src="../Aerospace/LabView/debugging_setup.webp" alt="LabVIEW debugging setup" />
 
@@ -22,6 +31,7 @@
     <div class="card-body">
       <div class="card-title">LabVIEW Motor Control</div>
       <div class="card-desc">LabVIEW front panel and wiring for controlling and debugging motor test hardware</div>
+      <div class="card-specs">8 &rarr; 12 motors &middot; 20 kHz logging</div>
       <div class="card-tags">
         <span class="t-badge">Software</span>
         <span class="t-badge">Electrical</span>
@@ -34,6 +44,7 @@
     <div class="card-body">
       <div class="card-title">Static Testing Jig</div>
       <div class="card-desc">Static thrust stand with INA226 current sensing and a voltage divider for live power measurement</div>
+      <div class="card-specs">R&sup2; 0.9994 &middot; tested to &minus;20 &deg;C</div>
       <div class="card-tags">
         <span class="t-badge">Mechanical</span>
         <span class="t-badge">Electrical</span>
@@ -46,6 +57,7 @@
     <div class="card-body">
       <div class="card-title">Dynamic Testing Jig</div>
       <div class="card-desc">80/20-mounted test jig with DAQ logging motor performance across duty cycles</div>
+      <div class="card-specs">65 mm standoff &middot; 20 kHz logging</div>
       <div class="card-tags">
         <span class="t-badge">Mechanical</span>
         <span class="t-badge">Software</span>
@@ -54,11 +66,12 @@
   </a>
 
   <a href="aero-misc-design.html" class="work-card">
-    <div class="card-thumb"><span class="card-thumb-label">[ photo ]</span></div>
+    <div class="card-thumb text"><span>1 &rarr; 4 motors<br />per PWM line</span></div>
     <div class="card-body">
-      <div class="card-title">Miscellaneous Design</div>
-      <div class="card-desc">Description coming soon.</div>
-      <div class="card-tags"><span class="t-badge">Mechanical</span></div>
+      <div class="card-title">Other Lab Work</div>
+      <div class="card-desc">Signal noise fixes, wire harnesses, a ground control station app and small drone parts</div>
+      <div class="card-specs">1 &rarr; 4 motors per PWM line</div>
+      <div class="card-tags"><span class="t-badge">Electrical</span><span class="t-badge">Software</span><span class="t-badge">Mechanical</span></div>
     </div>
   </a>
 </div>

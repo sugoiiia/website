@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Miscellaneous Design · Aahil Ansari</title>
+<title>Other Lab Work · Aahil Ansari</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../shared.css" />
@@ -11,33 +11,32 @@
 <body data-note="aero-misc-design">
 
 <main class="note">
-<h1>Miscellaneous Design</h1>
-<p class="meta">Aerospace Research</p>
+<h1>Other Lab Work</h1>
+<p class="meta">Laboratory for Turbulent Flows &middot; May to Aug 2026</p>
+<p class="intro">The work from my summer in the lab that didn't belong to one rig: electrical fixes, wiring, software and small parts for the drone.</p>
+<p class="specs">1 &rarr; 4 motors per PWM line &middot; 2 harnesses &middot; 120+ connectors</p>
 
-<section>
-  <h2>Problem</h2>
-  <p class="muted">[description coming soon]</p>
-</section>
-
-<section>
-  <h2>Proposed Solution</h2>
-  <p class="muted">[description coming soon]</p>
-</section>
-
-<section>
-  <h2>Design Process</h2>
-  <p class="muted">[description coming soon]</p>
-</section>
-
-<section>
-  <h2>Final Product</h2>
-  <p class="muted">[description coming soon]</p>
-</section>
-
-<section>
-  <h2>Next Steps</h2>
-  <p class="muted">[description coming soon]</p>
-</section>
+<div class="entry">
+  <h3>Fixing signal noise</h3>
+  <p>Set up a benchtop hardware-in-the-loop test (the real electronics, wired on a bench the way they are on the drone) to track down noise on the PWM signal, the control signal that sets motor speed. I used an oscilloscope to find the noise and a multimeter to trace the faulty connections.</p>
+  <p class="lesson">One PWM line went from driving 1 motor at full throttle to driving 4.</p>
+</div>
+<div class="entry">
+  <h3>Wire harnesses</h3>
+  <p>Built 2 harnesses and 3 splitters for the drone. That meant soldering 20+ ESCs (motor speed controllers), 60+ bullet connectors and 50+ XT/MT connectors, and crimping 10+ Molex and JST connectors.</p>
+</div>
+<div class="entry">
+  <h3>Ground control station</h3>
+  <p>A web app that shows live drone telemetry on a map and a cockpit-style display, built with React, Vite, Leaflet and Recharts. It reads MAVLink (the standard drone telemetry protocol) from a simulated ArduPilot drone through a small Python bridge.</p>
+</div>
+<div class="entry">
+  <h3>Bench testing procedure</h3>
+  <p>Wrote a formal standard operating procedure for testing motors and ESCs on the bench, so tests are run the same way every time.</p>
+</div>
+<div class="entry">
+  <h3>Small parts</h3>
+  <p>A takeoff cap, leading edge covers and takeoff stands for the VTOL drone, plus laser-cut acrylic wind tunnel windows with cutouts for the canard rod, aluminum extrusion and pitot tube.</p>
+</div>
 </main>
 
 <script src="../vault.js"></script>

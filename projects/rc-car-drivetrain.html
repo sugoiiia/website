@@ -14,6 +14,15 @@
 <h1>High Speed RC Car: Drivetrain</h1>
 <p class="meta">Personal Project · Jan 2026 - Present</p>
 
+<p class="intro">A gear-driven drivetrain and open differential, designed from scratch in 6061 aluminum for CNC machining.</p>
+<ul class="summary">
+  <li>Sized everything from the motor out, checking gear teeth (Lewis bending), contact stress (Hertzian) and fatigue to a safety factor of 2.</li>
+  <li>The motor shaft failed the analysis, which sent me back to pick different electronics.</li>
+  <li>Chose gears over a belt because they fit the chassis better, and changing the ratio only takes new gears.</li>
+  <li>Made the differential modular so its insides can be serviced. About 15 CAD iterations and 3 printed prototypes so far.</li>
+</ul>
+<p class="specs">SF 2 &middot; ~15 CAD iterations &middot; 3 prototypes</p>
+
 <a href="../High Speed RC-Car/Drivetrain/RC_Drivetrain_Calcs (1).pdf" target="_blank" rel="noopener noreferrer" class="report-link">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
   <div class="report-link-text">
@@ -33,6 +42,9 @@
   </div>
 </section>
 
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
 <section>
   <h2>Problem</h2>
   <ul>
@@ -54,14 +66,14 @@
   <h2>Design Process</h2>
   <ul>
     <li>Started with motor, battery, and ESC selection since those figures set every downstream constraint: torque, RPM, and power budgets</li>
-    <li>Evaluated belt and gear drives for the drivetrain architecture; belt drive was eliminated early due to spatial inefficiency within the chassis envelope</li>
+    <li>Evaluated belt and gear drives for the drivetrain architecture. Belt drive was eliminated early due to spatial inefficiency within the chassis envelope</li>
     <li>Chose a gear system for flexibility: swapping ratios only requires new gears rather than entirely new belts and pulleys</li>
     <li>Sourced off-the-shelf gears where possible to keep the design manufacturable and maintainable, then built around those constraints</li>
     <li>Worked through torque at each stage, Lewis bending stress on gear teeth, shaft torsion, and bearing load cases for validation</li>
-    <li>Several components failed preliminary analysis; the motor shaft failure sent me back to electronics selection entirely, which taught me the importance of the feedback loop between analysis and design</li>
+    <li>Several components failed preliminary analysis. The motor shaft failure sent me back to electronics selection entirely, which taught me the importance of the feedback loop between analysis and design</li>
     <li>Designed the differential from scratch: started with the kinematics of how an open differential distributes torque, then translated that into something manufacturable</li>
     <li>Made the differential fully modular so internals can be accessed and serviced independently</li>
-    <li>Currently at roughly 15 CAD iterations and 3 printed prototypes; running FEA in Ansys to validate stress concentrations in the differential housing and planet gear interfaces</li>
+    <li>Currently at roughly 15 CAD iterations and 3 printed prototypes. Running FEA in Ansys to validate stress concentrations in the differential housing and planet gear interfaces</li>
   </ul>
 </section>
 
@@ -83,6 +95,8 @@
     <li>Machine final metal components and assemble</li>
   </ul>
 </section>
+</div>
+</details>
 </main>
 
 <script src="../vault.js"></script>

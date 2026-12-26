@@ -12,9 +12,15 @@
 
 <main class="note">
 <h1>RL Research: Robotic Ultrasound</h1>
-<p class="meta">RL Research</p>
-
-<p class="intro">Zero-shot learning for robotic ultrasound imaging, trained in a contact-aware RL setup in simulation. Most of this project lives in the posters below — take a look for the full methodology, results, and analysis.</p>
+<p class="meta">Part-time Research Assistant &middot; Telerobotic and Biorobotic Systems Group, U of A &middot; Sept to Dec 2025</p>
+<p class="intro">Teaching a robot arm to do ultrasound scans on its own, using reinforcement learning (trial-and-error learning in simulation). Supervised by Dr. Mahdi Tavakoli.</p>
+<ul class="summary">
+  <li>Trained a scanning policy with SAC (a reinforcement learning algorithm) in Unity ML-Agents, using a contact-aware reward that scores probe position, image quality and contact force.</li>
+  <li>Ran an ablation study on the reward parts (turning each one off to see what it contributes), reaching 99% tissue detection accuracy in simulation.</li>
+  <li>For my Dean's Research Award project, built a sim-to-real pipeline: the trained policy runs on one PC and sends commands over UDP to a Simulink controller on a second PC that drives a Franka Panda robot arm.</li>
+  <li>Implemented a fractional-order PID controller in Simulink for the arm.</li>
+</ul>
+<p class="specs">99% tissue detection (sim) &middot; Dean's Research Award &middot; Franka Panda arm</p>
 
 <section>
   <h2>Posters</h2>
@@ -30,7 +36,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
     <div class="report-link-text">
       <div class="report-link-label">Poster</div>
-      <div class="report-link-name">Simulating Robotic Ultrasound via Contact Aware RL — Ablation Study</div>
+      <div class="report-link-name">Simulating Robotic Ultrasound via Contact Aware RL: Ablation Study</div>
     </div>
     <div class="report-link-arrow">&#8599;</div>
   </a>
@@ -45,6 +51,21 @@
     </figure>
   </div>
 </section>
+
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
+<section>
+  <h2>More detail</h2>
+  <ul>
+    <li>Contributed to a sim-to-real pipeline for autonomous ultrasound scanning using CRESSim-MPM physics engines and deep RL (SAC).</li>
+    <li>Diagnosed force sensor artifacts by identifying excessive tissue stiffness parameters and large probe step sizes in Unity.</li>
+    <li>Proposed and implemented domain randomization of tissue properties (varying them during training), which made the trained agent more robust across imaging conditions.</li>
+    <li>Developed mathematical frameworks for tumor boundary gradients to model realistic tissue variation.</li>
+  </ul>
+</section>
+</div>
+</details>
 </main>
 
 <script src="../vault.js"></script>

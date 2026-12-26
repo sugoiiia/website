@@ -12,7 +12,16 @@
 
 <main class="note">
 <h1>ARVP: Claw Retractor</h1>
-<p class="meta">ARVP · April 2026 – Present</p>
+<p class="meta">ARVP · April 2026 to present</p>
+
+<p class="intro">A spring system that holds the sub's claw up when it isn't in use, so the servo stops burning out.</p>
+<ul class="summary">
+  <li>The servo had to hold the claw up all the time and kept burning out, and the main board had no way to cut its power. I had one week before the next pool test.</li>
+  <li>Rubber bands were out because rubber breaks down underwater. A ~30 lbf magnet worked, but it interfered with the Doppler velocity log (the sensor that tracks the sub's speed over the pool floor).</li>
+  <li>Settled on two tensioned springs, placed using rough spring-constant calculations and testing.</li>
+  <li>The claw stayed up for over 24 hours without the servo burning out, a first for the team.</li>
+</ul>
+<p class="specs">24+ hr hold &middot; 1 week turnaround &middot; 2 springs</p>
 
 <section>
   <h2>Gallery</h2>
@@ -48,6 +57,9 @@
   </div>
 </section>
 
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
 <section>
   <h2>Problem</h2>
   <ul>
@@ -70,7 +82,7 @@
   <h2>Design Process</h2>
   <ul>
     <li>Rubber band idea got cut quickly since rubber degrades underwater, but the concept of a passive restoring force was sound</li>
-    <li>Pivoted to a spring; mechanical sub-team lead suggested a strong magnet instead so the claw would automatically clamp to the hull in the upright position</li>
+    <li>Pivoted to a spring. Mechanical sub-team lead suggested a strong magnet instead so the claw would automatically clamp to the hull in the upright position</li>
     <li>Ran calculations using the local kill-switch magnets at roughly 30lbf, preliminary test worked well</li>
     <li>Had to abandon the magnet approach after it was found to interfere with the Doppler Velocity Logger</li>
     <li>Went back to the spring idea using tensioned springs from the garage</li>
@@ -98,6 +110,8 @@
     <li>Reduce the overall size of the system</li>
   </ul>
 </section>
+</div>
+</details>
 </main>
 
 <script src="../vault.js"></script>

@@ -14,7 +14,15 @@
 <h1>Static Testing Jig</h1>
 <p class="meta">Aerospace Research</p>
 
-<p class="intro">Static thrust test stand with INA226 current sensing and a voltage divider for live power measurement during motor tests.</p>
+<p class="intro">A ground test stand for the drone's motors, built after a wire burned through mid-flight because nobody knew how much current the motor pulled.</p>
+<ul class="summary">
+  <li>The stand holds a motor spinning at up to 28,800 rpm. Startup torque kept snapping the 3D print, so I changed the print orientation and infill and added relief cuts until it held.</li>
+  <li>Measured current across the throttle range and fit a simple model, I = A(PWM &minus; B)&sup2;. It matched the data with R&sup2; = 0.9994 and was used to size the drone's wiring so it wouldn't burn again.</li>
+  <li>Designed and ran a cold-weather battery test from 21 &deg;C down to &minus;20 &deg;C, with and without Mylar insulation. Flight time stayed within about 2 minutes of the 24-minute baseline, and insulation made no measurable difference.</li>
+  <li>The test report lists its own limits too, like IR thermometer readings being unreliable on Mylar and the motor and ESC not being cold-soaked.</li>
+</ul>
+<p class="specs">R&sup2; 0.9994 &middot; 28,800 rpm &middot; tested to &minus;20 &deg;C</p>
+
 
 <section>
   <h2>Gallery</h2>
@@ -38,6 +46,9 @@
   </div>
 </section>
 
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
 <section>
   <h2>Problem</h2>
   <ul>
@@ -66,7 +77,7 @@
     <li>Designed the jig with relief cuts and gyroid infill for strength, and changed the print orientation to fix a recurring failure where starting torque snapped the print</li>
     <li>Soldered and constructed the entire wiring and testing setup from scratch, including the sensing and logging electronics</li>
     <li>Derived the current-vs-throttle relationship from first principles using a bench power supply</li>
-    <li>Ran into issues hitting the power supply's 10A over-current protection; added a 1000uF capacitor and switched to a gradual throttle ramp-up instead, which worked</li>
+    <li>Ran into issues hitting the power supply's 10A over-current protection. Added a 1000uF capacitor and switched to a gradual throttle ramp-up instead, which worked</li>
     <li>Landed on the relationship I = A(PWM − B)², which matched the data with an R² of 0.9994 (shown in the static thrust testing image)</li>
     <li>Arduino couldn't log voltages above 5V, so added a voltage divider, plus a 47uF capacitor for smooth logging at 5Hz</li>
     <li>Ran battery endurance tests in a freezer to simulate cold operating conditions</li>
@@ -79,7 +90,7 @@
   <ul>
     <li>Working static rig that safely runs the motor on the ground and logs current, voltage, and endurance data</li>
     <li>Verified current-vs-throttle relationship (R² = 0.9994) that lets wiring be sized correctly, directly addressing the burned-wire failure</li>
-    <li>Found a key result: battery endurance drops off significantly in the cold, especially with LiHV cells, which has direct implications for cold-weather flight</li>
+    <li>Cold-weather result: endurance stayed at roughly 22 to 24 minutes from 21 &deg;C down to &minus;20 &deg;C, within about 2 minutes of the baseline, and 5-layer Mylar insulation had no measurable effect</li>
   </ul>
 </section>
 
@@ -87,9 +98,11 @@
   <h2>Next Steps</h2>
   <ul>
     <li>Get the INA226 working and solder on a 0.002 ohm shunt resistor to log higher currents accurately</li>
-    <li>Continue testing insulation options to mitigate cold-weather endurance loss</li>
+    <li>Re-run the cold tests with the motor and ESC cold-soaked as well, and find a more reliable way to read temperature through Mylar</li>
   </ul>
 </section>
+</div>
+</details>
 </main>
 
 <script src="../vault.js"></script>

@@ -12,13 +12,22 @@
 
 <main class="note">
 <h1>AMS 2026 Robot</h1>
-<p class="meta">AMS Robotics · 2025 – 2026</p>
+<p class="meta">AMS Robotics · 2025 to 2026</p>
+
+<p class="intro">An autonomous robot that finds its way through an unknown maze on carpet, built from a limited kit with no camera or wheel encoders.</p>
+<ul class="summary">
+  <li>Used left-hand wall following, which is guaranteed to solve this kind of maze, with an ultrasonic sensor holding a set distance from the wall.</li>
+  <li>Timed turns drifted with battery charge and carpet friction, so I switched to gyro-based turns that stop at a measured angle. Turns landed within about 3&deg; of 90&deg;.</li>
+  <li>Caught early that the kit's "IR obstacle sensor" was actually a body-heat sensor that can't see wooden walls.</li>
+  <li>Placed 4th of 16 teams at the Albertaloop Mechatronics Showdown 2026 with Team Keiron.</li>
+</ul>
+<p class="specs">4th of 16 &middot; turns within ~3&deg; &middot; ~200 Hz control loop</p>
 
 <a href="https://github.com/sugoiiia/AMS2026/tree/main/AMS2026/src/maze-autonomous" target="_blank" rel="noopener noreferrer" class="report-link">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
   <div class="report-link-text">
     <div class="report-link-label">Source Code</div>
-    <div class="report-link-name">sugoiiia / AMS2026 — maze-autonomous</div>
+    <div class="report-link-name">sugoiiia / AMS2026: maze-autonomous</div>
   </div>
   <div class="report-link-arrow">&#8599;</div>
 </a>
@@ -31,6 +40,9 @@
   </div>
 </section>
 
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
 <section>
   <h2>Problem</h2>
   <ul>
@@ -79,6 +91,8 @@
     <li>Replace the binary steer/straight/steer logic with a proportional controller that smoothly adjusts heading based on distance error, enabling higher cruise speeds without losing the wall</li>
   </ul>
 </section>
+</div>
+</details>
 </main>
 
 <script src="../vault.js"></script>

@@ -14,7 +14,15 @@
 <h1>LabVIEW Motor Control</h1>
 <p class="meta">Aerospace Research</p>
 
-<p class="intro">Extended an inherited LabVIEW/DAQ system to control 12 propeller motors and two canard surfaces, with a high-rate raw logging pipeline for RPM measurement alongside it.</p>
+<p class="intro">Extended an inherited, undocumented LabVIEW program that runs the wind tunnel's propeller motors, while learning LabVIEW from scratch.</p>
+<ul class="summary">
+  <li>Took motor control from 8 to 12 motors. That meant finding silent bugs, like a loop quietly capped at the length of its shortest input and a disconnected wire that dropped motors 9 to 12.</li>
+  <li>Added control for two canards (small steering wings) in degrees, with every scaling value adjustable live, so operators can retune during a test without reflashing code.</li>
+  <li>Added 20 kHz raw logging beside the existing 2 Hz readout, plus a MATLAB script that recovers RPM from the raw pulses. It was used for all the small wind tunnel propeller sweeps.</li>
+  <li>Found that the Teensy's servo library silently stops at 12 servos, which is why the last two outputs (12 motors plus 2 canards) never worked.</li>
+</ul>
+<p class="specs">8 &rarr; 12 motors &middot; 2 canards &middot; 20 kHz logging</p>
+
 
 <section>
   <h2>Gallery</h2>
@@ -42,6 +50,9 @@
   </div>
 </section>
 
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
 <section>
   <h2>Problem</h2>
   <ul>
@@ -85,6 +96,8 @@
     <li>Pass-through firmware on two Teensy boards with an emergency stop, servo-limit and pin issues understood and handled</li>
   </ul>
 </section>
+</div>
+</details>
 </main>
 
 <script src="../vault.js"></script>

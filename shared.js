@@ -273,7 +273,9 @@
       }
       for (i = 0; i < nodes.length; i++) {
         a = nodes[i];
-        a.vx -= a.x * 0.045 * alpha; a.vy -= a.y * 0.045 * alpha;
+        // tags are only loosely linked, so give them extra pull toward the middle or they drift off-screen
+        var grav = (a.kind === 'tag' ? 0.1 : 0.045) * alpha;
+        a.vx -= a.x * grav; a.vy -= a.y * grav;
         if (a.fx != null) { a.x = a.fx; a.y = a.fy; a.vx = a.vy = 0; continue; }
         a.vx *= 0.6; a.vy *= 0.6;
         a.x += a.vx; a.y += a.vy;
@@ -311,7 +313,7 @@
       if (W < 600) { pad = Math.min(pad, 30); padX = pad + 24; }
       var inset = opts.insetBottom ? opts.insetBottom() : 0;          // e.g. the intro card on phones
       var k = Math.min((W - padX * 2) / Math.max(maxX - minX, 1), (H - inset - pad * 2) / Math.max(maxY - minY, 1));
-      k = Math.max(0.3, Math.min(k, opts.maxFit || 1.6));
+      k = Math.max(0.2, Math.min(k, opts.maxFit || 1.6));
       return { k: k, x: -(minX + maxX) / 2 * k, y: -(minY + maxY) / 2 * k - inset / 2 };
     }
 

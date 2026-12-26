@@ -14,7 +14,15 @@
 <h1>Dynamic Testing Jig</h1>
 <p class="meta">Aerospace Research</p>
 
-<p class="intro">80/20-mounted dynamic test jig with DAQ logging motor performance across duty cycles.</p>
+<p class="intro">A modular wind tunnel stand and propeller jig, so the team could run frequency sweeps without the rig itself throwing off the measurements.</p>
+<ul class="summary">
+  <li>One stand built from 80/20 aluminum extrusion holds the canards, propellers and pitot tube (an airspeed probe), with laser-cut acrylic windows where each one enters the tunnel.</li>
+  <li>Used momentum theory to work out how far the propeller's wake narrows (about 54 mm for this prop), then placed the jig body at 65 mm, just outside it, so the structure stays out of the fast-moving air.</li>
+  <li>Switched the jig to ASA plastic after the motor ran hot enough to risk melting the original print.</li>
+  <li>Logged the raw signal at 20 kHz instead of the old twice-a-second readout. That data was used for all the propeller frequency sweeps.</li>
+</ul>
+<p class="specs">65 mm standoff &middot; 20 kHz logging &middot; signal up to 10 kHz</p>
+
 
 <section>
   <h2>Gallery</h2>
@@ -46,6 +54,9 @@
   </div>
 </section>
 
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
 <section>
   <h2>Problem</h2>
   <ul>
@@ -72,7 +83,7 @@
     <li>Motor ran hot during testing, so switched the jig material to ASA to avoid melting</li>
     <li>Applied the same strength approach as the static jig: gyroid infill and tuned print orientation</li>
     <li>Sized the propeller standoff using slipstream contraction from momentum theory: a propeller accelerates the air through it, so by continuity the wake contracts to a smaller stream tube, ideally about 0.707 of the prop radius. For the 6x4 APC (radius ≈ 76mm), that puts the fully contracted slipstream at roughly 54mm, so I placed the jig body at 65mm to sit just outside that stream tube with margin, keeping the structure out of the accelerated wake so it wouldn't corrupt the aerodynamic measurements</li>
-    <li>Treated 0.707R as a conservative bound since it's the ideal static case; real contraction is weaker in tunnel freestream flow, so the 65mm standoff has margin built in</li>
+    <li>Treated 0.707R as a conservative bound since it's the ideal static case. Real contraction is weaker in tunnel freestream flow, so the 65mm standoff has margin built in</li>
     <li>Initially planned to reuse the legacy LabVIEW setup, which already did 0.5s logging via FFT over a 0.5s window</li>
     <li>Realized that logging any faster with the FFT approach would wreck frequency resolution due to the time-frequency uncertainty tradeoff (a shorter FFT window gives coarser frequency resolution)</li>
     <li>Switched to logging the raw waveform straight to a binary file via the DAQ at 20kHz, which captures the full signal and lets the FFT be done offline with any window</li>
@@ -89,6 +100,8 @@
     <li>Propeller frequency sweeps completed with good, usable data</li>
   </ul>
 </section>
+</div>
+</details>
 </main>
 
 <script src="../vault.js"></script>

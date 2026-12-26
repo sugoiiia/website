@@ -43,7 +43,7 @@
 
 <div class="stats">
   <div class="stat"><div class="stat-num">~30%</div><div class="stat-text">more mineralization in normal female menisci under SMG by day 21</div></div>
-  <div class="stat"><div class="stat-num">~20–30%</div><div class="stat-text">less SMG-induced mineralization when CD36 is knocked out (females)</div></div>
+  <div class="stat"><div class="stat-num">~20 to 30%</div><div class="stat-text">less SMG-induced mineralization when CD36 is knocked out (females)</div></div>
   <div class="stat"><div class="stat-num">~15%</div><div class="stat-text">less mineralization in Cd36−/− female mice at 12 weeks</div></div>
 </div>
 
@@ -71,7 +71,7 @@
 <p>Simulated microgravity gives a controllable way to model sex-dependent knee OA in the lab. It also points to CD36 as a possible drug target for knee OA, specifically in women.</p>
 
 <h2>My part</h2>
-<p class="muted">[what you did on this paper]</p>
+<p>I worked on the tissue analysis: Safranin-O histology, immunofluorescence, and micro-CT scans segmented in 3D Slicer. I also wrote a Python script that measures red stain intensity to quantify matrix (GAG) content, and the 2D histology lined up with the 3D micro-CT calcification results.</p>
 </main>
 
 <script src="../vault.js"></script>
@@ -88,7 +88,7 @@
     arrows.forEach(function (a, i) { a.classList.toggle('on', i + 1 < lit); });
     out.innerHTML =
       sex === 'f' && geno === 'wt' ? '<strong>Normal female menisci:</strong> SMG raised mineralization by about 25% at day 7 and 30% at day 21 compared with static culture. Cartilage proteins (Col2a1, Col11a1, Acan) dropped while oxidative-phosphorylation proteins rose.' :
-      sex === 'f'                  ? '<strong>Females without CD36:</strong> SMG-induced mineralization was about 20–30% lower than in normal females, and the cartilage matrix (Safranin-O, type II collagen) stayed intact. Mitochondrial respiratory proteins were lower too.' :
+      sex === 'f'                  ? '<strong>Females without CD36:</strong> SMG-induced mineralization was about 20 to 30% lower than in normal females, and the cartilage matrix (Safranin-O, type II collagen) stayed intact. Mitochondrial respiratory proteins were lower too.' :
       geno === 'wt'                ? '<strong>Males:</strong> SMG had minimal effect on mineralization. Their gene expression shifted toward immune and osteoclast signatures rather than the female matrix-signaling pattern.' :
                                      '<strong>Males:</strong> SMG had little effect on male menisci to begin with. The CD36 effect described here is female-specific.';
   }
