@@ -4,17 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Photography · Aahil Ansari</title>
-<link rel="canonical" href="https://aahilansari.com/photography.html" />
+<link rel="canonical" href="https://aahilansari.com/photography" />
 <meta name="description" content="12 photos · 3 albums · click one for the story" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Aahil Ansari" />
 <meta property="og:title" content="Photography · Aahil Ansari" />
 <meta property="og:description" content="12 photos · 3 albums · click one for the story" />
-<meta property="og:url" content="https://aahilansari.com/photography.html" />
+<meta property="og:url" content="https://aahilansari.com/photography" />
 <meta property="og:image" content="https://aahilansari.com/headshot/og.jpg" />
 <meta name="twitter:card" content="summary" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0e0e0e" />
 <link rel="stylesheet" href="shared.css" />
 </head>
 <body data-note="photography">
@@ -26,10 +30,14 @@
 <!--
   To add a photo: copy a figure line into the right album, change the src, and write the caption in data-desc.
   The caption shows when the photo is opened. Leave data-desc="" for no caption.
-  To add an album: copy an h2 + gallery block, give the h2 a new id, and add a matching line in vault.js.
+  To add an album: copy an album-head + gallery block, give the h2 a new id, and add a matching line in vault.js.
+  An album with three photos or fewer can use class="gallery photos row" to sit on one line;
+  give each figure style="--ar: width / height of its photo" (e.g. 0.75 for a 3:4 portrait).
 -->
+<div class="album-head">
 <h2 id="hawaii">Hawaii</h2>
-<p class="meta">Oahu · 7 photos</p>
+<p class="meta">Oahu&thinsp;·&thinsp;7 photos</p>
+</div>
 <div class="gallery photos">
   <figure data-desc="North Shore, Oahu. Taken with an iPhone 16 Pro Max."><img src="Photography/IMG_2035.webp" alt="North Shore, Oahu" loading="lazy" /></figure>
   <figure data-desc="North Shore, Oahu. Taken with an iPhone 16 Pro Max."><img src="Photography/IMG_2039.webp" alt="North Shore, Oahu" loading="lazy" /></figure>
@@ -40,19 +48,23 @@
   <figure data-desc="A Beautiful Sunset over the water. Taken with an iPhone 16 Pro Max, colour graded in Adobe Lightroom."><img src="Photography/Epic_Boat_Sunset.webp" alt="Sunset over the water" loading="lazy" /></figure>
 </div>
 
+<div class="album-head">
 <h2 id="umrah">Umrah</h2>
-<p class="meta">Madinah · 2 photos</p>
+<p class="meta">Madinah&thinsp;·&thinsp;2 photos</p>
+</div>
 <div class="gallery photos">
   <figure data-desc="Masjid an Nabawi. One of my favourite places in the world. Taken with an iPhone 16 Pro Max."><img src="Photography/Masjid.webp" alt="Masjid an Nabawi" loading="lazy" /></figure>
   <figure data-desc="Masjid an Nabawi after Isha. Taken with an iPhone 16 Pro Max."><img src="Photography/Medina_1.webp" alt="Masjid an Nabawi at night" loading="lazy" /></figure>
 </div>
 
+<div class="album-head">
 <h2 id="toronto-auto-show">Toronto Auto Show</h2>
-<p class="meta">Canadian International AutoShow · 3 photos</p>
-<div class="gallery photos">
-  <figure data-desc="Two Porsche 911's a the International Autoshow in Toronto. Taken with an iPhone 12 Pro Max."><img src="Photography/Double_Porsche.webp" alt="Two Porsche 911s" loading="lazy" /></figure>
-  <figure data-desc="Koenigsegg Jesko. Taken with an iPhone 16 Pro Max."><img src="Photography/Jesko.webp" alt="Koenigsegg Jesko" loading="lazy" /></figure>
-  <figure data-desc="McLaren W1 over looking it's grandfather, the McLaren F1. A testament to McLaren's engineering prowess and holy trinity. Taken with an iPhone 16 Pro Max."><img src="Photography/McLaren_F1_W1.webp" alt="McLaren W1 beside a McLaren F1" loading="lazy" /></figure>
+<p class="meta">Canadian International AutoShow&thinsp;·&thinsp;3 photos</p>
+</div>
+<div class="gallery photos row">
+  <figure style="--ar: 0.5625" data-desc="Two Porsche 911's a the International Autoshow in Toronto. Taken with an iPhone 12 Pro Max."><img src="Photography/Double_Porsche.webp" alt="Two Porsche 911s" loading="lazy" /></figure>
+  <figure style="--ar: 0.5625" data-desc="Koenigsegg Jesko. Taken with an iPhone 16 Pro Max."><img src="Photography/Jesko.webp" alt="Koenigsegg Jesko" loading="lazy" /></figure>
+  <figure style="--ar: 0.75" data-desc="McLaren W1 over looking it's grandfather, the McLaren F1. A testament to McLaren's engineering prowess and holy trinity. Taken with an iPhone 16 Pro Max."><img src="Photography/McLaren_F1_W1.webp" alt="McLaren W1 beside a McLaren F1" loading="lazy" /></figure>
 </div>
 </main>
 

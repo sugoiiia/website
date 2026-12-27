@@ -4,17 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Things That Broke · Aahil Ansari</title>
-<link rel="canonical" href="https://aahilansari.com/things-that-broke.html" />
+<link rel="canonical" href="https://aahilansari.com/things-that-broke" />
 <meta name="description" content="Most of what I&#x27;ve learned came from something not working. Here are a few of those." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Aahil Ansari" />
 <meta property="og:title" content="Things That Broke · Aahil Ansari" />
 <meta property="og:description" content="Most of what I&#x27;ve learned came from something not working. Here are a few of those." />
-<meta property="og:url" content="https://aahilansari.com/things-that-broke.html" />
+<meta property="og:url" content="https://aahilansari.com/things-that-broke" />
 <meta property="og:image" content="https://aahilansari.com/headshot/og.jpg" />
 <meta name="twitter:card" content="summary" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0e0e0e" />
 <link rel="stylesheet" href="shared.css" />
 </head>
 <body data-note="things-that-broke">
@@ -26,35 +30,35 @@
 
 <div class="entry">
   <h3>A wire burned through mid-flight</h3>
-  <p>Nobody knew how much current the drone's motor actually pulled at full throttle. So I built a stand to measure it and fit a model the team used to size the wiring. <a href="projects/aero-static-testing-jig.html">Static Testing Jig</a></p>
+  <p>Nobody knew how much current the drone's motor actually pulled at full throttle. So I built a stand to measure it and fit a model the team used to size the wiring. <a href="projects/aero-static-testing-jig">Static Testing Jig</a></p>
 </div>
 <div class="entry">
   <h3>The test rig snapped on startup</h3>
-  <p>The motor's startup torque kept cracking my 3D-printed jig. Changing the print orientation and infill and adding relief cuts fixed it, over 3 iterations. <a href="projects/aero-static-testing-jig.html">Static Testing Jig</a></p>
+  <p>The motor's startup torque kept cracking my 3D-printed jig. Changing the print orientation and infill and adding relief cuts fixed it, over 3 iterations. <a href="projects/aero-static-testing-jig">Static Testing Jig</a></p>
 </div>
 <div class="entry">
   <h3>The magnet that blinded the sub</h3>
-  <p>A ~30 lbf magnet held the claw up perfectly, then turned out to interfere with the Doppler velocity log, the sensor the sub uses to track its own speed. Back to springs. <a href="projects/arvp-claw-retractor.html">Claw Retractor</a></p>
+  <p>A ~30 lbf magnet held the claw up perfectly, then turned out to interfere with the Doppler velocity log, the sensor the sub uses to track its own speed. Back to springs. <a href="projects/arvp-claw-retractor">Claw Retractor</a></p>
 </div>
 <div class="entry">
   <h3>About 20 reprints of one battery enclosure</h3>
-  <p>An ARVP battery enclosure took about 20 prints before everything fit. <a href="projects/arvp.html">ARVP</a></p>
+  <p>An ARVP battery enclosure took about 20 prints before everything fit. <a href="projects/arvp">ARVP</a></p>
 </div>
 <div class="entry">
   <h3>The motor shaft failed on paper</h3>
-  <p>Halfway through the RC car's drivetrain analysis, the motor shaft failed the numbers, which sent me all the way back to choosing electronics. <a href="projects/rc-car-drivetrain.html">Drivetrain</a></p>
+  <p>Halfway through the RC car's drivetrain analysis, the motor shaft failed the numbers, which sent me all the way back to choosing electronics. <a href="projects/rc-car-drivetrain">Drivetrain</a></p>
 </div>
 <div class="entry">
   <h3>An upright far past yield</h3>
-  <p>The first stress simulation of my RC wheel upright showed the A-arm mount well above the yield stress of the aluminum. The redesign passed, and came out about 15% lighter too. <a href="projects/rc-car-wheel-assemblies.html">Wheel Assemblies</a></p>
+  <p>The first stress simulation of my RC wheel upright showed the A-arm mount well above the yield stress of the aluminum. The redesign passed, and came out about 15% lighter too. <a href="projects/rc-car-wheel-assemblies">Wheel Assemblies</a></p>
 </div>
 <div class="entry">
   <h3>The "IR sensor" that wasn't</h3>
-  <p>The maze robot kit's "IR obstacle sensor" was actually a body-heat sensor, which can't see wooden walls. I caught it before wiring it in. <a href="projects/ams-robot.html">AMS 2026 Robot</a></p>
+  <p>The maze robot kit's "IR obstacle sensor" was actually a body-heat sensor, which can't see wooden walls. I caught it before wiring it in. <a href="projects/ams-robot">AMS 2026 Robot</a></p>
 </div>
 <div class="entry">
   <h3>Motors 9 to 12 were just empty</h3>
-  <p>After extending the wind tunnel software to 12 motors, the new ones showed nothing. A loop was quietly stopping at its shortest input, and a wire was disconnected two layers down. <a href="projects/aero-labview-motor-control.html">LabVIEW Motor Control</a></p>
+  <p>After extending the wind tunnel software to 12 motors, the new ones showed nothing. A loop was quietly stopping at its shortest input, and a wire was disconnected two layers down. <a href="projects/aero-labview-motor-control">LabVIEW Motor Control</a></p>
 </div>
 </main>
 

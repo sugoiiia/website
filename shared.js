@@ -9,10 +9,12 @@
 
   var V = window.VAULT;
   if (!V) return;
+  var docEl = document.documentElement;
 
   // Every URL in vault.js is relative to the site root; shared.js lives at the root.
   var ROOT = new URL('.', document.currentScript.src).href;
   function href(path) { return ROOT + path; }
+  var HOME = href('');   // the home graph
 
   var body = document.body;
   var currentId = body.dataset.note || null;
@@ -38,8 +40,18 @@
   var ICON = {
     chev:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>',
     graph: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="8" r="2.4"/><circle cx="9" cy="18" r="2.4"/><line x1="8.2" y1="6.8" x2="15.7" y2="7.6"/><line x1="7" y1="8.2" x2="8.4" y2="15.6"/><line x1="16.4" y1="9.9" x2="10.8" y2="16.4"/></svg>',
-    menu:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>'
+    menu:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>',
+    home:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>',
+    folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 7.5V18a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 19 8h-7l-2-2.5H5A1.5 1.5 0 0 0 3.5 7z"/></svg>',
+    panelL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><line x1="9.5" y1="4.5" x2="9.5" y2="19.5"/></svg>',
+    panelR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><line x1="14.5" y1="4.5" x2="14.5" y2="19.5"/></svg>',
+    email:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
+    github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.48.09.65-.2.65-.46v-1.6c-2.65.58-3.2-1.27-3.2-1.27-.44-1.1-1.06-1.4-1.06-1.4-.87-.59.06-.58.06-.58.96.07 1.46.99 1.46.99.85 1.46 2.23 1.04 2.78.8.08-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.89.98-2.55-.1-.24-.43-1.2.09-2.51 0 0 .8-.26 2.62.97a9.1 9.1 0 0 1 4.77 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.27.1 2.51.6.66.97 1.51.97 2.55 0 3.65-2.22 4.45-4.34 4.69.34.29.65.87.65 1.76v2.6c0 .26.17.56.66.46A9.5 9.5 0 0 0 12 2.5z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM3.6 9h3.2v11.5H3.6zM9 9h3.07v1.57h.04c.43-.81 1.47-1.67 3.03-1.67 3.24 0 3.86 2.13 3.86 4.9v6.7h-3.2v-5.94c0-1.42-.03-3.24-1.97-3.24-1.98 0-2.28 1.54-2.28 3.14v6.04H9z"/></svg>',
+    phone:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.6 3.5h2.8l1.4 4-2 1.3a11 11 0 0 0 6.4 6.4l1.3-2 4 1.4v2.8a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>'
   };
+  // the sidebar socials in vault.js are matched to an icon by their label
+  function socialIcon(label) { return ICON[(label || '').toLowerCase()] || ''; }
 
   /* ═════════ SIDEBAR ═════════ */
 
@@ -84,31 +96,61 @@
     return item;
   }
 
+  // keyboard users can jump past the sidebar straight to the page
+  var mainEl = document.querySelector('main');
+  if (mainEl) {
+    if (!mainEl.id) mainEl.id = 'content';
+    mainEl.setAttribute('tabindex', '-1');
+    var skip = el('a', { 'class': 'skip-link', href: '#' + mainEl.id }, 'Skip to content');
+  }
+
   var P = V.profile;
   var side = el('nav', { 'class': 'sidebar', 'aria-label': 'Site' });
-  var prof = el('a', { 'class': 'profile', href: href('index.html') });
-  prof.innerHTML = '<img alt="" src="' + href(P.photo) + '"><div><div class="profile-name"></div><div class="profile-sub"></div></div>';
+  var prof = el('a', { 'class': 'profile', href: HOME });
+  prof.innerHTML = '<img alt="" width="36" height="36" decoding="async" src="' + href(P.photo) + '"><div><div class="profile-name"></div><div class="profile-sub"></div></div>';
   prof.querySelector('img').alt = 'Photo of ' + P.name;
   prof.querySelector('.profile-name').textContent = P.name;
   prof.querySelector('.profile-sub').textContent = P.sub;
   side.appendChild(prof);
 
   var scroll = el('div', { 'class': 'side-scroll' });
-  var gl = el('a', { 'class': 'graph-link' + (isGraphPage ? ' active' : ''), href: href('index.html') }, ICON.graph + '<span>Graph view</span>');
+  var gl = el('a', { 'class': 'graph-link' + (isGraphPage ? ' active' : ''), href: HOME }, ICON.graph + '<span>Home graph</span>');
+  if (isGraphPage) gl.setAttribute('aria-current', 'page');
   scroll.appendChild(gl);
-  scroll.appendChild(el('div', { 'class': 'side-label' }, 'Files'));
+  scroll.appendChild(el('div', { 'class': 'side-label' }, ICON.folder + '<span>Files</span>'));
   V.notes.filter(function (n) { return !n.parent; }).forEach(function (n) { scroll.appendChild(treeItem(n)); });
   side.appendChild(scroll);
 
   var foot = el('div', { 'class': 'side-foot' });
-  P.socials.forEach(function (s) {
-    var a = el('a', { href: s.href });
-    if (/^https?:/.test(s.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-    a.textContent = s.label;
-    foot.appendChild(a);
-  });
+  function socialLinks(box) {
+    P.socials.forEach(function (s) {
+      var a = el('a', { href: s.href, 'aria-label': s.label, title: s.label });
+      if (/^https?:/.test(s.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.innerHTML = socialIcon(s.label) + '<span></span>';
+      a.querySelector('span').textContent = s.label;
+      box.appendChild(a);
+    });
+  }
+  socialLinks(foot);
   side.appendChild(foot);
   body.insertBefore(side, body.firstChild);
+
+  /* side panels can be hidden on desktop; the choice is remembered */
+  var PANEL_KEY = 'vault-panels';
+  var panels = {};
+  try { panels = JSON.parse(localStorage.getItem(PANEL_KEY)) || {}; } catch (e) {}
+  // photo pages start with the right panel hidden so the photos get the room
+  var wide = !!document.querySelector('main.note.wide');
+  function rightHidden() { return panels.right != null ? panels.right : wide; }
+  if (panels.left) body.classList.add('side-collapsed');
+  if (rightHidden()) body.classList.add('right-collapsed');
+  function savePanels() { try { localStorage.setItem(PANEL_KEY, JSON.stringify(panels)); } catch (e) {} }
+  var mqMobile = window.matchMedia('(max-width: 860px)');
+  // canvases measure themselves on resize; panels slide for .2s, so measure again once they stop
+  function relayout() {
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 240);
+  }
 
   var scrim = el('div', { 'class': 'scrim' });
   scrim.addEventListener('click', function () { body.classList.remove('side-open'); });
@@ -117,33 +159,52 @@
   /* ═════════ TOP BAR ═════════ */
 
   var top = el('header', { 'class': 'topbar' });
-  var menuBtn = el('button', { 'class': 'icon-btn menu-btn', 'aria-label': 'Open files' }, ICON.menu);
-  menuBtn.addEventListener('click', function () { body.classList.toggle('side-open'); });
+  var menuBtn = el('button', { 'class': 'icon-btn menu-btn', type: 'button' });
+  function syncMenuBtn() {
+    var mobile = mqMobile.matches;
+    var open = mobile ? body.classList.contains('side-open') : !body.classList.contains('side-collapsed');
+    menuBtn.innerHTML = mobile ? ICON.menu : ICON.panelL;
+    menuBtn.setAttribute('aria-label', mobile ? (open ? 'Close files' : 'Open files') : (open ? 'Hide sidebar' : 'Show sidebar'));
+    menuBtn.title = menuBtn.getAttribute('aria-label');
+    menuBtn.setAttribute('aria-expanded', open);
+  }
+  menuBtn.addEventListener('click', function () {
+    if (mqMobile.matches) body.classList.toggle('side-open');
+    else { body.classList.toggle('side-collapsed'); panels.left = body.classList.contains('side-collapsed'); savePanels(); }
+    syncMenuBtn();
+    relayout();
+  });
+  if (mqMobile.addEventListener) mqMobile.addEventListener('change', syncMenuBtn);
+  syncMenuBtn();
   top.appendChild(menuBtn);
 
-  var crumbs = el('div', { 'class': 'crumbs' });
+  var crumbs = el('nav', { 'class': 'crumbs', 'aria-label': 'Breadcrumb' });
   if (isGraphPage) {
-    crumbs.innerHTML = '<span class="here">Graph view</span>';
+    crumbs.appendChild(el('span', { 'class': 'crumb-home here', 'aria-hidden': 'true' }, ICON.home));
+    crumbs.appendChild(el('span', { 'class': 'here' }, 'Home graph'));
   } else if (currentId && byId[currentId]) {
+    crumbs.appendChild(el('a', { 'class': 'crumb-home', href: HOME, 'aria-label': 'Home graph', title: 'Home graph' }, ICON.home));
+    crumbs.appendChild(el('span', { 'class': 'sep', 'aria-hidden': 'true' }, '/'));
     ancestors(currentId).forEach(function (a) {
       var link = el('a', { href: href(a.url) }); link.textContent = a.title;
       crumbs.appendChild(link);
-      crumbs.appendChild(el('span', { 'class': 'sep' }, '/'));
+      crumbs.appendChild(el('span', { 'class': 'sep', 'aria-hidden': 'true' }, '/'));
     });
     var here = el('span', { 'class': 'here' }); here.textContent = byId[currentId].title;
     crumbs.appendChild(here);
   }
   top.appendChild(crumbs);
-  if (!isGraphPage) top.appendChild(el('a', { 'class': 'icon-btn', href: href('index.html'), 'aria-label': 'Graph view', title: 'Graph view' }, ICON.graph));
   body.insertBefore(top, scrim.nextSibling);
+  if (skip) body.insertBefore(skip, body.firstChild);
 
   /* ═════════ GRAPH DATA ═════════ */
 
   function buildGraph(withTags) {
     var nodes = [], links = [], idx = {};
     function add(n) { idx[n.id] = n; nodes.push(n); }
-    V.notes.forEach(function (n) { add({ id: n.id, label: n.title, url: n.url, kind: 'note' }); });
-    if (withTags) V.tags.forEach(function (t) { add({ id: 'tag:' + t, label: '#' + t, url: 'index.html#tag:' + t, kind: 'tag' }); });
+    var notes = V.notes.filter(function (n) { return !n.section; });
+    notes.forEach(function (n) { add({ id: n.id, label: n.title, url: n.url, kind: 'note' }); });
+    if (withTags) V.tags.forEach(function (t) { add({ id: 'tag:' + t, label: '#' + t, url: '#tag:' + t, kind: 'tag' }); });
 
     var seen = {};
     function link(a, b, kind) {
@@ -153,7 +214,7 @@
       seen[key] = 1;
       links.push({ source: idx[a], target: idx[b], kind: kind });
     }
-    V.notes.forEach(function (n) {
+    notes.forEach(function (n) {
       if (n.parent) link(n.parent, n.id, 'note');
       (n.links || []).forEach(function (l) { link(n.id, l, 'note'); });
       if (withTags) (n.tags || []).forEach(function (t) { link(n.id, 'tag:' + t, 'tag'); });
@@ -293,11 +354,12 @@
 
     function toWorld(px, py) { return { x: (px - W / 2 - view.x) / view.k, y: (py - H / 2 - view.y) / view.k }; }
 
-    function nodeAt(px, py) {
+    // slop is in screen pixels: a fingertip needs a much bigger target than a mouse
+    function nodeAt(px, py, slop) {
       var p = toWorld(px, py), best = null, bd = Infinity;
       nodes.forEach(function (n) {
         var dx = n.x - p.x, dy = n.y - p.y, d = Math.sqrt(dx * dx + dy * dy);
-        var hit = radius(n) + 6 / view.k;
+        var hit = radius(n) + (slop || 6) / view.k;
         if (d < hit && d < bd) { bd = d; best = n; }
       });
       return best;
@@ -410,6 +472,9 @@
         // nowhere free: fall back to below the node, nudged sideways so it stays inside the canvas
         if (!pick) pick = [Math.max(2, Math.min(W - 2 - w, spots[0][0])), spots[0][1]];
         placed.push({ x: pick[0], y: pick[1], w: w });
+        // dark outline behind each label so it stays readable where it crosses edges
+        ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(14, 14, 14, 0.9)';
+        ctx.strokeText(n.label, pick[0], pick[1]);
         ctx.fillText(n.label, pick[0], pick[1]);
       });
       ctx.globalAlpha = 1;
@@ -435,23 +500,56 @@
       requestAnimationFrame(frame);
     }
 
-    /* interaction */
+    /* interaction
+       mouse: hover shows a note's links, click opens it, drag moves it.
+       touch: tap a note to show its links, tap it again to open, drag to move,
+              two fingers to zoom and pan. */
     function pos(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-    var down = null;
+    var down = null, pointers = {}, pinch = null;
+    function pointerCount() { return Object.keys(pointers).length; }
+    function pinchState() {
+      var ids = Object.keys(pointers), a = pointers[ids[0]], b = pointers[ids[1]];
+      return { d: Math.max(Math.hypot(a.x - b.x, a.y - b.y), 1), mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+    }
 
     canvas.addEventListener('pointerdown', function (e) {
-      var p = pos(e), n = nodeAt(p.x, p.y);
+      var p = pos(e), isMouse = e.pointerType === 'mouse';
+      if (!isMouse && !opts.touchPan) {
+        // small embedded graphs: let the page scroll, only catch taps that land on a note
+        var hitN = nodeAt(p.x, p.y, 20);
+        if (!hitN) { if (sticky) { sticky = null; dirty = true; } down = null; return; }
+      }
+      pointers[e.pointerId] = p;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      if (pointerCount() === 2 && opts.touchPan) {
+        // second finger: drop any drag and start a pinch
+        if (drag) { drag.fx = drag.fy = null; drag = null; alphaTarget = 0; }
+        pan = null; down = null; touched = true;
+        var st = pinchState();
+        pinch = { d0: st.d, k0: view.k, wx: (st.mid.x - W / 2 - view.x) / view.k, wy: (st.mid.y - H / 2 - view.y) / view.k };
+        return;
+      }
+      if (pointerCount() > 1) return;
+      var n = nodeAt(p.x, p.y, isMouse ? 6 : 20);
       down = { x: p.x, y: p.y, node: n, moved: false, type: e.pointerType };
-      if (e.pointerType !== 'mouse' && !opts.touchPan && !n) { down = null; return; }   // let the page scroll
-      canvas.setPointerCapture(e.pointerId);
       if (n) { drag = n; n.fx = n.x; n.fy = n.y; }
-      else { pan = { x: p.x - view.x, y: p.y - view.y }; }
+      else if (opts.touchPan || isMouse) { pan = { x: p.x - view.x, y: p.y - view.y }; }
       canvas.classList.add('dragging');
     });
 
     canvas.addEventListener('pointermove', function (e) {
       var p = pos(e);
-      if (down && (Math.abs(p.x - down.x) > 4 || Math.abs(p.y - down.y) > 4)) {
+      if (pointers[e.pointerId]) pointers[e.pointerId] = p;
+      if (pinch && pointerCount() >= 2) {
+        var st = pinchState();
+        var k = Math.max(0.3, Math.min(4, pinch.k0 * st.d / pinch.d0));
+        view.k = k;
+        view.x = st.mid.x - W / 2 - pinch.wx * k;
+        view.y = st.mid.y - H / 2 - pinch.wy * k;
+        dirty = true; return;
+      }
+      var tol = down && down.type !== 'mouse' ? 8 : 4;
+      if (down && (Math.abs(p.x - down.x) > tol || Math.abs(p.y - down.y) > tol)) {
         if (!down.moved) { down.moved = true; touched = true; if (drag) alphaTarget = 0.25; }
       }
       if (drag && down && down.moved) {
@@ -464,21 +562,33 @@
       }
     });
 
+    function open(n) {
+      if (n.id === opts.current) return;
+      if (n.kind === 'tag' && opts.onTag) { opts.onTag(n); return; }
+      window.location.href = href(n.url);
+    }
+
     function release(e) {
+      delete pointers[e.pointerId];
+      if (pinch) { if (pointerCount() < 2) pinch = null; return; }
       if (!down) return;
-      var wasClick = !down.moved, n = down.node;
+      var wasClick = !down.moved, n = down.node, isMouse = down.type === 'mouse';
       if (drag) { drag.fx = drag.fy = null; drag = null; alphaTarget = 0; }
       pan = null; down = null;
       canvas.classList.remove('dragging');
-      if (wasClick && n && e.type === 'pointerup') {
-        if (n.id === opts.current) return;
-        if (n.kind === 'tag' && opts.onTag) { opts.onTag(n); return; }
-        window.location.href = href(n.url);
-      }
+      if (!wasClick || e.type !== 'pointerup') return;
+      if (isMouse) { if (n) open(n); return; }
+      // touch: first tap selects, a second tap on the same note opens it, a tap on empty space clears
+      if (!n) { if (sticky) { sticky = null; dirty = true; } if (opts.onSelect) opts.onSelect(null); return; }
+      if (sticky === n || n.id === opts.current) { open(n); return; }
+      sticky = n; dirty = true;
+      if (opts.onSelect) opts.onSelect(n);
     }
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
-    canvas.addEventListener('pointerleave', function () { if (hover && !drag) { hover = null; dirty = true; canvas.style.cursor = ''; } });
+    canvas.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse' && hover && !drag) { hover = null; dirty = true; canvas.style.cursor = ''; }
+    });
 
     if (opts.wheelZoom) {
       canvas.addEventListener('wheel', function (e) {
@@ -500,6 +610,7 @@
     return {
       fit: function () { touched = true; fit(true); },
       focus: function (id) { sticky = data.idx[id] || null; dirty = true; },
+      open: function () { if (sticky) open(sticky); },
       zoomBy: function (f) {
         touched = true;
         var k = Math.max(0.3, Math.min(4, view.k * f));
@@ -534,8 +645,45 @@
           return intro && window.innerWidth <= 860 ? intro.offsetHeight + 12 : 0;
         },
         focus: data.idx[hashFocus] ? data.idx[hashFocus] : null,
-        onTag: function (n) { g.focus(n.id); history.replaceState(null, '', '#' + n.id); }
+        onTag: function (n) { g.focus(n.id); history.replaceState(null, '', '#' + n.id); },
+        onSelect: showSelected
       });
+    }
+
+    // on-screen help; on touch screens it turns into an "open" button for the tapped note
+    var hint = document.getElementById('graph-hint');
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var HINT = coarse ? 'tap a note to see its links · tap again to open · pinch to zoom'
+                      : 'click a note to open it · drag to move · scroll to zoom';
+    function showSelected(n) {
+      if (!hint) return;
+      hint.textContent = '';
+      if (!n) { hint.textContent = HINT; hint.classList.remove('has-btn'); return; }
+      var b = el('button', { type: 'button', 'class': 'hint-open' });
+      b.textContent = (n.kind === 'tag' ? 'Show ' : 'Open ') + n.label + ' \u203A';
+      b.addEventListener('click', function () { g.open(); });
+      hint.appendChild(b);
+      hint.classList.add('has-btn');
+    }
+    showSelected(null);
+
+    // the intro card can be folded down to its name row, to give the graph more room
+    var intro = document.querySelector('.graph-intro');
+    var introBtn = intro && intro.querySelector('.intro-toggle');
+    var INTRO_KEY = 'vault-intro-folded';
+    function setFolded(f, refit) {
+      intro.classList.toggle('folded', f);
+      introBtn.setAttribute('aria-expanded', !f);
+      introBtn.setAttribute('aria-label', f ? 'Show intro' : 'Hide intro');
+      introBtn.title = introBtn.getAttribute('aria-label');
+      try { localStorage.setItem(INTRO_KEY, f ? '1' : '0'); } catch (e) {}
+      if (refit && g) setTimeout(function () { g.fit(); }, 30);
+    }
+    if (introBtn) {
+      var folded = false;
+      try { folded = localStorage.getItem(INTRO_KEY) === '1'; } catch (e) {}
+      setFolded(folded, false);
+      introBtn.addEventListener('click', function () { setFolded(!intro.classList.contains('folded'), true); });
     }
     mount();
     if (tagBox) tagBox.addEventListener('change', function () {
@@ -558,28 +706,31 @@
   var me = currentId && byId[currentId];
 
   if (note && me) {
-    // tags under the title
-    if (me.tags && me.tags.length) {
+    // tags sit to the right of the title
+    var h1 = note.querySelector('h1');
+    if (me.tags && me.tags.length && h1) {
       var tagRow = el('div', { 'class': 'tags' });
       me.tags.forEach(function (t) {
-        var a = el('a', { 'class': 'tag', href: href('index.html#tag:' + t), title: 'Show in graph' });
+        var a = el('a', { 'class': 'tag', href: href('#tag:' + t), title: 'Show in graph' });
         a.textContent = '#' + t;
         tagRow.appendChild(a);
       });
-      var after = note.querySelector('.meta') || note.querySelector('h1');
-      if (after) after.insertAdjacentElement('afterend', tagRow);
+      var titleRow = el('div', { 'class': 'title-row' });
+      h1.parentNode.insertBefore(titleRow, h1);
+      titleRow.appendChild(h1);
+      titleRow.appendChild(tagRow);
     }
 
     // right panel
     var right = el('aside', { 'class': 'rightbar', 'aria-label': 'Local graph and linked notes' });
     var lbl = el('div', { 'class': 'panel-label' }, '<span>Local graph</span>');
-    lbl.appendChild(el('a', { href: href('index.html') }, 'open graph ↗'));
+    lbl.appendChild(el('a', { href: HOME }, 'home graph \u2197'));
     right.appendChild(lbl);
     var lc = el('canvas', { 'class': 'local-graph', 'aria-label': 'Graph of notes connected to this one' });
     right.appendChild(lc);
 
     var linked = V.notes.filter(function (n) {
-      return n.id !== me.id && (n.parent === me.id || me.parent === n.id ||
+      return n.id !== me.id && !n.section && (n.parent === me.id || me.parent === n.id ||
         (n.links || []).indexOf(me.id) >= 0 || (me.links || []).indexOf(n.id) >= 0);
     });
     if (linked.length) {
@@ -594,9 +745,39 @@
     }
     note.insertAdjacentElement('afterend', right);
 
+    // the right panel can be hidden on wide screens (a drawer), like the sidebar
+    var rightBtn = el('button', { 'class': 'icon-btn right-btn', type: 'button' }, ICON.panelR);
+    function syncRightBtn() {
+      var open = !body.classList.contains('right-collapsed');
+      rightBtn.setAttribute('aria-label', open ? 'Hide graph panel' : 'Show graph panel');
+      rightBtn.title = rightBtn.getAttribute('aria-label');
+      rightBtn.setAttribute('aria-expanded', open);
+    }
+    rightBtn.addEventListener('click', function () {
+      body.classList.toggle('right-collapsed');
+      panels.right = body.classList.contains('right-collapsed'); savePanels();
+      syncRightBtn();
+      relayout();
+    });
+    syncRightBtn();
+    top.appendChild(rightBtn);
+
     // spread bigger local graphs out (labels stay a fixed size, so more room means less overlap)
     var lg = localGraph(me.id), spread = Math.max(1, Math.sqrt(lg.nodes.length / 5));
     Graph(lc, lg, { current: me.id, charge: -280 * spread * spread, linkDist: 44 * spread, fontSize: 11, pad: 18, labelPad: 30, maxFit: 1.3, alwaysLabels: true });
+  }
+
+  /* ═════════ FOOTER ═════════ */
+
+  if (note) {
+    var footer = el('footer', { 'class': 'site-footer' });
+    var fl = el('div', { 'class': 'footer-links' });
+    socialLinks(fl);
+    footer.appendChild(fl);
+    var fine = el('p', { 'class': 'footer-fine' });
+    fine.textContent = '\u00A9 ' + new Date().getFullYear() + ' ' + P.name + ' \u00B7 Edmonton, Canada';
+    footer.appendChild(fine);
+    body.appendChild(footer);
   }
 
   /* ═════════ LIGHTBOX ═════════ */
