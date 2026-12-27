@@ -618,3 +618,6 @@ main:focus { outline: none; }
   .work-card.pop { animation: none; }
   .sidebar, .rightbar, .topbar, body { transition: none !important; }
 }
+
+/* photos that should show whole, not cropped to the 16:7 banner */
+.hero-image.piano-photo { aspect-ratio: auto; height: auto; }

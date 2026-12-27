@@ -33,7 +33,7 @@ window.VAULT = {
     { id: 'about-publications', title: 'Publications',         url: 'about#publications', parent: 'about', section: true },
     { id: 'about-awards',       title: 'Awards & credentials', url: 'about#awards',       parent: 'about', section: true },
     { id: 'about-contact',      title: 'Contact',              url: 'about#contact',      parent: 'about', section: true },
-    { id: 'now',         title: 'Now',         url: 'now',         parent: null, tags: ['personal'], links: ['arvp', 'paper-segmentation', 'rc-car', 'hackathons'] },
+    { id: 'now',         title: 'Status Update',         url: 'now',         parent: null, tags: ['personal'], links: ['arvp', 'paper-segmentation', 'rc-car', 'hackathons'] },
     { id: 'work',        title: 'Work',        url: 'work',        parent: null, tags: [] },
     { id: 'publications',       title: 'Publications',            url: 'publications',            parent: null, tags: ['research'], links: ['about'] },
     { id: 'paper-segmentation', title: 'Mask Reliability',        url: 'papers/mask-reliability', parent: 'publications', tags: ['research', 'software'] },
@@ -43,7 +43,7 @@ window.VAULT = {
     { id: 'photos-hawaii',  title: 'Hawaii',            url: 'photography#hawaii',            parent: 'photography', tags: [] },
     { id: 'photos-umrah',   title: 'Umrah',             url: 'photography#umrah',             parent: 'photography', tags: [] },
     { id: 'photos-toronto', title: 'Toronto Auto Show', url: 'photography#toronto-auto-show', parent: 'photography', tags: [] },
-    { id: 'uses',        title: 'Uses',        url: 'uses',        parent: null, tags: ['personal'],
+    { id: 'uses',        title: 'Tools',        url: 'uses',        parent: null, tags: ['personal'],
       links: ['photography', 'zenon', 'aero-misc-design', 'rc-car', 'aero-labview-motor-control', 'rl-research', 'ams-robot', 'aero-static-testing-jig', 'arvp-front-panel'] },
     { id: 'things-that-broke', title: 'Things That Broke', url: 'things-that-broke', parent: null, tags: ['personal'],
       links: ['aero-static-testing-jig', 'arvp-claw-retractor', 'arvp', 'rc-car-drivetrain', 'rc-car-wheel-assemblies', 'ams-robot', 'aero-labview-motor-control'] },
@@ -55,7 +55,7 @@ window.VAULT = {
     { id: 'aero-dynamic-testing-jig',    title: 'Dynamic Testing Jig', url: 'projects/aero-dynamic-testing-jig',   parent: 'aerospace-research', tags: ['mechanical', 'software'] },
     { id: 'aero-misc-design',            title: 'Other Lab Work', url: 'projects/aero-misc-design',          parent: 'aerospace-research', tags: ['mechanical', 'electrical', 'software'] },
 
-    { id: 'arvp',                title: 'ARVP',            url: 'projects/arvp',                parent: 'work', tags: ['mechanical', 'electrical'] },
+    { id: 'arvp',                title: 'Underwater Robotics',            url: 'projects/arvp',                parent: 'work', tags: ['mechanical', 'electrical'] },
     { id: 'arvp-claw-retractor', title: 'Claw Retractor',  url: 'projects/arvp-claw-retractor', parent: 'arvp', tags: ['mechanical'] },
     { id: 'arvp-battery-pod',    title: 'Battery Pod',     url: 'projects/arvp-battery-pod',    parent: 'arvp', tags: ['mechanical', 'electrical'] },
     { id: 'arvp-floaty-holder',  title: 'Floaty Holder',   url: 'projects/arvp-floaty-holder',  parent: 'arvp', tags: ['mechanical'] },
@@ -66,7 +66,7 @@ window.VAULT = {
     { id: 'rc-car-drivetrain',       title: 'Drivetrain',      url: 'projects/rc-car-drivetrain',       parent: 'rc-car', tags: ['mechanical'] },
     { id: 'rc-car-wheel-assemblies', title: 'Wheel Assemblies', url: 'projects/rc-car-wheel-assemblies', parent: 'rc-car', tags: ['mechanical'] },
 
-    { id: 'zenon', title: 'Zenon Aerogenesis', url: 'projects/zenon', parent: 'work', tags: ['mechanical', 'software'] },
+    { id: 'zenon', title: 'Mechatronics Engineering Co-op', url: 'projects/zenon', parent: 'work', tags: ['mechanical', 'software'] },
 
     { id: 'rl-research', title: 'RL Research', url: 'projects/rl-research', parent: 'work', tags: ['research'] },
 
