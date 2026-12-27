@@ -1,0 +1,3 @@
+# GitHub Pages settings. The site is plain HTML; this only keeps notes out of the published site.
+exclude:
+  - design.md

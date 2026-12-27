@@ -4,7 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Aahil Ansari</title>
-<meta name="description" content="Aahil Ansari, mechanical engineering student at the University of Alberta. Projects, research, and photos." />
 <link rel="canonical" href="https://aahilansari.com/" />
 <meta name="description" content="Mechanical Engineering student at the University of Alberta. Projects, research, papers and photos." />
 <meta property="og:type" content="website" />
@@ -14,35 +13,47 @@
 <meta property="og:url" content="https://aahilansari.com/" />
 <meta property="og:image" content="https://aahilansari.com/headshot/og.jpg" />
 <meta name="twitter:card" content="summary" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0e0e0e" />
 <link rel="stylesheet" href="shared.css" />
 </head>
 <body class="graph-page">
 
 <main class="graph-wrap">
-  <canvas id="graph" aria-label="Graph of every page on this site. Click a node to open it."></canvas>
+  <canvas id="graph" role="img" aria-label="Graph of every page on this site. Every page is also listed in the Files sidebar."></canvas>
 
   <div class="graph-controls">
     <label><input type="checkbox" id="show-tags" checked /> tags</label>
-    <button class="icon-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
-    <button class="icon-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
-    <button class="icon-btn" id="fit-graph" aria-label="Fit graph to screen" title="Fit">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    <button class="icon-btn" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+    <button class="icon-btn" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+    <button class="icon-btn" id="fit-graph" type="button" aria-label="Fit graph to screen" title="Fit graph to screen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>
     </button>
   </div>
 
-  <section class="graph-intro">
-    <h1>Aahil Ansari</h1>
-    <p class="alt-name" lang="ur" dir="rtl">عاہل انصاری</p>
-    <p class="meta">Mechanical Engineering student · University of Alberta</p>
-    <p>I build cool things, and occasionally take photos.</p>
-    <blockquote class="quote">
-      <p>"It's not possible."<br />"No. It's necessary."</p>
-      <cite>Interstellar</cite>
-    </blockquote>
-    <p class="now"><b>now</b>Co-leading ARVP's mechanical subteam and studying for the MCAT.</p>
-    <p class="hint">click a node to open it · drag to move · scroll to zoom</p>
+  <p class="graph-hint" id="graph-hint" aria-live="polite">click a note to open it · drag to move · scroll to zoom</p>
+
+  <section class="graph-intro" aria-label="About Aahil">
+    <div class="intro-head">
+      <h1>Aahil Ansari</h1>
+      <p class="alt-name" lang="ur" dir="rtl">عاہل انصاری</p>
+      <button class="icon-btn intro-toggle" type="button" aria-controls="intro-body" aria-expanded="true" aria-label="Hide intro" title="Hide intro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+    <div class="intro-body" id="intro-body">
+      <p class="meta">Mechanical Engineering student<br />University of Alberta</p>
+      <p class="tagline">I build cool things, and occasionally take photos.</p>
+      <blockquote class="quote">
+        <p>"It's not possible."<br />"No. It's necessary."</p>
+        <cite>Interstellar</cite>
+      </blockquote>
+      <p class="now"><a href="now" title="Open the Now page">now</a><span>Co-leading ARVP's mechanical subteam and studying for the MCAT.</span></p>
+    </div>
   </section>
 </main>
 

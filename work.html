@@ -4,17 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Work · Aahil Ansari</title>
-<link rel="canonical" href="https://aahilansari.com/work.html" />
+<link rel="canonical" href="https://aahilansari.com/work" />
 <meta name="description" content="8 folders" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Aahil Ansari" />
 <meta property="og:title" content="Work · Aahil Ansari" />
 <meta property="og:description" content="8 folders" />
-<meta property="og:url" content="https://aahilansari.com/work.html" />
+<meta property="og:url" content="https://aahilansari.com/work" />
 <meta property="og:image" content="https://aahilansari.com/headshot/og.jpg" />
 <meta name="twitter:card" content="summary" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0e0e0e" />
 <link rel="stylesheet" href="shared.css" />
 </head>
 <body data-note="work">
@@ -22,26 +26,27 @@
 <main class="note">
 <h1>Work</h1>
 <p class="meta">8 folders</p>
-<p>Things I've built, led and researched. Each one opens into its own folder of notes. For the failures along the way, see <a href="things-that-broke.html">Things That Broke</a>.</p>
+<p>Things I've built, led and researched. For the failures along the way, see <a href="things-that-broke">Things That Broke</a>.</p>
 
-<div class="filter-bar" id="filter-bar">
-  <button class="active" data-filter="all">all</button>
-  <button data-filter="Mechanical">#mechanical</button>
-  <button data-filter="Electrical">#electrical</button>
-  <button data-filter="Software">#software</button>
-  <button data-filter="Research">#research</button>
+<div class="filter-bar" id="filter-bar" role="group" aria-label="Filter work by tag">
+  <button class="active" data-filter="all" aria-pressed="true">all</button>
+  <button data-filter="Mechanical" aria-pressed="false">#mechanical</button>
+  <button data-filter="Electrical" aria-pressed="false">#electrical</button>
+  <button data-filter="Software" aria-pressed="false">#software</button>
+  <button data-filter="Research" aria-pressed="false">#research</button>
 </div>
+<p class="filter-count" id="filter-count" aria-live="polite"></p>
 
 <div class="card-grid" id="card-grid">
-  <a href="projects/arvp.html" class="work-card" data-tags="Mechanical,Electrical">
+  <a href="projects/arvp" class="work-card" data-tags="Mechanical,Electrical">
     <div class="card-thumb"><img src="ARVP/Claw Retractor/Claw_IRL.png" alt="ARVP claw retractor" loading="lazy" /></div>
     <div class="card-body">
-      <div class="card-title">ARVP</div>
+      <div class="card-title">Underwater Robotics</div>
       <div class="card-desc">Mechanical co-lead for the U of A underwater robotics team, plus the parts I built for Kenai and Koda</div>
       <div class="card-specs">~20-person subteam &middot; ~9.9 N&middot;m claw</div>
     </div>
   </a>
-  <a href="projects/aerospace-research.html" class="work-card" data-tags="Mechanical,Electrical,Software">
+  <a href="projects/aerospace-research" class="work-card" data-tags="Mechanical,Electrical,Software">
     <div class="card-thumb"><img src="Aerospace/LabView/debugging_setup.webp" alt="LabVIEW debugging setup" loading="lazy" /></div>
     <div class="card-body">
       <div class="card-title">Aerospace Research</div>
@@ -49,15 +54,15 @@
       <div class="card-specs">1 &rarr; 4 motors per PWM line &middot; R&sup2; 0.9994</div>
     </div>
   </a>
-  <a href="projects/zenon.html" class="work-card" data-tags="Mechanical,Software">
+  <a href="projects/zenon" class="work-card" data-tags="Mechanical,Software">
     <div class="card-thumb text"><span>6061-Al &middot; SF &ge; 3.5<br />~14% lighter</span></div>
     <div class="card-body">
-      <div class="card-title">Zenon Aerogenesis</div>
+      <div class="card-title">Mechatronics Engineering Co-op</div>
       <div class="card-desc">Mechatronics co-op at a turbine-powered jetpack startup: chassis, mounts and a flight model</div>
       <div class="card-specs">18 sheet metal parts &middot; FAA Part 103</div>
     </div>
   </a>
-  <a href="projects/rc-car.html" class="work-card" data-tags="Mechanical">
+  <a href="projects/rc-car" class="work-card" data-tags="Mechanical">
     <div class="card-thumb"><img src="High Speed RC-Car/Drivetrain/Differential_ISO_Transparent.png" alt="High speed RC car differential" loading="lazy" /></div>
     <div class="card-body">
       <div class="card-title">RC Car</div>
@@ -65,7 +70,7 @@
       <div class="card-specs">6061-Al &middot; SF 2 &middot; ~15% lighter upright</div>
     </div>
   </a>
-  <a href="projects/rl-research.html" class="work-card" data-tags="Research">
+  <a href="projects/rl-research" class="work-card" data-tags="Research">
     <div class="card-thumb"><img src="Research/RL Photos/unity_environment.png" alt="Unity simulation environment" loading="lazy" /></div>
     <div class="card-body">
       <div class="card-title">RL Research</div>
@@ -73,7 +78,7 @@
       <div class="card-specs">99% tissue detection (sim) &middot; Dean's Award</div>
     </div>
   </a>
-  <a href="projects/tissue-engineering-research.html" class="work-card" data-tags="Research">
+  <a href="projects/tissue-engineering-research" class="work-card" data-tags="Research">
     <div class="card-thumb"><img src="Research/TE Photos/Bioprinted_PEGDA_Coupon_with_Raft.png" alt="Bioprinted PEGDA coupon with raft" loading="lazy" /></div>
     <div class="card-body">
       <div class="card-title">Tissue Engineering Research</div>
@@ -81,7 +86,7 @@
       <div class="card-specs">2 papers &middot; NSERC USRA</div>
     </div>
   </a>
-  <a href="projects/hackathons.html" class="work-card" data-tags="Mechanical,Software,Electrical">
+  <a href="projects/hackathons" class="work-card" data-tags="Mechanical,Software,Electrical">
     <div class="card-thumb"><img src="AMS 2026 Robot/Robotic_Iso_IRL.webp" alt="AMS 2026 robot" loading="lazy" /></div>
     <div class="card-body">
       <div class="card-title">Hackathons</div>
@@ -89,7 +94,7 @@
       <div class="card-specs">4th of 16 &middot; Chirpy</div>
     </div>
   </a>
-  <a href="projects/side-projects.html" class="work-card" data-tags="Electrical,Software">
+  <a href="projects/side-projects" class="work-card" data-tags="Electrical,Software">
     <div class="card-thumb text"><span>mock heart loop<br />satellite dashboard<br />assistive tech</span></div>
     <div class="card-body">
       <div class="card-title">Side Projects</div>
@@ -102,15 +107,29 @@
 <script src="vault.js"></script>
 <script src="shared.js"></script>
 <script>
-  document.getElementById('filter-bar').addEventListener('click', function (e) {
-    var btn = e.target.closest('button');
-    if (!btn) return;
-    var f = btn.dataset.filter;
-    this.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b === btn); });
-    document.querySelectorAll('#card-grid .work-card').forEach(function (c) {
-      c.hidden = f !== 'all' && c.dataset.tags.split(',').indexOf(f) < 0;
+  (function () {
+    var bar = document.getElementById('filter-bar');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#card-grid .work-card'));
+    var count = document.getElementById('filter-count');
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      var f = btn.dataset.filter;
+      bar.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', b === btn);
+      });
+      var shown = 0;
+      cards.forEach(function (c, i) {
+        var on = f === 'all' || c.dataset.tags.split(',').indexOf(f) >= 0;
+        c.hidden = !on;
+        // replay a short fade-in so it's clear the list changed
+        c.classList.remove('pop');
+        if (on) { void c.offsetWidth; c.style.animationDelay = (shown * 35) + 'ms'; c.classList.add('pop'); shown++; }
+      });
+      count.textContent = f === 'all' ? '' : 'showing ' + shown + ' of ' + cards.length + ' \u00B7 #' + f.toLowerCase();
     });
-  });
+  })();
 </script>
 </body>
 </html>

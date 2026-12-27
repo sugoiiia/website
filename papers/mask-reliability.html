@@ -4,17 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Per-Mask Reliability · Aahil Ansari</title>
-<link rel="canonical" href="https://aahilansari.com/papers/mask-reliability.html" />
+<link rel="canonical" href="https://aahilansari.com/papers/mask-reliability" />
 <meta name="description" content="Tools like TotalSegmentator outline more than 100 structures on a CT or MRI scan automatically, but they never tell you when one of those outlines is wrong. We built a lightweight checker that..." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Aahil Ansari" />
 <meta property="og:title" content="Per-Mask Reliability · Aahil Ansari" />
 <meta property="og:description" content="Tools like TotalSegmentator outline more than 100 structures on a CT or MRI scan automatically, but they never tell you when one of those outlines is wrong. We built a lightweight checker that..." />
-<meta property="og:url" content="https://aahilansari.com/papers/mask-reliability.html" />
+<meta property="og:url" content="https://aahilansari.com/papers/mask-reliability" />
 <meta property="og:image" content="https://aahilansari.com/headshot/og.jpg" />
 <meta name="twitter:card" content="summary" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="preload" href="../fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta name="theme-color" content="#0e0e0e" />
 <link rel="stylesheet" href="../shared.css" />
 </head>
 <body data-note="paper-segmentation">
@@ -85,14 +89,14 @@
     // voxel grid: one column per 1.5 mm CT voxel
     for (var v = 0; v * VOX <= MAXMM + 0.01; v++) {
       h += '<line x1="' + px(v * VOX) + '" x2="' + px(v * VOX) + '" y1="10" y2="112" stroke="#262320"/>';
-      h += '<text x="' + px(v * VOX) + '" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#4a463e">' + (v * VOX).toFixed(1) + '</text>';
+      h += '<text x="' + px(v * VOX) + '" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8a8475">' + (v * VOX).toFixed(1) + '</text>';
     }
-    h += '<text x="' + X1 + '" y="145" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#4a463e">mm · each column = one 1.5 mm CT voxel</text>';
+    h += '<text x="' + X1 + '" y="145" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#8a8475">mm · each column = one 1.5 mm CT voxel</text>';
     organs.forEach(function (o, i) {
       var d = o.r * (1 - t) / 3, y = 22 + i * 50;
       o.d = d;
       h += '<text x="0" y="' + (y + 15) + '" font-family="Inter" font-size="13" fill="#efeadd">' + o.name + '</text>';
-      h += '<text x="0" y="' + (y + 30) + '" font-family="JetBrains Mono" font-size="10" fill="#7a7568">' + o.ml.toLocaleString() + ' mL</text>';
+      h += '<text x="0" y="' + (y + 30) + '" font-family="JetBrains Mono" font-size="10" fill="#8a8475">' + o.ml.toLocaleString() + ' mL</text>';
       h += '<rect x="' + X0 + '" y="' + y + '" width="' + Math.max(1.5, px(d) - X0) + '" height="22" rx="2" fill="' + (i ? '#e6c66a' : '#c9a84c') + '"/>';
       h += '<text x="' + (px(d) + 6) + '" y="' + (y + 15) + '" font-family="JetBrains Mono" font-size="11" fill="#d8d4c8">' + d.toFixed(2) + ' mm' + (d > MAXMM ? ' →' : '') + '</text>';
     });

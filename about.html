@@ -4,17 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>About · Aahil Ansari</title>
-<link rel="canonical" href="https://aahilansari.com/about.html" />
+<link rel="canonical" href="https://aahilansari.com/about" />
 <meta name="description" content="Edmonton · AB · Canada" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Aahil Ansari" />
 <meta property="og:title" content="About · Aahil Ansari" />
 <meta property="og:description" content="Edmonton · AB · Canada" />
-<meta property="og:url" content="https://aahilansari.com/about.html" />
+<meta property="og:url" content="https://aahilansari.com/about" />
 <meta property="og:image" content="https://aahilansari.com/headshot/og.jpg" />
 <meta name="twitter:card" content="summary" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0e0e0e" />
 <link rel="stylesheet" href="shared.css" />
 </head>
 <body data-note="about">
@@ -25,26 +29,50 @@
 
 <p>I'm a third-year Mechanical Engineering student (Biomedical Co-op) at the University of Alberta. My research has gone from tissue engineering, to reinforcement learning for autonomous ultrasound, to safety checks for medical imaging AI. Long term, I'm aiming for an MD-PhD in surgical robotics.</p>
 
-<p>I've played <a href="piano.html">piano</a> for about sixteen years, which has nothing to do with engineering and everything to do with how I think.</p>
+<p>I've played <a href="piano">piano</a> for about sixteen years, which has nothing to do with engineering and everything to do with how I think.</p>
 
-<p>Projects live in <a href="work.html">Work</a>. Papers live in <a href="publications.html">Publications</a>. Photos live in <a href="photography.html">Photography</a>. What I'm up to right now lives in <a href="now.html">Now</a>.</p>
+<p>Projects live in <a href="work">Work</a>. Papers live in <a href="publications">Publications</a>. Photos live in <a href="photography">Photography</a>. What I'm up to right now lives in <a href="now">Status Update</a>.</p>
 
-<h2>Education</h2>
+<h2 id="education">Education</h2>
 <p><strong>University of Alberta</strong> <span class="meta">· 2024 to 2029</span><br />
 Bachelor of Mechanical Engineering · Biomedical Co-op<br />
 <span class="meta">GPA 3.93 / 4.00</span></p>
 
-<h2>Experience</h2>
-<ul class="plain">
-  <li><strong><a href="projects/zenon.html">Zenon Aerogenesis</a></strong> <span class="meta">· Mechatronics Co-op · Sept to Oct 2026</span><br />Sheet metal jetpack chassis, FEA weight reduction on turbine mounts, and a MATLAB flight model.</li>
-  <li><strong><a href="projects/arvp.html">ARVP</a></strong> <span class="meta">· Mechanical Co-Lead · Jan 2026 to present</span><br />Co-leading a ~20-person mechanical subteam for the U of A's autonomous underwater vehicles.</li>
-  <li><strong><a href="papers/mask-reliability.html">Algoverse AI Research</a></strong> <span class="meta">· Summer 2026</span><br />A quality check for medical image segmentation that needs no ground truth. Accepted to GenAI for Health @ NeurIPS 2026.</li>
-  <li><strong><a href="projects/aerospace-research.html">Laboratory for Turbulent Flows, U of A</a></strong> <span class="meta">· Research Assistant · May to Aug 2026</span><br />Test rigs, motor control software and electrical fixes for a VTOL drone built for the Drone Surge competition.</li>
-  <li><strong><a href="projects/rl-research.html">Telerobotic and Biorobotic Systems Group, U of A</a></strong> <span class="meta">· Part-time RL Research Assistant · Sept to Dec 2025</span><br />Reinforcement learning for autonomous robotic ultrasound, and a sim-to-real pipeline to a Franka Panda arm.</li>
-  <li><strong><a href="projects/tissue-engineering-research.html">Adesida Laboratory, U of A</a></strong> <span class="meta">· Research Assistant · Nov 2023 to Aug 2025</span><br />Tissue models of knee osteoarthritis under simulated microgravity. Two published papers.</li>
+<h2 id="experience">Experience</h2>
+<ul class="roles">
+  <li>
+    <div class="role-head"><a class="role-title" href="projects/zenon">Mechatronics Co-op</a><span class="role-date">Sept to Oct 2026</span></div>
+    <div class="role-org">Zenon Aerogenesis</div>
+    <div class="role-desc">Sheet metal jetpack chassis, FEA weight reduction on turbine mounts, and a MATLAB flight model.</div>
+  </li>
+  <li>
+    <div class="role-head"><a class="role-title" href="projects/arvp">Mechanical Co-Lead</a><span class="role-date">Jan 2026 to present</span></div>
+    <div class="role-org">ARVP</div>
+    <div class="role-desc">Co-leading a ~20-person mechanical subteam for the U of A's autonomous underwater vehicles.</div>
+  </li>
+  <li>
+    <div class="role-head"><a class="role-title" href="papers/mask-reliability">AI Research Program</a><span class="role-date">Summer 2026</span></div>
+    <div class="role-org">Algoverse</div>
+    <div class="role-desc">A quality check for medical image segmentation that needs no ground truth. Accepted to GenAI for Health @ NeurIPS 2026.</div>
+  </li>
+  <li>
+    <div class="role-head"><a class="role-title" href="projects/aerospace-research">Research Assistant</a><span class="role-date">May to Aug 2026</span></div>
+    <div class="role-org">Laboratory for Turbulent Flows, U of A</div>
+    <div class="role-desc">Test rigs, motor control software and electrical fixes for a VTOL drone built for the Drone Surge competition.</div>
+  </li>
+  <li>
+    <div class="role-head"><a class="role-title" href="projects/rl-research">RL Research Assistant</a><span class="role-date">Sept to Dec 2025</span></div>
+    <div class="role-org">Telerobotic and Biorobotic Systems Group, U of A</div>
+    <div class="role-desc">Reinforcement learning for autonomous robotic ultrasound, and a sim-to-real pipeline to a Franka Panda arm.</div>
+  </li>
+  <li>
+    <div class="role-head"><a class="role-title" href="projects/tissue-engineering-research">Research Assistant</a><span class="role-date">Nov 2023 to Aug 2025</span></div>
+    <div class="role-org">Adesida Laboratory, U of A</div>
+    <div class="role-desc">Tissue models of knee osteoarthritis under simulated microgravity. Two published papers.</div>
+  </li>
 </ul>
 
-<h2>Skills</h2>
+<h2 id="skills">Skills</h2>
 <h3>Design &amp; analysis</h3>
 <div class="chips">
   <span>SolidWorks (incl. Simulation)</span><span>ANSYS Mechanical</span><span>ANSYS Fluent</span><span>Fusion 360</span><span>Altium</span>
@@ -61,7 +89,7 @@ Bachelor of Mechanical Engineering · Biomedical Co-op<br />
   <span>Soldering &amp; crimping</span><span>Hand tools</span>
 </div>
 
-<h2>Publications</h2>
+<h2 id="publications">Publications</h2>
 <h3>Posters</h3>
 <a class="report-link" href="Research/Posters/A Sex-Specific Analysis of Osteoarthritic Progression Using In Vitro Simulated Microgravity Exposure - ERSF '24, Gold Medal.pdf" target="_blank" rel="noopener noreferrer">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -105,13 +133,13 @@ Bachelor of Mechanical Engineering · Biomedical Co-op<br />
 
 <h3>Papers</h3>
 <ul>
-  <li><a href="papers/mask-reliability.html">Reference-Free Per-Mask Reliability Assessment for Whole-Body Anatomical Segmentation Across CT and MRI</a> <span class="meta">· GenAI for Health @ NeurIPS 2026 · first author</span></li>
-  <li><a href="papers/ocr-phases.html">Oxygen Consumption Rate-Defined Phases Couple Metabolism to Matrix Dynamics in Chondrocyte-Mesenchymal Stromal Cell Co-Culture</a> <span class="meta">· The FASEB Journal, 2026</span></li>
-  <li><a href="papers/cd36-microgravity.html">Simulated Microgravity Models Sex Differences in Knee Osteoarthritis through a CD36-Regulated Mechano-metabolic Circuit</a> <span class="meta">· Cell Communication and Signaling, 2026</span></li>
+  <li><a href="papers/mask-reliability">Reference-Free Per-Mask Reliability Assessment for Whole-Body Anatomical Segmentation Across CT and MRI</a> <span class="meta">· GenAI for Health @ NeurIPS 2026 · first author</span></li>
+  <li><a href="papers/ocr-phases">Oxygen Consumption Rate-Defined Phases Couple Metabolism to Matrix Dynamics in Chondrocyte-Mesenchymal Stromal Cell Co-Culture</a> <span class="meta">· The FASEB Journal, 2026</span></li>
+  <li><a href="papers/cd36-microgravity">Simulated Microgravity Models Sex Differences in Knee Osteoarthritis through a CD36-Regulated Mechano-metabolic Circuit</a> <span class="meta">· Cell Communication and Signaling, 2026</span></li>
 </ul>
-<p>Summaries and interactive versions of each are in <a href="publications.html">Publications</a>.</p>
+<p>Summaries and interactive versions of each are in <a href="publications">Publications</a>.</p>
 
-<h2>Awards &amp; credentials</h2>
+<h2 id="awards">Awards &amp; credentials</h2>
 <ul class="plain">
   <li><strong>GenAI for Health Workshop @ NeurIPS 2026</strong> <span class="meta">· 2026</span><br />Paper accepted, first author</li>
   <li><strong>Dean's Research Award</strong><br />For the robotic ultrasound sim-to-real project</li>
@@ -127,12 +155,12 @@ Bachelor of Mechanical Engineering · Biomedical Co-op<br />
   <li><strong>Earlier</strong><br />Model UN committee lead · former president of EduCamp</li>
 </ul>
 
-<h2>Contact</h2>
-<ul>
-  <li>Email: <a href="mailto:aahil2@ualberta.ca">aahil2@ualberta.ca</a></li>
-  <li>GitHub: <a href="https://github.com/sugoiiia" target="_blank" rel="noopener noreferrer">sugoiiia</a></li>
-  <li>LinkedIn: <a href="https://www.linkedin.com/in/aahil-ansari-477451265/" target="_blank" rel="noopener noreferrer">aahil-ansari</a></li>
-  <li>Phone: <a href="tel:+17802438807">780-243-8807</a></li>
+<h2 id="contact">Contact</h2>
+<ul class="contact">
+  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span class="label">Email</span><a href="mailto:aahil2@ualberta.ca">aahil2@ualberta.ca</a></li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.48.09.65-.2.65-.46v-1.6c-2.65.58-3.2-1.27-3.2-1.27-.44-1.1-1.06-1.4-1.06-1.4-.87-.59.06-.58.06-.58.96.07 1.46.99 1.46.99.85 1.46 2.23 1.04 2.78.8.08-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.89.98-2.55-.1-.24-.43-1.2.09-2.51 0 0 .8-.26 2.62.97a9.1 9.1 0 0 1 4.77 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.27.1 2.51.6.66.97 1.51.97 2.55 0 3.65-2.22 4.45-4.34 4.69.34.29.65.87.65 1.76v2.6c0 .26.17.56.66.46A9.5 9.5 0 0 0 12 2.5z"/></svg><span class="label">GitHub</span><a href="https://github.com/sugoiiia" target="_blank" rel="noopener noreferrer">sugoiiia</a></li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM3.6 9h3.2v11.5H3.6zM9 9h3.07v1.57h.04c.43-.81 1.47-1.67 3.03-1.67 3.24 0 3.86 2.13 3.86 4.9v6.7h-3.2v-5.94c0-1.42-.03-3.24-1.97-3.24-1.98 0-2.28 1.54-2.28 3.14v6.04H9z"/></svg><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/aahil-ansari-477451265/" target="_blank" rel="noopener noreferrer">aahil-ansari</a></li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.6 3.5h2.8l1.4 4-2 1.3a11 11 0 0 0 6.4 6.4l1.3-2 4 1.4v2.8a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span class="label">Phone</span><a href="tel:+17802438807">780-243-8807</a></li>
 </ul>
 </main>
 

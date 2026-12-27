@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- every page on the site; add a line here when you add a page -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://aahilansari.com/</loc></url>
+  <url><loc>https://aahilansari.com/about</loc></url>
+  <url><loc>https://aahilansari.com/now</loc></url>
+  <url><loc>https://aahilansari.com/work</loc></url>
+  <url><loc>https://aahilansari.com/publications</loc></url>
+  <url><loc>https://aahilansari.com/photography</loc></url>
+  <url><loc>https://aahilansari.com/uses</loc></url>
+  <url><loc>https://aahilansari.com/things-that-broke</loc></url>
+  <url><loc>https://aahilansari.com/piano</loc></url>
+  <url><loc>https://aahilansari.com/papers/cd36-microgravity</loc></url>
+  <url><loc>https://aahilansari.com/papers/mask-reliability</loc></url>
+  <url><loc>https://aahilansari.com/papers/ocr-phases</loc></url>
+  <url><loc>https://aahilansari.com/projects/aero-dynamic-testing-jig</loc></url>
+  <url><loc>https://aahilansari.com/projects/aero-labview-motor-control</loc></url>
+  <url><loc>https://aahilansari.com/projects/aero-misc-design</loc></url>
+  <url><loc>https://aahilansari.com/projects/aero-static-testing-jig</loc></url>
+  <url><loc>https://aahilansari.com/projects/aerospace-research</loc></url>
+  <url><loc>https://aahilansari.com/projects/ams-robot</loc></url>
+  <url><loc>https://aahilansari.com/projects/arvp</loc></url>
+  <url><loc>https://aahilansari.com/projects/arvp-battery-pod</loc></url>
+  <url><loc>https://aahilansari.com/projects/arvp-camera-mount</loc></url>
+  <url><loc>https://aahilansari.com/projects/arvp-claw-retractor</loc></url>
+  <url><loc>https://aahilansari.com/projects/arvp-floaty-holder</loc></url>
+  <url><loc>https://aahilansari.com/projects/arvp-front-panel</loc></url>
+  <url><loc>https://aahilansari.com/projects/hackathons</loc></url>
+  <url><loc>https://aahilansari.com/projects/rc-car</loc></url>
+  <url><loc>https://aahilansari.com/projects/rc-car-drivetrain</loc></url>
+  <url><loc>https://aahilansari.com/projects/rc-car-wheel-assemblies</loc></url>
+  <url><loc>https://aahilansari.com/projects/rl-research</loc></url>
+  <url><loc>https://aahilansari.com/projects/side-projects</loc></url>
+  <url><loc>https://aahilansari.com/projects/tissue-engineering-research</loc></url>
+  <url><loc>https://aahilansari.com/projects/zenon</loc></url>
+</urlset>

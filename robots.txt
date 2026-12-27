@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aahilansari.com/sitemap.xml
