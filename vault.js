@@ -13,7 +13,7 @@ window.VAULT = {
   profile: {
     name: 'Aahil Ansari',
     sub: 'mech eng · ualberta',
-    photo: 'headshot/IMG_7820_edited_1.JPG',
+    photo: 'headshot/headshot-2026.jpg',
     socials: [
       { label: 'email',    href: 'mailto:aahil2@ualberta.ca' },
       { label: 'github',   href: 'https://github.com/sugoiiia' },
