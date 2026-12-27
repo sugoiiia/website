@@ -145,14 +145,15 @@ a:hover { color: var(--gold-hi); }
 /* social links: centred, with icons, and lifted clear of the link preview
    some browsers show in the bottom-left corner */
 .side-foot {
-  display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
-  padding: 10px 12px 34px; border-top: 1px solid var(--border);
+  display: flex; justify-content: center; gap: 2px; flex-wrap: wrap;
+  padding: 10px 8px 34px; border-top: 1px solid var(--border);
   font-family: var(--mono); font-size: 12px;
 }
 .side-foot a, .footer-links a {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 8px; border-radius: 6px; color: var(--muted);
 }
+.side-foot a { gap: 5px; padding: 6px 5px; }
 .side-foot a:hover, .footer-links a:hover { color: var(--gold); background: var(--panel-2); }
 .side-foot svg, .footer-links svg { width: 15px; height: 15px; flex-shrink: 0; }
 
