@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zenon: Chassis Weight Reduction · Aahil Ansari</title>
+<link rel="canonical" href="https://aahilansari.com/projects/zenon-chassis-fea" />
+<meta name="description" content="Took 17% of the weight out of five jetpack chassis plates using only cutouts, and turned down the lightest version because it was too close to buckling." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Aahil Ansari" />
+<meta property="og:title" content="Zenon: Chassis Weight Reduction · Aahil Ansari" />
+<meta property="og:description" content="Took 17% of the weight out of five jetpack chassis plates using only cutouts, and turned down the lightest version because it was too close to buckling." />
+<meta property="og:url" content="https://aahilansari.com/projects/zenon-chassis-fea" />
+<meta property="og:image" content="https://aahilansari.com/headshot/og.jpg" />
+<meta name="twitter:card" content="summary" />
+<link rel="preload" href="../fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta name="theme-color" content="#0e0e0e" />
+<link rel="stylesheet" href="../shared.css" />
+</head>
+<body data-note="zenon-chassis-fea">
+
+<main class="note">
+<h1>Zenon: Chassis Weight Reduction</h1>
+<p class="meta">Zenon Aerogenesis &middot; Dec 2026</p>
+
+<p class="intro">Took 17% of the weight out of five jetpack chassis plates using only cutouts, and turned down the lightest version because it was too close to buckling.</p>
+<ul class="summary">
+  <li>The plates hold two turbines that push with about 250 N each. Stress simulations (FEA) in SolidWorks showed which areas were barely loaded, and the cutouts went there. Outlines, bends and holes stayed the same.</li>
+  <li>The lightest version passed every stress check, but a separate buckling check showed the center plate had lost 56% of its buckling strength. The final version is 29 g heavier and keeps 96% of it.</li>
+  <li>The final plates have a safety factor of about 5 with both engines at full thrust. The cost is some stiffness: they flex about 11 to 18% more than before.</li>
+  <li>The study also showed that the thin steel brackets, not the aluminum plates, are the weak link. It's simulation only so far, so a physical load test comes next.</li>
+</ul>
+<p class="specs">400 g &rarr; 332 g &middot; SF ~5 at full thrust &middot; 4 versions</p>
+
+<section>
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <figure>
+      <img src="../Zenon/Chassis FEA/final_design.webp" alt="Lightened jetpack chassis in SolidWorks" loading="lazy" />
+      <figcaption>Final design in SolidWorks</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Chassis FEA/design_versions.webp" alt="Center plates in each version, from uncut to V4, with total weights" loading="lazy" />
+      <figcaption>Center plates in each version, with the weight of all five plates</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Chassis FEA/versions_all_plates.webp" alt="All five plates in each version" loading="lazy" />
+      <figcaption>All five plates in each version</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Chassis FEA/stress_uncut.webp" alt="SolidWorks stress plot of the uncut plates at full thrust" loading="lazy" />
+      <figcaption>Stress at full thrust, uncut. Red is 45 MPa</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Chassis FEA/stress_final.webp" alt="SolidWorks stress plot of the final plates at full thrust" loading="lazy" />
+      <figcaption>Stress at full thrust, final. Red is 52 MPa, and the aluminum yields at 275</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Chassis FEA/deflection.webp" alt="SolidWorks displacement plot at full thrust" loading="lazy" />
+      <figcaption>Deflection at full thrust, drawn 37 times larger than real</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Chassis FEA/mesh.webp" alt="Simulation mesh in SolidWorks" loading="lazy" />
+      <figcaption>Simulation mesh, finer around holes and bends</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Chassis FEA/buckling_by_version.webp" alt="Bar chart of center plate buckling factor by version" loading="lazy" />
+      <figcaption>Why the lightest version was rejected</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Chassis FEA/safety_factors.webp" alt="Safety factors before and after for four load cases" loading="lazy" />
+      <figcaption>Safety factors in all four load cases</figcaption>
+    </figure>
+  </div>
+</section>
+
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
+<section>
+  <h2>Problem</h2>
+  <ul>
+    <li>Every gram counts on a jetpack, and the plates holding the turbines were solid 6061 aluminum</li>
+    <li>Two JetCat P250 Pro S turbines, about 250 N of thrust and 2.2 kg each, hang off five plates: two side bars, a center attachment plate, and two mount plates that sandwich it</li>
+    <li>Only cutouts were allowed. Outlines, bends, thickness, hole positions and every other part had to stay the same</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Proposed Solution</h2>
+  <ul>
+    <li>Simulate the uncut chassis first, so every version has a baseline to compare against</li>
+    <li>Remove material where stress is low, then re-check stress, deflection and buckling each time</li>
+    <li>Test more than full thrust: one engine out, and a rough maneuver case at 1.5x thrust with 5 g vertical and 3 g sideways. Those factors are assumptions, not measured flight loads</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Design Process</h2>
+  <h3>Getting a model worth trusting</h3>
+  <ul>
+    <li>Bonding every touching face failed straight away: the clamp tabs have a 0.75mm gap on each side, so they touched nothing and the clamp came loose in the model</li>
+    <li>Switched to joining parts only at their screw holes, 53 connections in total. This is more flexible than a real tightened joint, so deflections should come out on the high side</li>
+    <li>Checked it by hand: support forces equal the applied load, and the side bar's buckling load came out at 288 N by hand against 283 N in the simulation</li>
+  </ul>
+  <h3>Choosing the cutouts</h3>
+  <ul>
+    <li>Triangles in the side bars leave diagonal webs, so the sloped section works like a truss</li>
+    <li>Pockets in the center plates sit between the screw groups</li>
+    <li>Kept the bends and a margin around every hole solid, with corner radii of at least 3mm to avoid stress concentrations</li>
+  </ul>
+  <h3>Four versions</h3>
+  <ul>
+    <li><strong>V1, 307 g:</strong> passed on stress, but the mount pocket ran too close to the clamp screws</li>
+    <li><strong>V2, 303 g:</strong> the lightest. Passed on stress again, but the triangles in the center plate dropped its buckling factor from 2.54 to 1.12 at full thrust, where 1 means it buckles</li>
+    <li><strong>V3, 319 g:</strong> two slots instead of triangles brought buckling back to 2.07. Taking a bracing bracket out of the model then showed the plate's safety factor in the maneuver case falling from 2.8 uncut to 1.5</li>
+    <li><strong>V4, 332 g:</strong> left that section solid and shrank the mount pocket. Buckling factor 2.45, maneuver safety factor back to 2.5</li>
+  </ul>
+  <h3>The main tradeoff</h3>
+  <ul>
+    <li>V4 gives back 29 g compared to V2. On a part holding a running turbine, that was worth it</li>
+    <li>A thin plate being squeezed can pass every stress check and still be close to failing, so buckling needs its own check</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Final Product</h2>
+  <ul>
+    <li>Five plates down from 400 g to 332 g, or 17% lighter</li>
+    <li>At full thrust, the side bars move 0.82mm instead of 0.70mm</li>
+    <li>Lowest safety factor in the plates is 5.3 at full thrust and 4.5 with one engine out. Re-running full thrust with contact between the plates lowered 5.3 to 4.9</li>
+    <li>In the maneuver case the side bars sit right around yield (safety factor about 1.1), with or without the cutouts</li>
+    <li>The side bars gave up the most buckling margin, from 2.94 to 2.12 at full thrust</li>
+    <li>The 0.76mm steel brackets showed stress above yield at one bend corner at full thrust, even with uncut plates. The model exaggerates that spot, but it's the first thing to fix</li>
+    <li>The 3D printed clamps are close to yield on paper, at a safety factor of about 1. Their alloy strength is assumed, and the model leaves out the stiffness of the engine. They've held up in real use on the arm segments</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Next Steps</h2>
+  <ul>
+    <li>Use thicker steel brackets, which should help more than any further change to the plates</li>
+    <li>Load test the real parts to about 1.5x thrust and compare the deflection to the simulation</li>
+    <li>Look at vibration and fatigue, which this study doesn't cover. Heat is covered in <a href="zenon-clamp-cooling">Turbine Clamp Cooling</a></li>
+  </ul>
+</section>
+</div>
+</details>
+</main>
+
+<script src="../vault.js"></script>
+<script src="../shared.js"></script>
+</body>
+</html>

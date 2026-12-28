@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zenon: Turbine Clamp Cooling · Aahil Ansari</title>
+<link rel="canonical" href="https://aahilansari.com/projects/zenon-clamp-cooling" />
+<meta name="description" content="Tested four ways to cool the clamps that hold a jetpack's turbines, and took about 34 °C off the hottest spot without changing how they mount." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Aahil Ansari" />
+<meta property="og:title" content="Zenon: Turbine Clamp Cooling · Aahil Ansari" />
+<meta property="og:description" content="Tested four ways to cool the clamps that hold a jetpack's turbines, and took about 34 °C off the hottest spot without changing how they mount." />
+<meta property="og:url" content="https://aahilansari.com/projects/zenon-clamp-cooling" />
+<meta property="og:image" content="https://aahilansari.com/headshot/og.jpg" />
+<meta name="twitter:card" content="summary" />
+<link rel="preload" href="../fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta name="theme-color" content="#0e0e0e" />
+<link rel="stylesheet" href="../shared.css" />
+</head>
+<body data-note="zenon-clamp-cooling">
+
+<main class="note">
+<h1>Zenon: Turbine Clamp Cooling</h1>
+<p class="meta">Zenon Aerogenesis &middot; Dec 2026</p>
+
+<p class="intro">Tested four ways to cool the clamps that hold a jetpack's turbines, and took about 34 °C off the hottest spot without changing how they mount.</p>
+<ul class="summary">
+  <li>Each 3D printed aluminum clamp wraps a turbine whose case can reach 450 to 600 &deg;C at the back, with only a thin layer of fiberglass in between.</li>
+  <li>Built and simulated four versions in SolidWorks. The final one adds 21 thin fins and drops the hottest point from 294 to 260 &deg;C in the worst case: a 600 &deg;C engine case in still air.</li>
+  <li>The size, mounting holes and engine bore stayed the same, and stress in the full chassis didn't get worse. The cost is 16 g per clamp.</li>
+  <li>The biggest finding was that better insulation would beat any of the fin designs. It's simulation only so far, so measuring a real clamp comes next.</li>
+</ul>
+<p class="specs">294 &rarr; 260 &deg;C worst case &middot; +16 g per clamp &middot; 4 versions</p>
+
+<section>
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <figure>
+      <img src="../Zenon/Clamp Cooling/clamp_final.webp" alt="Final turbine clamp in SolidWorks" loading="lazy" />
+      <figcaption>Final clamp, with 21 fins added</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Clamp Cooling/clamp_versions.webp" alt="Five clamp versions with weights and peak temperatures" loading="lazy" />
+      <figcaption>Each version, with its weight and hottest point</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Clamp Cooling/heat_original.webp" alt="SolidWorks temperature plot of the original clamp" loading="lazy" />
+      <figcaption>Original clamp. Hottest point 294 °C</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Clamp Cooling/heat_final.webp" alt="SolidWorks temperature plot of the final clamp" loading="lazy" />
+      <figcaption>Final clamp. Hottest point 260 °C</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Clamp Cooling/heat_all_versions.webp" alt="SolidWorks temperature plots of every version" loading="lazy" />
+      <figcaption>Heat in every version. Each plot has its own color scale</figcaption>
+    </figure>
+  </div>
+</section>
+
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
+<section>
+  <h2>Problem</h2>
+  <ul>
+    <li>The clamps are printed aluminum, which loses strength quickly above about 250 °C</li>
+    <li>JetCat's manual puts the outer case at 450 to 600 °C around the turbine stage and nozzle. The P250 datasheet doesn't give a number, so I used 600 °C as the worst case</li>
+    <li>The clamp was already shaped for cooling: a hollow, vented ring that touches the insulation on only three narrow bands. The question was how much was left to gain</li>
+    <li>It had to stay inside the same bounding box and keep the same mounting points</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Proposed Solution</h2>
+  <ul>
+    <li>Work out where the heat goes: in through the fiberglass, out through air and radiation</li>
+    <li>Try one change at a time, either less heat in or more heat out</li>
+    <li>Compare each version on temperature and on weight, since the plates had just been <a href="zenon-chassis-fea">lightened by 67 g</a></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Design Process</h2>
+  <h3>The heat model</h3>
+  <ul>
+    <li>The gap between the engine and the clamp is about 1.55mm, which I treated as fully filled with fiberglass</li>
+    <li>Heat leaves by natural air flow and radiation. Each face's view of the engine and of open air was worked out by ray tracing</li>
+    <li>Used a quick model to screen ideas, then ran the real parts in SolidWorks Thermal. The two agreed within about 5 °C</li>
+  </ul>
+  <h3>Four versions</h3>
+  <ul>
+    <li><strong>C1, 141 g:</strong> longer vents, so less metal touches the insulation. Only 2 °C cooler, and it thins the band that grips the engine</li>
+    <li><strong>C2, 151 g:</strong> 10 fins, 0.8mm thick. 273 °C</li>
+    <li><strong>C3, 159 g:</strong> 21 fins. 260 °C</li>
+    <li><strong>C4, 167 g:</strong> 31 fins. 250 °C, but each added gram does less than half of what it did in C2</li>
+  </ul>
+  <h3>The main tradeoff</h3>
+  <ul>
+    <li>C3 is the middle ground. C4 is 10 °C cooler for another 8 g per clamp</li>
+    <li>Two C3 clamps add 32 g, about half of what the plate cutouts saved</li>
+    <li>Painting the whole clamp black sounds like it should help, but the model showed it running about 13 °C hotter, because it also absorbs more heat from the engine</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Final Product</h2>
+  <ul>
+    <li>Hottest point down from 294 to 260 °C in still air, and from 133 to 112 °C with air moving past at roughly 10 m/s</li>
+    <li>Same bounding box, bore, latch and mounting holes. The new fins clear the parts around them by about 20mm</li>
+    <li>Re-ran the full chassis with the new clamps: stress and deflection were about the same or slightly lower</li>
+    <li>Even at 260 °C the aluminum is weaker than when cold, and the clamp was already near its limit on paper. Fins alone don't fix that</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Next Steps</h2>
+  <ul>
+    <li>Measure a real clamp with a thermocouple during an engine run. If it stays well under 200 °C, the fins aren't worth their weight</li>
+    <li>Try better insulation. Halving the heat it lets through would take the original clamp to about 237 °C, or 205 °C with the fins</li>
+    <li>Check the stress from the clamps expanding as they heat up, which this study doesn't cover</li>
+  </ul>
+</section>
+</div>
+</details>
+</main>
+
+<script src="../vault.js"></script>
+<script src="../shared.js"></script>
+</body>
+</html>

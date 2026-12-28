@@ -67,6 +67,7 @@ In the file tree, the home graph link, the FILES label and every file name start
 ## Components
 
 - **Cards** (`.work-card`): photo or text thumbnail, gold title, muted description, gold spec line. The spec line sits on the bottom edge of the card so cards in a row line up. A small arrow in the bottom-right corner shows the card opens.
+- **Cards with sub-projects** (`.work-card.has-links`): a `div`, not a link. The title link covers the whole card, and `.card-links` lists the sub-projects as their own links.
 - **Report links** (`.report-link`): file icon, small label, title. All the same height (84px minimum) whatever the title length.
 - **Tags** sit to the right of the page title and link to that tag in the home graph.
 - **Experience** (`ul.roles`): job title in gold, date right-aligned, organisation and one line of description underneath.

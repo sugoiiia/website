@@ -29,11 +29,32 @@
 <p class="intro">A co-op term at an early-stage startup building a turbine-powered jetpack. The company wound down partway through my term, which is why it was short.</p>
 <ul class="summary">
   <li>Designed and built the sheet metal chassis myself: 6 aluminum parts and 12 steel brackets, with my own laser cutting, bending and assembly. It holds the fuel cell, the electronics enclosures and two of the turbines.</li>
-  <li>Cut the turbine mounts' weight by about 14% by running stress simulations (FEA) in SolidWorks, removing material where stress was low and re-checking, while keeping a safety factor of at least 3.5 at full throttle.</li>
+  <li>Cut the weight of the five main chassis plates by 17% in a <a href="zenon-chassis-fea">follow-up design study</a>, using stress simulations (FEA) in SolidWorks to remove material where stress was low. The plates keep a safety factor of about 5 with both engines at full thrust.</li>
+  <li>Tested four ways to <a href="zenon-clamp-cooling">cool the turbine clamps</a> in a second design study. Adding fins took about 34 &deg;C off the hottest spot in simulation, for 16 g per clamp.</li>
   <li>Built a MATLAB model of thrust, fuel burn and flight time from the turbine datasheet. It changed the team's choice of fuel tank size and confirmed the design stayed within FAA Part 103 ultralight limits.</li>
   <li>Also programmed the turbines' throttle curve and specced the fuel manifold that feeds all six turbines.</li>
 </ul>
-<p class="specs">~14% lighter mounts &middot; SF &ge; 3.5 &middot; 18 sheet metal parts</p>
+<p class="specs">17% lighter plates &middot; SF ~5 &middot; 18 sheet metal parts</p>
+
+<h2>Design studies</h2>
+<div class="card-grid">
+  <a href="zenon-chassis-fea" class="work-card">
+    <div class="card-thumb"><img src="../Zenon/Chassis FEA/final_design.webp" alt="Lightened jetpack chassis in SolidWorks" /></div>
+    <div class="card-body">
+      <div class="card-title">Chassis Weight Reduction</div>
+      <div class="card-desc">Used FEA to cut weight from the five main plates, and turned down the lightest version because it was close to buckling</div>
+      <div class="card-specs">400 g &rarr; 332 g &middot; SF ~5</div>
+    </div>
+  </a>
+  <a href="zenon-clamp-cooling" class="work-card">
+    <div class="card-thumb"><img src="../Zenon/Clamp Cooling/clamp_final.webp" alt="Finned turbine clamp in SolidWorks" /></div>
+    <div class="card-body">
+      <div class="card-title">Turbine Clamp Cooling</div>
+      <div class="card-desc">Tested four clamp designs in a heat simulation, without changing how they mount</div>
+      <div class="card-specs">294 &rarr; 260 &deg;C &middot; +16 g per clamp</div>
+    </div>
+  </a>
+</div>
 </main>
 
 <script src="../vault.js"></script>

@@ -67,6 +67,8 @@ window.VAULT = {
     { id: 'rc-car-wheel-assemblies', title: 'Wheel Assemblies', url: 'projects/rc-car-wheel-assemblies', parent: 'rc-car', tags: ['mechanical'] },
 
     { id: 'zenon', title: 'Mechatronics Engineering Co-op', url: 'projects/zenon', parent: 'work', tags: ['mechanical', 'software'] },
+    { id: 'zenon-chassis-fea',   title: 'Chassis Weight Reduction', url: 'projects/zenon-chassis-fea',   parent: 'zenon', tags: ['mechanical'] },
+    { id: 'zenon-clamp-cooling', title: 'Turbine Clamp Cooling',    url: 'projects/zenon-clamp-cooling', parent: 'zenon', tags: ['mechanical'], links: ['zenon-chassis-fea'] },
 
     { id: 'rl-research', title: 'RL Research', url: 'projects/rl-research', parent: 'work', tags: ['research'] },
 
