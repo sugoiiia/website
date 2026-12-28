@@ -29,16 +29,21 @@
 
 <p class="intro">Took 17% of the weight out of five jetpack chassis plates using only cutouts, and turned down the lightest version because it was too close to buckling.</p>
 <ul class="summary">
+  <li>I designed the original chassis myself, and it held up through a 3-minute full burn on a test bench. This study looked for weight to remove from it.</li>
   <li>The plates hold two turbines that push with about 250 N each. Stress simulations (FEA) in SolidWorks showed which areas were barely loaded, and the cutouts went there. Outlines, bends and holes stayed the same.</li>
   <li>The lightest version passed every stress check, but a separate buckling check showed the center plate had lost 56% of its buckling strength. The final version is 29 g heavier and keeps 96% of it.</li>
   <li>The final plates have a safety factor of about 5 with both engines at full thrust. The cost is some stiffness: they flex about 11 to 18% more than before.</li>
-  <li>The study also showed that the thin steel brackets, not the aluminum plates, are the weak link. It's simulation only so far, so a physical load test comes next.</li>
+  <li>The study also showed that the thin steel brackets, not the aluminum plates, are the weak link. The lighter plates are simulation only so far, so a physical load test comes next.</li>
 </ul>
 <p class="specs">400 g &rarr; 332 g &middot; SF ~5 at full thrust &middot; 4 versions</p>
 
 <section>
   <h2>Gallery</h2>
   <div class="gallery">
+    <figure>
+      <img src="../Zenon/Chassis FEA/original_chassis.webp" alt="The original jetpack chassis on a workbench, with two turbines mounted" loading="lazy" />
+      <figcaption>The original chassis, which I designed myself. It held up through a 3-minute full burn on a test bench</figcaption>
+    </figure>
     <figure>
       <img src="../Zenon/Chassis FEA/final_design.webp" alt="Lightened jetpack chassis in SolidWorks" loading="lazy" />
       <figcaption>Final design in SolidWorks</figcaption>
@@ -84,6 +89,7 @@
 <section>
   <h2>Problem</h2>
   <ul>
+    <li>The original chassis worked: it sustained a full burn for 3 minutes on a test bench. It was also heavier than it needed to be</li>
     <li>Every gram counts on a jetpack, and the plates holding the turbines were solid 6061 aluminum</li>
     <li>Two JetCat P250 Pro S turbines, about 250 N of thrust and 2.2 kg each, hang off five plates: two side bars, a center attachment plate, and two mount plates that sandwich it</li>
     <li>Only cutouts were allowed. Outlines, bends, thickness, hole positions and every other part had to stay the same</li>
