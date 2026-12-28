@@ -95,7 +95,7 @@
   <ul>
     <li>Simulate the uncut chassis first, so every version has a baseline to compare against</li>
     <li>Remove material where stress is low, then re-check stress, deflection and buckling each time</li>
-    <li>Test more than full thrust: one engine out, and a rough maneuver case at 1.5x thrust with 5 g vertical and 3 g sideways. Those factors are assumptions, not measured flight loads</li>
+    <li>Test more than full thrust: one engine out, and a rough maneuver case at 1.5x thrust with 5 g front to back and 3 g sideways. Those factors are assumptions, not measured flight loads</li>
   </ul>
 </section>
 
@@ -116,9 +116,9 @@
   <h3>Four versions</h3>
   <ul>
     <li><strong>V1, 307 g:</strong> passed on stress, but the mount pocket ran too close to the clamp screws</li>
-    <li><strong>V2, 303 g:</strong> the lightest. Passed on stress again, but the triangles in the center plate dropped its buckling factor from 2.54 to 1.12 at full thrust, where 1 means it buckles</li>
+    <li><strong>V2, 303 g:</strong> the lightest. Passed on stress again, but the triangles in the center plate dropped its buckling factor from 2.54 to 1.12 at full thrust, where 1 means it buckles. This is a worst case: the plate checked on its own, with its engine end free to move</li>
     <li><strong>V3, 319 g:</strong> two slots instead of triangles brought buckling back to 2.07. Taking a bracing bracket out of the model then showed the plate's safety factor in the maneuver case falling from 2.8 uncut to 1.5</li>
-    <li><strong>V4, 332 g:</strong> left that section solid and shrank the mount pocket. Buckling factor 2.45, maneuver safety factor back to 2.5</li>
+    <li><strong>V4, 332 g:</strong> left that section solid and shrank the mount pocket. Buckling factor 2.45 in the same worst-case check, maneuver safety factor back to 2.5. With the whole chassis holding the plate, the factor is much higher: 9.3 uncut and 8.3 for V4</li>
   </ul>
   <h3>The main tradeoff</h3>
   <ul>
@@ -134,7 +134,7 @@
     <li>At full thrust, the side bars move 0.82mm instead of 0.70mm</li>
     <li>Lowest safety factor in the plates is 5.3 at full thrust and 4.5 with one engine out. Re-running full thrust with contact between the plates lowered 5.3 to 4.9</li>
     <li>In the maneuver case the side bars sit right around yield (safety factor about 1.1), with or without the cutouts</li>
-    <li>The side bars gave up the most buckling margin, from 2.94 to 2.12 at full thrust</li>
+    <li>The side bars gave up the most buckling margin, from 2.94 to 2.12 at full thrust, also checked on their own</li>
     <li>The 0.76mm steel brackets showed stress above yield at one bend corner at full thrust, even with uncut plates. The model exaggerates that spot, but it's the first thing to fix</li>
     <li>The 3D printed clamps are close to yield on paper, at a safety factor of about 1. Their alloy strength is assumed, and the model leaves out the stiffness of the engine. They've held up in real use on the arm segments</li>
   </ul>
