@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zenon: Vibration and Fatigue · Aahil Ansari</title>
+<link rel="canonical" href="https://aahilansari.com/projects/zenon-vibration-fatigue" />
+<meta name="description" content="Checked whether the lighter jetpack chassis can handle engine vibration and repeated use. The plates can. The thin steel brackets and printed clamps wear out first." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Aahil Ansari" />
+<meta property="og:title" content="Zenon: Vibration and Fatigue · Aahil Ansari" />
+<meta property="og:description" content="Checked whether the lighter jetpack chassis can handle engine vibration and repeated use. The plates can. The thin steel brackets and printed clamps wear out first." />
+<meta property="og:url" content="https://aahilansari.com/projects/zenon-vibration-fatigue" />
+<meta property="og:image" content="https://aahilansari.com/headshot/og.jpg" />
+<meta name="twitter:card" content="summary" />
+<link rel="preload" href="../fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta name="theme-color" content="#0e0e0e" />
+<link rel="stylesheet" href="../shared.css" />
+</head>
+<body data-note="zenon-vibration-fatigue">
+
+<main class="note">
+<h1>Zenon: Vibration and Fatigue</h1>
+<p class="meta">Zenon Aerogenesis &middot; Dec 2026</p>
+
+<p class="intro">Checked whether the lighter jetpack chassis can handle engine vibration and repeated use. The plates can. The thin steel brackets and printed clamps wear out first.</p>
+<ul class="summary">
+  <li>The turbines spin at 35,000 to 117,000 rpm, so I checked whether that could shake the <a href="zenon-chassis-fea">lightened chassis</a>, and how many throttle cycles it would last.</li>
+  <li>Engine imbalance adds about 5 MPa of stress at most, even at the worst speed. The side bars see under 1 MPa.</li>
+  <li>The five aluminum plates stay below their fatigue limit at full thrust, even with the cutouts. The first parts to wear out are the thin steel brackets and the printed clamps, at about 16,800 full-throttle cycles in the worst case.</li>
+  <li>The cutouts barely changed that number. It's simulation only, and several inputs are assumptions, so a shake test on real parts comes next.</li>
+</ul>
+<p class="specs">16.6 Hz lowest frequency &middot; ~5 MPa from imbalance &middot; ~16,800 cycles worst case</p>
+
+<section>
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <figure>
+      <img src="../Zenon/Vibration and Fatigue/mode_1_swing.webp" alt="SolidWorks plot of the lowest vibration mode" loading="lazy" />
+      <figcaption>Lowest natural frequency, 16.6 Hz: both engines swing front to back. Movement is exaggerated</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Vibration and Fatigue/mode_8_side_bars.webp" alt="SolidWorks plot of a mode where the side bars bow" loading="lazy" />
+      <figcaption>290 Hz: the side bars bow</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Vibration and Fatigue/mode_24_center_plate.webp" alt="SolidWorks plot of a mode inside the engine speed range" loading="lazy" />
+      <figcaption>1,464 Hz: the center plate ripples. This is the strongest response inside the engine speed range</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Vibration and Fatigue/imbalance_response.webp" alt="Line chart of added stress against engine speed" loading="lazy" />
+      <figcaption>Added stress across the full engine speed range, both engines at their worst timing</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Vibration and Fatigue/fatigue_life_chassis.webp" alt="SolidWorks fatigue life plot of the chassis" loading="lazy" />
+      <figcaption>Fatigue life in the worst case, engines hidden. Red lasts longest, blue wears out first</figcaption>
+    </figure>
+    <figure>
+      <img src="../Zenon/Vibration and Fatigue/fatigue_life_clamp.webp" alt="SolidWorks fatigue life plot of one clamp" loading="lazy" />
+      <figcaption>Fatigue life of one clamp. The screw tab and outer ring go first</figcaption>
+    </figure>
+  </div>
+</section>
+
+<details class="writeup">
+<summary>Read the full write-up</summary>
+<div class="writeup-body">
+<section>
+  <h2>Problem</h2>
+  <ul>
+    <li>The first study only checked steady loads. A running turbine also shakes, and every throttle change bends the frame a little</li>
+    <li>Metal can crack after many small loads, even when each one is far below its strength</li>
+    <li>Cutouts make plates lighter and more flexible, which can move their natural frequencies toward the engine's speed</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Proposed Solution</h2>
+  <ul>
+    <li>Find the natural frequencies of the chassis with the engines mounted</li>
+    <li>Shake it with a slightly unbalanced rotor from idle to full throttle, and see how much stress that adds</li>
+    <li>Estimate how many zero-to-full-thrust cycles each part survives</li>
+    <li>Run the uncut chassis through the same checks, so any harm from the cutouts would show up</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Design Process</h2>
+  <h3>Modeling the engines</h3>
+  <ul>
+    <li>Each engine is a stiff 2.16 kg cylinder held in its clamp by a layer of fiberglass</li>
+    <li>The fiberglass stiffness is a guess, so I tried values from 10 to 500 MPa. The six lowest frequencies moved by less than 3%</li>
+    <li>Checked by hand: the stiffness from the earlier study predicts 16.6 Hz for the lowest frequency, and the simulation gave 16.6 Hz</li>
+  </ul>
+  <h3>Vibration</h3>
+  <ul>
+    <li>The lowest frequency dropped from 17.4 to 16.6 Hz with the cutouts. The turbines spin at 583 to 1,950 times a second, far above that</li>
+    <li>Eleven higher frequencies do fall inside the engine range, with or without the cutouts, so I checked how strongly each one responds</li>
+    <li>JetCat doesn't publish an imbalance figure. I assumed a 0.5 kg rotor at a common balance grade (G6.3), and 2% damping</li>
+    <li>At 1% damping the peak roughly doubles, to about 11 MPa at one clamp screw hole</li>
+    <li>Calculated the response separately from SolidWorks as a check. At the frequencies I compared, stress agreed within about 3%</li>
+  </ul>
+  <h3>Fatigue</h3>
+  <ul>
+    <li>One cycle is zero to full thrust and back, corrected for the steady load</li>
+    <li>Ran two extremes, because the real engine is somewhere in between: one where it adds no stiffness, and one where it is rigid</li>
+    <li>The clamp material data comes from published tests on similar printed aluminum, not from these parts</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Final Product</h2>
+  <ul>
+    <li>Plates: below the fatigue limit for full-thrust cycles in both extremes</li>
+    <li>Worst case: about 16,800 cycles, limited by one bend corner on a rear steel bracket. The uncut chassis gives almost the same number. At one full cycle a minute, that is about 280 hours</li>
+    <li>Best case: about 1.2 million cycles, limited by the printed clamps</li>
+    <li>Rough handling matters more than the engines. Shaking the chassis front to back at 1&nbsp;g with full thrust on brings that same bracket down to about 3,200 cycles in the worst case, compared to 4,100 uncut</li>
+    <li>Holding one speed near 88,000 rpm for hours is the one engine condition I'd avoid, because the clamps respond most there</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Next Steps</h2>
+  <ul>
+    <li>Use thicker steel for the rear brackets. Both studies point to the same part</li>
+    <li>Tap test the real chassis to measure its natural frequencies and damping</li>
+    <li>Put an accelerometer on a clamp during an engine run to replace the assumed imbalance</li>
+    <li>Repeat the clamp fatigue check with data for hot printed aluminum. The clamps can reach <a href="zenon-clamp-cooling">about 260 &deg;C</a>, which this study leaves out</li>
+  </ul>
+</section>
+</div>
+</details>
+</main>
+
+<script src="../vault.js"></script>
+<script src="../shared.js"></script>
+</body>
+</html>

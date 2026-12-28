@@ -69,6 +69,7 @@ window.VAULT = {
     { id: 'zenon', title: 'Mechatronics Engineering Co-op', url: 'projects/zenon', parent: 'work', tags: ['mechanical', 'software'] },
     { id: 'zenon-chassis-fea',   title: 'Chassis Weight Reduction', url: 'projects/zenon-chassis-fea',   parent: 'zenon', tags: ['mechanical'] },
     { id: 'zenon-clamp-cooling', title: 'Turbine Clamp Cooling',    url: 'projects/zenon-clamp-cooling', parent: 'zenon', tags: ['mechanical'], links: ['zenon-chassis-fea'] },
+    { id: 'zenon-vibration-fatigue', title: 'Vibration and Fatigue', url: 'projects/zenon-vibration-fatigue', parent: 'zenon', tags: ['mechanical'], links: ['zenon-chassis-fea', 'zenon-clamp-cooling'] },
 
     { id: 'rl-research', title: 'RL Research', url: 'projects/rl-research', parent: 'work', tags: ['research'] },
 
