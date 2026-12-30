@@ -41,6 +41,7 @@ window.VAULT = {
     { id: 'paper-cd36',         title: 'CD36 & Microgravity',     url: 'papers/cd36-microgravity', parent: 'publications', tags: ['research'], links: ['tissue-engineering-research'] },
     { id: 'photography', title: 'Photography', url: 'photography', parent: null, tags: ['personal'] },
     { id: 'photos-hawaii',  title: 'Hawaii',            url: 'photography#hawaii',            parent: 'photography', tags: [] },
+    { id: 'photos-halifax', title: 'Halifax',           url: 'photography#halifax',           parent: 'photography', tags: [] },
     { id: 'photos-umrah',   title: 'Umrah',             url: 'photography#umrah',             parent: 'photography', tags: [] },
     { id: 'photos-toronto', title: 'Toronto Auto Show', url: 'photography#toronto-auto-show', parent: 'photography', tags: [] },
     { id: 'uses',        title: 'Tools',        url: 'uses',        parent: null, tags: ['personal'],
